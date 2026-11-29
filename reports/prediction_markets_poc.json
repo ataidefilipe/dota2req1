@@ -1,0 +1,967 @@
+{
+  "polymarket_dota_events_count": 12,
+  "polymarket_events": [
+    {
+      "event_title": "Dota 2: 4ikibamboni vs Team Synapse (BO3) - Esports Pro Circuit  Group A",
+      "start_time": "2026-12-03T15:00:00Z",
+      "live": null,
+      "ended": null,
+      "total_markets": 4,
+      "accepting_markets": 4,
+      "markets_sample": [
+        {
+          "question": "Dota 2: 4ikibamboni vs Team Synapse - Game 1 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 150.72,
+          "volume_usd": 0.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "4ikibamboni",
+              "best_bid": 0.09,
+              "best_ask": 0.36,
+              "spread": 0.27,
+              "top_depth_usd": 497.08
+            },
+            {
+              "outcome": "Team Synapse",
+              "best_bid": 0.64,
+              "best_ask": 0.91,
+              "spread": 0.27,
+              "top_depth_usd": 1239.68
+            }
+          ]
+        },
+        {
+          "question": "Dota 2: 4ikibamboni vs Team Synapse - Game 2 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 117.25,
+          "volume_usd": 0.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "4ikibamboni",
+              "best_bid": 0.17,
+              "best_ask": 0.38,
+              "spread": 0.21,
+              "top_depth_usd": 875.98
+            },
+            {
+              "outcome": "Team Synapse",
+              "best_bid": 0.62,
+              "best_ask": 0.83,
+              "spread": 0.21,
+              "top_depth_usd": 544.03
+            }
+          ]
+        },
+        {
+          "question": "Dota 2: 4ikibamboni vs Team Synapse (BO3) - Esports Pro Circuit  Group A",
+          "accepting_orders": true,
+          "liquidity_usd": 203.45,
+          "volume_usd": 0.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "4ikibamboni",
+              "best_bid": 0.11,
+              "best_ask": 0.23,
+              "spread": 0.12,
+              "top_depth_usd": 3988.57
+            },
+            {
+              "outcome": "Team Synapse",
+              "best_bid": 0.77,
+              "best_ask": 0.89,
+              "spread": 0.12,
+              "top_depth_usd": 1099.38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_title": "Dota 2: Team Synapse vs V (BO3) - Esports Pro Circuit  Group A",
+      "start_time": "2026-12-03T12:00:00Z",
+      "live": null,
+      "ended": null,
+      "total_markets": 4,
+      "accepting_markets": 4,
+      "markets_sample": [
+        {
+          "question": "Dota 2: Team Synapse vs V - Game 1 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 17.92,
+          "volume_usd": 0.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Team Synapse",
+              "best_bid": 0.04,
+              "best_ask": 0.96,
+              "spread": 0.92,
+              "top_depth_usd": 340.31
+            },
+            {
+              "outcome": "V",
+              "best_bid": 0.04,
+              "best_ask": 0.96,
+              "spread": 0.92,
+              "top_depth_usd": 335.82
+            }
+          ]
+        },
+        {
+          "question": "Dota 2: Team Synapse vs V - Game 2 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 17.92,
+          "volume_usd": 0.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Team Synapse",
+              "best_bid": 0.04,
+              "best_ask": 0.96,
+              "spread": 0.92,
+              "top_depth_usd": 340.31
+            },
+            {
+              "outcome": "V",
+              "best_bid": 0.04,
+              "best_ask": 0.96,
+              "spread": 0.92,
+              "top_depth_usd": 339.0
+            }
+          ]
+        },
+        {
+          "question": "Dota 2: Team Synapse vs V (BO3) - Esports Pro Circuit  Group A",
+          "accepting_orders": true,
+          "liquidity_usd": 76.08,
+          "volume_usd": 308.06,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Team Synapse",
+              "best_bid": 0.61,
+              "best_ask": 0.94,
+              "spread": 0.33,
+              "top_depth_usd": 142.61
+            },
+            {
+              "outcome": "V",
+              "best_bid": 0.06,
+              "best_ask": 0.39,
+              "spread": 0.33,
+              "top_depth_usd": 1273.21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_title": "Dota 2: Hokori vs Legends Gaming (BO3) - Esports Pro Circuit  Group B",
+      "start_time": "2026-11-28T18:00:00Z",
+      "live": null,
+      "ended": null,
+      "total_markets": 4,
+      "accepting_markets": 4,
+      "markets_sample": [
+        {
+          "question": "Dota 2: Hokori vs Legends Gaming - Game 1 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 5.12,
+          "volume_usd": 0.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Hokori",
+              "best_bid": 0.03,
+              "best_ask": 0.96,
+              "spread": 0.93,
+              "top_depth_usd": 1208.39
+            },
+            {
+              "outcome": "Legends Gaming",
+              "best_bid": 0.04,
+              "best_ask": 0.97,
+              "spread": 0.93,
+              "top_depth_usd": 205.06
+            }
+          ]
+        },
+        {
+          "question": "Dota 2: Hokori vs Legends Gaming - Game 2 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 5.12,
+          "volume_usd": 0.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Hokori",
+              "best_bid": 0.09,
+              "best_ask": 0.95,
+              "spread": 0.86,
+              "top_depth_usd": 721.99
+            },
+            {
+              "outcome": "Legends Gaming",
+              "best_bid": 0.05,
+              "best_ask": 0.91,
+              "spread": 0.86,
+              "top_depth_usd": 177.86
+            }
+          ]
+        },
+        {
+          "question": "Dota 2: Hokori vs Legends Gaming (BO3) - Esports Pro Circuit  Group B",
+          "accepting_orders": true,
+          "liquidity_usd": 1077.62,
+          "volume_usd": 36.11,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Hokori",
+              "best_bid": 0.62,
+              "best_ask": 0.72,
+              "spread": 0.1,
+              "top_depth_usd": 8082.2
+            },
+            {
+              "outcome": "Legends Gaming",
+              "best_bid": 0.28,
+              "best_ask": 0.38,
+              "spread": 0.1,
+              "top_depth_usd": 7765.23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_title": "Dota 2: V vs Zero Tenacity (BO3) - Esports Pro Circuit  Group A",
+      "start_time": "2026-11-28T15:00:00Z",
+      "live": true,
+      "ended": false,
+      "total_markets": 4,
+      "accepting_markets": 4,
+      "markets_sample": [
+        {
+          "question": "Dota 2: V vs Zero Tenacity - Game 1 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 2351.22,
+          "volume_usd": 2895.16,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "V",
+              "best_bid": 0.627,
+              "best_ask": 0.828,
+              "spread": 0.201,
+              "top_depth_usd": 24717.4
+            },
+            {
+              "outcome": "Zero Tenacity",
+              "best_bid": 0.172,
+              "best_ask": 0.373,
+              "spread": 0.201,
+              "top_depth_usd": 27236.59
+            }
+          ]
+        },
+        {
+          "question": "Dota 2: V vs Zero Tenacity - Game 2 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 1279.96,
+          "volume_usd": 30.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "V",
+              "best_bid": 0.21,
+              "best_ask": 0.26,
+              "spread": 0.05,
+              "top_depth_usd": 4452.09
+            },
+            {
+              "outcome": "Zero Tenacity",
+              "best_bid": 0.74,
+              "best_ask": 0.79,
+              "spread": 0.05,
+              "top_depth_usd": 3304.49
+            }
+          ]
+        },
+        {
+          "question": "Dota 2: V vs Zero Tenacity (BO3) - Esports Pro Circuit  Group A",
+          "accepting_orders": true,
+          "liquidity_usd": 19602.45,
+          "volume_usd": 6880.92,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "V",
+              "best_bid": 0.33,
+              "best_ask": 0.37,
+              "spread": 0.04,
+              "top_depth_usd": 326709.67
+            },
+            {
+              "outcome": "Zero Tenacity",
+              "best_bid": 0.63,
+              "best_ask": 0.66,
+              "spread": 0.03,
+              "top_depth_usd": 63177.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_title": "Dota 2: 1win vs PARIVISION (BO3) - BLAST Slam Playoffs",
+      "start_time": "2026-11-28T14:35:00Z",
+      "live": true,
+      "ended": false,
+      "total_markets": 6,
+      "accepting_markets": 5,
+      "markets_sample": [
+        {
+          "question": "Dota 2: 1win vs PARIVISION - Game 2 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 77198.94,
+          "volume_usd": 179876.51,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "1win",
+              "best_bid": 0.34,
+              "best_ask": 0.35,
+              "spread": 0.01,
+              "top_depth_usd": 506133.75
+            },
+            {
+              "outcome": "PARIVISION",
+              "best_bid": 0.65,
+              "best_ask": 0.66,
+              "spread": 0.01,
+              "top_depth_usd": 494644.08
+            }
+          ]
+        },
+        {
+          "question": "Dota 2: 1win vs PARIVISION (BO3) - BLAST Slam Playoffs",
+          "accepting_orders": true,
+          "liquidity_usd": 69103.1,
+          "volume_usd": 957296.49,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "1win",
+              "best_bid": 0.53,
+              "best_ask": 0.54,
+              "spread": 0.01,
+              "top_depth_usd": 519381.95
+            },
+            {
+              "outcome": "PARIVISION",
+              "best_bid": 0.46,
+              "best_ask": 0.47,
+              "spread": 0.01,
+              "top_depth_usd": 504061.76
+            }
+          ]
+        },
+        {
+          "question": "Games Total: O/U 2.5",
+          "accepting_orders": true,
+          "liquidity_usd": 1353.05,
+          "volume_usd": 1993.71,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Over",
+              "best_bid": 0.65,
+              "best_ask": 0.67,
+              "spread": 0.02,
+              "top_depth_usd": 24045.29
+            },
+            {
+              "outcome": "Under",
+              "best_bid": 0.33,
+              "best_ask": 0.35,
+              "spread": 0.02,
+              "top_depth_usd": 25295.86
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_title": "Dota 2: Inner Circle vs Power Rangers (BO5) - European Pro League Playoffs",
+      "start_time": "2026-11-28T14:00:00Z",
+      "live": true,
+      "ended": false,
+      "total_markets": 11,
+      "accepting_markets": 11,
+      "markets_sample": [
+        {
+          "question": "Dota 2: Inner Circle vs Power Rangers - Game 1 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 59892.43,
+          "volume_usd": 83700.69,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Inner Circle",
+              "best_bid": null,
+              "best_ask": 0.001,
+              "spread": null,
+              "top_depth_usd": 134591.66
+            },
+            {
+              "outcome": "Power Rangers",
+              "best_bid": 0.999,
+              "best_ask": null,
+              "spread": null,
+              "top_depth_usd": 158.0
+            }
+          ]
+        },
+        {
+          "question": "Dota 2: Inner Circle vs Power Rangers - Game 2 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 62309.05,
+          "volume_usd": 43045.28,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Inner Circle",
+              "best_bid": null,
+              "best_ask": 0.001,
+              "spread": null,
+              "top_depth_usd": 116613.66
+            },
+            {
+              "outcome": "Power Rangers",
+              "best_bid": 0.999,
+              "best_ask": null,
+              "spread": null,
+              "top_depth_usd": 136.0
+            }
+          ]
+        },
+        {
+          "question": "Dota 2: Inner Circle vs Power Rangers - Game 3 Winner",
+          "accepting_orders": true,
+          "liquidity_usd": 7545.47,
+          "volume_usd": 427.44,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Inner Circle",
+              "best_bid": 0.42,
+              "best_ask": 0.45,
+              "spread": 0.03,
+              "top_depth_usd": 4184.15
+            },
+            {
+              "outcome": "Power Rangers",
+              "best_bid": 0.55,
+              "best_ask": 0.58,
+              "spread": 0.03,
+              "top_depth_usd": 3811.74
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_title": "Will any game last over 70 minutes at the BLAST Slam IX Playoffs?",
+      "start_time": "2026-11-23T16:19:19Z",
+      "live": null,
+      "ended": null,
+      "total_markets": 1,
+      "accepting_markets": 1,
+      "markets_sample": [
+        {
+          "question": "Will any game last over 70 minutes at the BLAST Slam IX Playoffs?",
+          "accepting_orders": true,
+          "liquidity_usd": 151.64,
+          "volume_usd": 322.59,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Yes",
+              "best_bid": 0.72,
+              "best_ask": 0.94,
+              "spread": 0.22,
+              "top_depth_usd": 186.55
+            },
+            {
+              "outcome": "No",
+              "best_bid": 0.06,
+              "best_ask": 0.28,
+              "spread": 0.22,
+              "top_depth_usd": 609.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_title": "BLAST Slam IX Grand Final Game 1: Total Roshan Kills",
+      "start_time": "2026-11-23T16:19:09Z",
+      "live": null,
+      "ended": null,
+      "total_markets": 3,
+      "accepting_markets": 3,
+      "markets_sample": [
+        {
+          "question": "BLAST Slam IX Grand Final Game 1: Roshan Kills O/U 1.5",
+          "accepting_orders": true,
+          "liquidity_usd": 2.57,
+          "volume_usd": 56.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Over",
+              "best_bid": 0.02,
+              "best_ask": 0.98,
+              "spread": 0.96,
+              "top_depth_usd": 103.39
+            },
+            {
+              "outcome": "Under",
+              "best_bid": 0.02,
+              "best_ask": 0.98,
+              "spread": 0.96,
+              "top_depth_usd": 103.39
+            }
+          ]
+        },
+        {
+          "question": "BLAST Slam IX Grand Final Game 1: Roshan Kills O/U 2.5",
+          "accepting_orders": true,
+          "liquidity_usd": 2.57,
+          "volume_usd": 40.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Over",
+              "best_bid": 0.02,
+              "best_ask": 0.98,
+              "spread": 0.96,
+              "top_depth_usd": 101.86
+            },
+            {
+              "outcome": "Under",
+              "best_bid": 0.02,
+              "best_ask": 0.98,
+              "spread": 0.96,
+              "top_depth_usd": 103.39
+            }
+          ]
+        },
+        {
+          "question": "BLAST Slam IX Grand Final Game 1: Roshan Kills O/U 3.5",
+          "accepting_orders": true,
+          "liquidity_usd": 9.51,
+          "volume_usd": 180.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Over",
+              "best_bid": 0.03,
+              "best_ask": 0.71,
+              "spread": 0.68,
+              "top_depth_usd": 94.73
+            },
+            {
+              "outcome": "Under",
+              "best_bid": 0.29,
+              "best_ask": 0.97,
+              "spread": 0.68,
+              "top_depth_usd": 173.84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_title": "Will there be a Rampage at the BLAST Slam IX Playoffs?",
+      "start_time": "2026-11-23T16:18:44Z",
+      "live": null,
+      "ended": null,
+      "total_markets": 1,
+      "accepting_markets": 1,
+      "markets_sample": [
+        {
+          "question": "Will there be a Rampage at the BLAST Slam IX Playoffs?",
+          "accepting_orders": true,
+          "liquidity_usd": 16.58,
+          "volume_usd": 0.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Yes",
+              "best_bid": 0.1,
+              "best_ask": 0.94,
+              "spread": 0.84,
+              "top_depth_usd": 125.03
+            },
+            {
+              "outcome": "No",
+              "best_bid": 0.06,
+              "best_ask": 0.9,
+              "spread": 0.84,
+              "top_depth_usd": 212.12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_title": "Most Kills at BLAST Slam IX Playoffs",
+      "start_time": "2026-11-23T16:14:55Z",
+      "live": null,
+      "ended": null,
+      "total_markets": 86,
+      "accepting_markets": 20,
+      "markets_sample": [
+        {
+          "question": "Will Pure have the most kills at BLAST Slam IX Playoffs?",
+          "accepting_orders": true,
+          "liquidity_usd": 322.91,
+          "volume_usd": 10.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Yes",
+              "best_bid": 0.002,
+              "best_ask": 0.07,
+              "spread": 0.068,
+              "top_depth_usd": 1986.62
+            },
+            {
+              "outcome": "No",
+              "best_bid": 0.93,
+              "best_ask": 0.998,
+              "spread": 0.068,
+              "top_depth_usd": 230.95
+            }
+          ]
+        },
+        {
+          "question": "Will bzm have the most kills at BLAST Slam IX Playoffs?",
+          "accepting_orders": true,
+          "liquidity_usd": 258.05,
+          "volume_usd": 10.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Yes",
+              "best_bid": 0.002,
+              "best_ask": 0.07,
+              "spread": 0.068,
+              "top_depth_usd": 2173.61
+            },
+            {
+              "outcome": "No",
+              "best_bid": 0.93,
+              "best_ask": 0.998,
+              "spread": 0.068,
+              "top_depth_usd": 234.23
+            }
+          ]
+        },
+        {
+          "question": "Will 33 have the most kills at BLAST Slam IX Playoffs?",
+          "accepting_orders": true,
+          "liquidity_usd": 325.97,
+          "volume_usd": 10.0,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Yes",
+              "best_bid": 0.002,
+              "best_ask": 0.06,
+              "spread": 0.058,
+              "top_depth_usd": 1976.56
+            },
+            {
+              "outcome": "No",
+              "best_bid": 0.94,
+              "best_ask": 0.998,
+              "spread": 0.058,
+              "top_depth_usd": 230.86
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_title": "BLAST Slam IX: Winner",
+      "start_time": "2026-11-02T16:18:15Z",
+      "live": null,
+      "ended": null,
+      "total_markets": 22,
+      "accepting_markets": 4,
+      "markets_sample": [
+        {
+          "question": "Will 1w Team win BLAST Slam IX?",
+          "accepting_orders": true,
+          "liquidity_usd": 228.64,
+          "volume_usd": 431.38,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Yes",
+              "best_bid": 0.029,
+              "best_ask": 0.188,
+              "spread": 0.159,
+              "top_depth_usd": 2332.56
+            },
+            {
+              "outcome": "No",
+              "best_bid": 0.812,
+              "best_ask": 0.971,
+              "spread": 0.159,
+              "top_depth_usd": 814.71
+            }
+          ]
+        },
+        {
+          "question": "Will PARIVISION win BLAST Slam IX?",
+          "accepting_orders": true,
+          "liquidity_usd": 1076.19,
+          "volume_usd": 8284.28,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Yes",
+              "best_bid": 0.09,
+              "best_ask": 0.21,
+              "spread": 0.12,
+              "top_depth_usd": 565.78
+            },
+            {
+              "outcome": "No",
+              "best_bid": 0.79,
+              "best_ask": 0.91,
+              "spread": 0.12,
+              "top_depth_usd": 195.4
+            }
+          ]
+        },
+        {
+          "question": "Will Team Liquid win BLAST Slam IX?",
+          "accepting_orders": true,
+          "liquidity_usd": 2574.5,
+          "volume_usd": 524.99,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "books": [
+            {
+              "outcome": "Yes",
+              "best_bid": 0.255,
+              "best_ask": 0.515,
+              "spread": 0.26,
+              "top_depth_usd": 283.92
+            },
+            {
+              "outcome": "No",
+              "best_bid": 0.485,
+              "best_ask": 0.745,
+              "spread": 0.26,
+              "top_depth_usd": 1149.18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_title": "Will Dota 2 average more Steam players in November than in October?",
+      "start_time": "2026-10-20T22:54:04Z",
+      "live": null,
+      "ended": null,
+      "total_markets": 1,
+      "accepting_markets": 1,
+      "markets_sample": [
+        {
+          "question": "Will Dota 2 average more Steam players in November than in October?",
+          "accepting_orders": true,
+          "liquidity_usd": 286.26,
+          "volume_usd": 1742.16,
+          "fee_schedule": {
+            "exponent": 1,
+            "rate": 0.01,
+            "takerOnly": true,
+            "rebateRate": 0.25
+          },
+          "books": [
+            {
+              "outcome": "Yes",
+              "best_bid": 0.004,
+              "best_ask": 0.083,
+              "spread": 0.079,
+              "top_depth_usd": 1911.45
+            },
+            {
+              "outcome": "No",
+              "best_bid": 0.917,
+              "best_ask": 0.996,
+              "spread": 0.079,
+              "top_depth_usd": 617.05
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sx_bet_sports_count": 30,
+  "sx_bet_dota_markets_count": 0
+}

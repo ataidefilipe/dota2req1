@@ -14,10 +14,16 @@ class Config:
     
     # Use absolute path if possible or relative to execution dir
     SQLITE_PATH = os.getenv("SQLITE_PATH", "./data/opendota.sqlite")
-    TARGET_PATCH = int(os.getenv("TARGET_PATCH", "60"))
+    TARGET_PATCH = int(os.getenv("TARGET_PATCH", "61"))
     
-    PUBLICMATCHES_MIN_RANK = int(os.getenv("PUBLICMATCHES_MIN_RANK", "70"))
+    PUBLICMATCHES_MIN_RANK = int(os.getenv("PUBLICMATCHES_MIN_RANK", "50"))
     PUBLICMATCHES_MAX_RANK = os.getenv("PUBLICMATCHES_MAX_RANK", None) # Optional
+
+    # Polymarket Paper Trading / Live Watchers (all optional)
+    STRATZ_API_TOKEN = os.getenv("STRATZ_API_TOKEN", "")
+    STEAM_API_KEY = os.getenv("STEAM_API_KEY", "")
+    DATABASE_URL = os.getenv("DATABASE_URL", "")
+    ALERT_WEBHOOK_URL = os.getenv("ALERT_WEBHOOK_URL", "")
     
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 

@@ -1,3 +1,4 @@
+import argparse
 import sqlite3
 import json
 import os
@@ -15,22 +16,25 @@ if sys.platform == 'win32':
     except Exception:
         pass
 
-def run_analysis(patch_id=59):
+def run_analysis(patch_id=61, dataset_filter=None):
     conn = sqlite3.connect('data/opendota.sqlite')
     
+    ds_clause = f" AND dataset = '{dataset_filter}'" if dataset_filter else ""
+    ds_clause_m = f" AND m.dataset = '{dataset_filter}'" if dataset_filter else ""
+
     # 1. Carregar Dados
-    matches = pd.read_sql(f"SELECT * FROM matches WHERE patch_id = {patch_id} AND dataset = 'pro'", conn)
+    matches = pd.read_sql(f"SELECT * FROM matches WHERE patch_id = {patch_id}{ds_clause}", conn)
     events = pd.read_sql(f"""
         SELECT de.*, m.radiant_win 
         FROM draft_events de
         JOIN matches m ON de.match_id = m.match_id
-        WHERE m.patch_id = {patch_id} AND m.dataset = 'pro'
+        WHERE m.patch_id = {patch_id}{ds_clause_m}
     """, conn)
     players = pd.read_sql(f"""
         SELECT mp.*, m.radiant_win
         FROM match_players mp
         JOIN matches m ON mp.match_id = m.match_id
-        WHERE m.patch_id = {patch_id} AND m.dataset = 'pro'
+        WHERE m.patch_id = {patch_id}{ds_clause_m}
     """, conn)
     conn.close()
 
@@ -47,8 +51,14 @@ def run_analysis(patch_id=59):
         return
 
     print("=================================================================")
-    print(f"📊 RELATÓRIO ANALÍTICO DO META PROFISSIONAL - PATCH {patch_id}")
+    ds_label = dataset_filter.upper() if dataset_filter else "TODOS OS DATASETS"
+    print(f"📊 RELATÓRIO ANALÍTICO DO META ({ds_label}) - PATCH {patch_id}")
     print("=================================================================\n")
+    if 'dataset' in matches.columns:
+        print("Distribuição por Dataset:", matches['dataset'].value_counts().to_dict())
+    if 'game_mode' in matches.columns:
+        print("Distribuição por Game Mode:", matches['game_mode'].value_counts().to_dict())
+    print()
 
     # 1. Visão Geral e Temporal
     start_date = pd.to_datetime(matches['start_time'].min(), unit='s')
@@ -312,4 +322,8 @@ def run_analysis(patch_id=59):
     print("Análise concluída com sucesso.")
 
 if __name__ == '__main__':
-    run_analysis(59)
+    parser = argparse.ArgumentParser(description="Análise de Meta por Patch")
+    parser.add_argument("--patch", type=int, default=61, help="ID do patch (default: 61)")
+    parser.add_argument("--dataset", type=str, default=None, help="Filtrar por dataset (ex: pro, public_cm, ranked_allpick)")
+    args = parser.parse_args()
+    run_analysis(patch_id=args.patch, dataset_filter=args.dataset)

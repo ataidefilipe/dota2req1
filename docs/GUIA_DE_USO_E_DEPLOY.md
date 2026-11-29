@@ -193,6 +193,26 @@ web: streamlit run src/dashboard/app.py --server.port $PORT --server.address 0.0
    - Build Command: `pip install -r requirements.txt`
    - Start Command: `streamlit run src/dashboard/app.py --server.port $PORT --server.address 0.0.0.0`
 
+### 5.4 Deploy do Worker 24/7 de Paper Trading no Railway (+ PostgreSQL)
+Para rodar o monitoramento automático do Polymarket em tempo real sem depender do Streamlit:
+
+1. No projeto Railway, adicione um serviço **PostgreSQL** (ele injetará `DATABASE_URL`).
+2. Crie um serviço de código apontando para o repositório utilizando [`railway.worker.toml`](../railway.worker.toml) / [`Dockerfile.worker`](../Dockerfile.worker).
+3. Configure as variáveis de ambiente no serviço Worker:
+   - `DATABASE_URL`: referência `${{Postgres.DATABASE_URL}}`
+   - `TARGET_PATCH=61`
+   - `PAPER_BANKROLL_USD=1000`
+   - `POLL_SECONDS=20`
+   - `OPENDOTA_API_KEY` *(recomendada)*
+   - `STRATZ_API_TOKEN` *(opcional, provedor primário com picks/bans ao vivo)*
+   - `STEAM_API_KEY` *(opcional, fallback oficial)*
+   - `ALERT_WEBHOOK_URL` *(opcional, Discord/Telegram webhook)*
+4. Conecte também `DATABASE_URL` no serviço do Dashboard Streamlit para visualizar a aba **Paper Trading (Polymarket)** em tempo real.
+5. Após coletar 50–100 mapas liquidados, execute a auditoria estatística:
+   ```bash
+   python scripts/eval_paper_trading.py
+   ```
+
 ---
 
 ## 6. Solução de Problemas Comuns (Troubleshooting)

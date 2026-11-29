@@ -46,11 +46,15 @@ data/*.sqlite
 data/*.sqlite-shm
 data/*.sqlite-wal
 
-# Processed Data Artifacts (gerados pelos pipelines)
-data/processed/
-data/processed_patch59/
+# Processed Data Artifacts (gerados pelos pipelines; manter feature_map.json para inferência LR)
+data/processed/*
+!data/processed/feature_map.json
+data/processed_*/
 data/processed_neural/
-data/processed_neural_patch59/
+data/processed_neural_*/
+models/exp_*/
+reports/exp_*/
+reports/patch60_backup/
 scratch/
 
 # Pesos de modelos treinados para produção (pequenos: < 1MB)

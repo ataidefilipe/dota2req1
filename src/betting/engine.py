@@ -3,7 +3,7 @@ e gestão quantitativa de banca com Critério de Kelly Fracionário.
 """
 
 from dataclasses import dataclass
-from typing import Dict, Optional, Tuple
+from typing import Any, Dict, Optional, Sequence, Tuple
 import numpy as np
 
 
@@ -317,4 +317,253 @@ def simulate_bankroll_growth(
         max_drawdown_median=round(median_dd * 100.0, 1),
         risk_of_ruin=round(risk_of_ruin * 100.0, 1),
         trajectories_sample=samples,
+    )
+
+
+@dataclass
+class CLOBSideEvaluation:
+    """Avaliação detalhada Maker vs Taker para um lado no livro CLOB."""
+    side: str
+    model_prob: float
+    best_bid: Optional[float]
+    best_ask: Optional[float]
+    spread: Optional[float]
+    top5_ask_depth_usd: float
+    maker_price: Optional[float]
+    ev_maker: float
+    kelly_maker_fraction: float
+    stake_maker_usd: float
+    vwap_taker: Optional[float]
+    taker_fee_per_share: float
+    effective_taker_price: Optional[float]
+    ev_taker: float
+    kelly_taker_fraction: float
+    stake_taker_usd: float
+    taker_filled: bool
+
+
+@dataclass
+class CLOBBetOpportunity:
+    """Veredito unificado para entrada no Polymarket CLOB."""
+    best_side: Optional[str]
+    preferred_mode: Optional[str]  # 'maker', 'taker' ou None
+    radiant_eval: CLOBSideEvaluation
+    dire_eval: CLOBSideEvaluation
+    is_actionable_maker: bool
+    is_actionable_taker: bool
+    reason: str
+
+
+def _extract_level_tuple(level: Any) -> Tuple[float, float]:
+    if isinstance(level, dict):
+        return float(level["price"]), float(level["size"])
+    if hasattr(level, "price") and hasattr(level, "size"):
+        return float(level.price), float(level.size)
+    return float(level[0]), float(level[1])
+
+
+def calculate_polymarket_taker_fee(price: float, fee_rate: float = 0.05) -> float:
+    """Calcula a taxa parabólica de Taker por share no Polymarket: feeRate * p * (1 - p)."""
+    if price <= 0.0 or price >= 1.0 or fee_rate <= 0.0:
+        return 0.0
+    return float(fee_rate * price * (1.0 - price))
+
+
+def calculate_vwap_for_usd(
+    asks: Sequence[Any],
+    target_usd: float,
+) -> Tuple[Optional[float], float, bool]:
+    """Calcula o preço médio ponderado (VWAP) ao consumir níveis de venda (asks) até target_usd.
+
+    Returns:
+        (vwap_price, total_available_usd, filled_completely)
+    """
+    parsed = sorted(
+        (_extract_level_tuple(lvl) for lvl in asks),
+        key=lambda x: x[0],
+    )
+    parsed = [(p, s) for p, s in parsed if 0.0 < p < 1.0 and s > 0.0]
+    if not parsed:
+        return None, 0.0, False
+
+    total_available_usd = sum(p * s for p, s in parsed)
+    if target_usd <= 0.0:
+        return parsed[0][0], round(total_available_usd, 2), True
+
+    remaining = float(target_usd)
+    usd_spent = 0.0
+    shares_bought = 0.0
+    for price, size in parsed:
+        if remaining <= 1e-9:
+            break
+        level_usd = price * size
+        take_usd = min(remaining, level_usd)
+        usd_spent += take_usd
+        shares_bought += take_usd / price
+        remaining -= take_usd
+
+    vwap = (usd_spent / shares_bought) if shares_bought > 0.0 else None
+    filled = remaining <= 1e-6
+    return vwap, round(total_available_usd, 2), filled
+
+
+def _evaluate_clob_side(
+    side: str,
+    p_model: float,
+    bids: Sequence[Any],
+    asks: Sequence[Any],
+    bankroll_usd: float,
+    fee_rate: float,
+    kelly_multiplier: float,
+    max_stake_pct: float,
+    tick_size: float,
+) -> CLOBSideEvaluation:
+    parsed_bids = sorted((_extract_level_tuple(b) for b in bids), key=lambda x: x[0], reverse=True)
+    parsed_asks = sorted((_extract_level_tuple(a) for a in asks), key=lambda x: x[0])
+
+    best_bid = parsed_bids[0][0] if parsed_bids else None
+    best_ask = parsed_asks[0][0] if parsed_asks else None
+    spread = round(best_ask - best_bid, 4) if (best_bid is not None and best_ask is not None) else None
+    top5_ask_depth = round(sum(p * s for p, s in parsed_asks[:5]), 2)
+
+    # 1. Maker (Post-Only, 0% taxa)
+    maker_price: Optional[float] = None
+    if best_bid is not None and best_ask is not None:
+        if (best_ask - best_bid) > tick_size + 1e-9:
+            maker_price = round(min(best_bid + tick_size, best_ask - tick_size), 4)
+        else:
+            maker_price = round(best_bid, 4)
+    elif best_bid is not None:
+        maker_price = round(best_bid, 4)
+
+    if maker_price is not None and 0.0 < maker_price < 1.0:
+        maker_odd = 1.0 / maker_price
+        ev_maker = calculate_ev(p_model, maker_odd)
+        k_maker = min(calculate_kelly_fraction(p_model, maker_odd) * kelly_multiplier, max_stake_pct)
+        stake_maker = round(bankroll_usd * k_maker, 2)
+    else:
+        ev_maker = -1.0
+        k_maker = 0.0
+        stake_maker = 0.0
+
+    # 2. Taker (VWAP + taxa parabólica)
+    vwap_taker: Optional[float] = None
+    taker_fee = 0.0
+    eff_taker: Optional[float] = None
+    ev_taker = -1.0
+    k_taker = 0.0
+    stake_taker = 0.0
+    taker_filled = False
+
+    if best_ask is not None and 0.0 < best_ask < 1.0:
+        prelim_eff = best_ask + calculate_polymarket_taker_fee(best_ask, fee_rate)
+        prelim_stake = 1.0
+        if 0.0 < prelim_eff < 1.0:
+            prelim_k = min(calculate_kelly_fraction(p_model, 1.0 / prelim_eff) * kelly_multiplier, max_stake_pct)
+            if prelim_k > 0.0:
+                prelim_stake = max(round(bankroll_usd * prelim_k, 2), 1.0)
+
+        vwap_taker, _, taker_filled = calculate_vwap_for_usd(parsed_asks, prelim_stake)
+        if vwap_taker is not None and 0.0 < vwap_taker < 1.0:
+            taker_fee = calculate_polymarket_taker_fee(vwap_taker, fee_rate)
+            eff_taker = vwap_taker + taker_fee
+            if 0.0 < eff_taker < 1.0:
+                taker_odd = 1.0 / eff_taker
+                ev_taker = calculate_ev(p_model, taker_odd)
+                k_taker = min(calculate_kelly_fraction(p_model, taker_odd) * kelly_multiplier, max_stake_pct)
+                stake_taker = round(bankroll_usd * k_taker, 2)
+
+    return CLOBSideEvaluation(
+        side=side,
+        model_prob=round(p_model, 4),
+        best_bid=best_bid,
+        best_ask=best_ask,
+        spread=spread,
+        top5_ask_depth_usd=top5_ask_depth,
+        maker_price=maker_price,
+        ev_maker=round(ev_maker, 4),
+        kelly_maker_fraction=round(k_maker, 4),
+        stake_maker_usd=stake_maker,
+        vwap_taker=round(vwap_taker, 4) if vwap_taker is not None else None,
+        taker_fee_per_share=round(taker_fee, 5),
+        effective_taker_price=round(eff_taker, 4) if eff_taker is not None else None,
+        ev_taker=round(ev_taker, 4),
+        kelly_taker_fraction=round(k_taker, 4),
+        stake_taker_usd=stake_taker,
+        taker_filled=taker_filled,
+    )
+
+
+def evaluate_clob_opportunity(
+    p_model_radiant: float,
+    rad_bids: Sequence[Any],
+    rad_asks: Sequence[Any],
+    dire_bids: Sequence[Any],
+    dire_asks: Sequence[Any],
+    bankroll_usd: float = 1000.0,
+    fee_rate: float = 0.05,
+    kelly_multiplier: float = 0.25,
+    max_stake_pct: float = 0.05,
+    min_ev: float = 0.03,
+    max_spread: float = 0.12,
+    min_depth_usd: float = 50.0,
+    tick_size: float = 0.01,
+) -> CLOBBetOpportunity:
+    """Avalia oportunidades Maker e Taker em um mercado binário do Polymarket CLOB."""
+    rad_eval = _evaluate_clob_side(
+        "radiant", p_model_radiant, rad_bids, rad_asks,
+        bankroll_usd, fee_rate, kelly_multiplier, max_stake_pct, tick_size,
+    )
+    dire_eval = _evaluate_clob_side(
+        "dire", 1.0 - p_model_radiant, dire_bids, dire_asks,
+        bankroll_usd, fee_rate, kelly_multiplier, max_stake_pct, tick_size,
+    )
+
+    best_eval = rad_eval if max(rad_eval.ev_maker, rad_eval.ev_taker) >= max(dire_eval.ev_maker, dire_eval.ev_taker) else dire_eval
+
+    spread_ok = best_eval.spread is not None and best_eval.spread <= max_spread
+    depth_ok = best_eval.top5_ask_depth_usd >= min_depth_usd
+
+    actionable_maker = spread_ok and depth_ok and best_eval.ev_maker >= min_ev and best_eval.stake_maker_usd > 0.0
+    actionable_taker = (
+        spread_ok
+        and depth_ok
+        and best_eval.taker_filled
+        and best_eval.ev_taker >= min_ev
+        and best_eval.stake_taker_usd > 0.0
+    )
+
+    if actionable_taker:
+        preferred = "taker"
+        reason = (
+            f"Entrada +EV Taker/Maker em {best_eval.side.upper()}! "
+            f"EV_taker=+{best_eval.ev_taker*100:.1f}% (eff={best_eval.effective_taker_price}), "
+            f"EV_maker=+{best_eval.ev_maker*100:.1f}% (price={best_eval.maker_price})."
+        )
+    elif actionable_maker:
+        preferred = "maker"
+        reason = (
+            f"Entrada +EV Maker (0% taxa) em {best_eval.side.upper()}: "
+            f"EV_maker=+{best_eval.ev_maker*100:.1f}% a {best_eval.maker_price} "
+            f"(Taker EV={best_eval.ev_taker*100:.1f}%)."
+        )
+    else:
+        preferred = None
+        blocks = []
+        if not spread_ok:
+            blocks.append(f"spread={best_eval.spread} > {max_spread}")
+        if not depth_ok:
+            blocks.append(f"depth=${best_eval.top5_ask_depth_usd} < ${min_depth_usd}")
+        if best_eval.ev_maker < min_ev:
+            blocks.append(f"EV_maker={best_eval.ev_maker*100:.1f}% < {min_ev*100:.1f}%")
+        reason = f"Sem entrada acionável em {best_eval.side.upper()} ({', '.join(blocks)})."
+
+    return CLOBBetOpportunity(
+        best_side=best_eval.side if (actionable_maker or actionable_taker) else None,
+        preferred_mode=preferred,
+        radiant_eval=rad_eval,
+        dire_eval=dire_eval,
+        is_actionable_maker=actionable_maker,
+        is_actionable_taker=actionable_taker,
+        reason=reason,
     )

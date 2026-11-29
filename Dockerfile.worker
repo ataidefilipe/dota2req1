@@ -1,0 +1,26 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Instala PyTorch CPU primeiro para manter imagem leve no Railway
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src/ ./src/
+COPY models/ ./models/
+COPY data/constants/ ./data/constants/
+COPY data/heroes.json ./data/heroes.json
+COPY data/processed/feature_map.json ./data/processed/feature_map.json
+COPY scripts/ ./scripts/
+
+CMD ["sh", "-c", "python -m src.polymarket.worker --poll-seconds ${POLL_SECONDS:-20} --bankroll ${PAPER_BANKROLL_USD:-1000}"]

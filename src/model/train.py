@@ -11,7 +11,30 @@ from ..features.composition_features import CompositionScaler, FEATURE_NAMES
 
 logger = logging.getLogger(__name__)
 
-def train_model(data_dir='data/processed', model_dir='models', reports_dir='reports'):
+def _compute_segmented_metrics(y_true: np.ndarray, probs: np.ndarray, meta_slice: list) -> dict:
+    segments = {
+        'pro': [i for i, m in enumerate(meta_slice) if m.get('dataset') == 'pro'],
+        'cm': [i for i, m in enumerate(meta_slice) if m.get('game_mode') == 2],
+        'allpick': [i for i, m in enumerate(meta_slice) if m.get('game_mode') == 22],
+    }
+    out = {}
+    for seg_name, idxs in segments.items():
+        if len(idxs) < 5:
+            continue
+        yt = y_true[idxs]
+        yp = probs[idxs]
+        seg_auc = round(float(roc_auc_score(yt, yp)), 4) if len(np.unique(yt)) > 1 else None
+        out[seg_name] = {
+            'n': len(idxs),
+            'log_loss': round(float(log_loss(yt, yp, labels=[0, 1])), 4),
+            'roc_auc': seg_auc,
+            'brier_score': round(float(brier_score_loss(yt, yp)), 4),
+            'accuracy': round(float(accuracy_score(yt, (yp >= 0.5).astype(int))), 4),
+        }
+    return out
+
+
+def train_model(data_dir='data/processed', model_dir='models', reports_dir='reports', eval_patch: int = None, target_patch_weight: float = 1.0):
     # Paths
     x_path = os.path.join(data_dir, 'X.npz')
     y_path = os.path.join(data_dir, 'y.npy')
@@ -34,23 +57,43 @@ def train_model(data_dir='data/processed', model_dir='models', reports_dir='repo
         logger.error("Mismatch in dataset dimensions.")
         return
 
-    # Temporal Split (80/20)
+    # Temporal Split (80/20 global ou congelando últimos 20% de eval_patch)
     n_total = len(y)
-    n_train = int(n_total * 0.8)
+    if eval_patch is not None:
+        eval_indices = [i for i, m in enumerate(meta) if m.get('patch_id') == eval_patch]
+        if len(eval_indices) < 10:
+            raise ValueError(f"Poucas partidas para eval_patch={eval_patch} ({len(eval_indices)}).")
+        n_eval_train = int(len(eval_indices) * 0.8)
+        test_idx = eval_indices[n_eval_train:]
+        test_set = set(test_idx)
+        train_idx = [i for i in range(n_total) if i not in test_set]
+        sample_weight_train = np.array(
+            [float(target_patch_weight) if meta[i].get('patch_id') == eval_patch else 1.0 for i in train_idx],
+            dtype=np.float32,
+        )
+    else:
+        n_train = int(n_total * 0.8)
+        train_idx = list(range(n_train))
+        test_idx = list(range(n_train, n_total))
+        sample_weight_train = None
 
-    X_train_base = X[:n_train]
-    y_train = y[:n_train]
-    X_test_base = X[n_train:]
-    y_test = y[n_train:]
+    X_train_base = X[train_idx]
+    y_train = y[train_idx]
+    X_test_base = X[test_idx]
+    y_test = y[test_idx]
+    meta_test = [meta[i] for i in test_idx]
 
-    logger.info(f"Split Temporal: Treino={n_train}, Teste={n_total - n_train}")
+    logger.info(
+        f"Split Temporal (eval_patch={eval_patch}, weight={target_patch_weight}): "
+        f"Treino={len(train_idx)}, Teste={len(test_idx)}"
+    )
 
     comp_scaler = None
     if comp is not None:
         logger.info(f"Carregando features de composição: shape={comp.shape}")
         comp_scaler = CompositionScaler()
-        comp_train = comp_scaler.fit_transform(comp[:n_train])
-        comp_test = comp_scaler.transform(comp[n_train:])
+        comp_train = comp_scaler.fit_transform(comp[train_idx])
+        comp_test = comp_scaler.transform(comp[test_idx])
 
         X_train_full = sparse.hstack([X_train_base, sparse.csr_matrix(comp_train)], format='csr')
         X_test_full = sparse.hstack([X_test_base, sparse.csr_matrix(comp_test)], format='csr')
@@ -69,7 +112,7 @@ def train_model(data_dir='data/processed', model_dir='models', reports_dir='repo
 
     benchmark_results = {}
     for name, (clf, xtr, xte) in models_to_test.items():
-        clf.fit(xtr, y_train)
+        clf.fit(xtr, y_train, sample_weight=sample_weight_train)
         probs_tr = clf.predict_proba(xtr)[:, 1]
         probs_te = clf.predict_proba(xte)[:, 1]
 
@@ -91,6 +134,13 @@ def train_model(data_dir='data/processed', model_dir='models', reports_dir='repo
     # Escolha do modelo de produção: LR C=0.1 com features de composição
     best_clf, X_tr_prod, X_te_prod = models_to_test['lr_c0.1_comp']
     prod_metrics = benchmark_results['lr_c0.1_comp']
+    prod_probs_te = best_clf.predict_proba(X_te_prod)[:, 1]
+    segmented_test = _compute_segmented_metrics(y_test, prod_probs_te, meta_test)
+    for seg_name, seg_vals in segmented_test.items():
+        logger.info(
+            f"Teste [{seg_name:8}] (n={seg_vals['n']}) | LogLoss: {seg_vals['log_loss']:.4f} | "
+            f"AUC: {seg_vals['roc_auc']} | Brier: {seg_vals['brier_score']:.4f} | Acc: {seg_vals['accuracy']*100:.2f}%"
+        )
 
     # Log dos coeficientes de composição
     if comp is not None:
@@ -117,20 +167,37 @@ def train_model(data_dir='data/processed', model_dir='models', reports_dir='repo
 
     metrics = {
         'n_samples': int(n_total),
-        'n_train': int(n_train),
-        'n_test': int(n_total - n_train),
+        'n_train': int(len(train_idx)),
+        'n_test': int(len(test_idx)),
+        'eval_patch': eval_patch,
+        'target_patch_weight': float(target_patch_weight),
         'train_log_loss': prod_metrics['train_log_loss'],
         'test_log_loss': prod_metrics['test_log_loss'],
         'test_roc_auc': prod_metrics['test_roc_auc'],
         'test_brier_score': prod_metrics['test_brier_score'],
-        'test_accuracy': prod_metrics['test_accuracy']
+        'test_accuracy': prod_metrics['test_accuracy'],
+        'segmented_test': segmented_test,
     }
     with open(os.path.join(reports_dir, 'metrics.json'), 'w') as f:
         json.dump(metrics, f, indent=2)
     logger.info(f"Métricas salvas em {os.path.join(reports_dir, 'metrics.json')}")
 
 if __name__ == "__main__":
+    import argparse
     from ..logger import setup_logging
     setup_logging()
-    train_model()
+    parser = argparse.ArgumentParser(description="Treinamento Regressão Logística")
+    parser.add_argument("--data-dir", type=str, default="data/processed")
+    parser.add_argument("--model-dir", type=str, default="models")
+    parser.add_argument("--reports-dir", type=str, default="reports")
+    parser.add_argument("--eval-patch", type=int, default=None, help="Congelar últimos 20% deste patch como teste")
+    parser.add_argument("--target-patch-weight", type=float, default=1.0, help="Peso amostral no treino para eval_patch")
+    args = parser.parse_args()
+    train_model(
+        data_dir=args.data_dir,
+        model_dir=args.model_dir,
+        reports_dir=args.reports_dir,
+        eval_patch=args.eval_patch,
+        target_patch_weight=args.target_patch_weight,
+    )
 

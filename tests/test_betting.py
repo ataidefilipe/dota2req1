@@ -7,6 +7,9 @@ from src.betting.engine import (
     calculate_kelly_fraction,
     evaluate_betting_opportunity,
     simulate_bankroll_growth,
+    calculate_polymarket_taker_fee,
+    calculate_vwap_for_usd,
+    evaluate_clob_opportunity,
 )
 
 
@@ -142,3 +145,79 @@ def test_simulate_bankroll_growth_zero_edge():
     )
     assert sim.median_final_bankroll == 1000.0
     assert sim.risk_of_ruin == 0.0
+
+
+def test_polymarket_parabolic_taker_fee():
+    """Taxa parabólica de taker deve ser máxima em p=0.50 e menor nos extremos."""
+    fee_mid = calculate_polymarket_taker_fee(0.50, fee_rate=0.05)
+    fee_edge = calculate_polymarket_taker_fee(0.10, fee_rate=0.05)
+    assert pytest.approx(fee_mid, 1e-6) == 0.0125
+    assert pytest.approx(fee_edge, 1e-6) == 0.0045
+    assert fee_mid > fee_edge
+    assert calculate_polymarket_taker_fee(0.0, fee_rate=0.05) == 0.0
+
+
+def test_calculate_vwap_multi_level():
+    """VWAP deve ponderar múltiplos níveis do book e sinalizar preenchimento parcial."""
+    asks = [(0.40, 25.0), (0.50, 100.0)]  # $10 no nível 1 + $50 no nível 2
+    vwap, avail, filled = calculate_vwap_for_usd(asks, target_usd=35.0)
+    # $10 -> 25 shares @ 0.40; $25 -> 50 shares @ 0.50 => total $35 / 75 shares = 0.4667
+    assert filled is True
+    assert avail == 60.0
+    assert pytest.approx(vwap, 0.001) == 35.0 / 75.0
+
+    _, _, filled_excess = calculate_vwap_for_usd(asks, target_usd=80.0)
+    assert filled_excess is False
+
+
+def test_evaluate_clob_opportunity_maker_vs_taker_and_gates():
+    """Valida vantagem de Maker 0% vs Taker com taxa e travas de liquidez/spread."""
+    # Radiant p_model = 0.65; book tem Bid=0.50, Ask=0.58 (spread=0.08)
+    rad_bids = [(0.50, 200.0)]
+    rad_asks = [(0.58, 300.0)]
+    dire_bids = [(0.42, 200.0)]
+    dire_asks = [(0.50, 300.0)]
+
+    opp = evaluate_clob_opportunity(
+        p_model_radiant=0.65,
+        rad_bids=rad_bids,
+        rad_asks=rad_asks,
+        dire_bids=dire_bids,
+        dire_asks=dire_asks,
+        bankroll_usd=1000.0,
+        fee_rate=0.05,
+        min_ev=0.03,
+        max_spread=0.12,
+        min_depth_usd=50.0,
+    )
+    assert opp.is_actionable_maker is True
+    assert opp.is_actionable_taker is True
+    assert opp.best_side == "radiant"
+    assert opp.radiant_eval.ev_maker > opp.radiant_eval.ev_taker
+    assert opp.radiant_eval.maker_price == 0.51
+
+    # Spread alto demais bloqueia entrada
+    opp_wide = evaluate_clob_opportunity(
+        p_model_radiant=0.65,
+        rad_bids=[(0.20, 500.0)],
+        rad_asks=[(0.58, 500.0)],
+        dire_bids=dire_bids,
+        dire_asks=dire_asks,
+        max_spread=0.12,
+    )
+    assert opp_wide.is_actionable_maker is False
+    assert opp_wide.is_actionable_taker is False
+    assert "spread=" in opp_wide.reason
+
+    # Liquidez insuficiente bloqueia entrada
+    opp_thin = evaluate_clob_opportunity(
+        p_model_radiant=0.65,
+        rad_bids=[(0.50, 5.0)],
+        rad_asks=[(0.54, 10.0)],  # apenas $5.40 no ask
+        dire_bids=dire_bids,
+        dire_asks=[(0.46, 10.0)],
+        min_depth_usd=50.0,
+    )
+    assert opp_thin.is_actionable_maker is False
+    assert opp_thin.is_actionable_taker is False
+    assert "depth=" in opp_thin.reason

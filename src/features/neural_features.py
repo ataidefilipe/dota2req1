@@ -216,6 +216,9 @@ class NeuralFeatureEncoder:
         res = {
             'match_id': match.get('match_id'),
             'start_time': match.get('start_time'),
+            'patch_id': match.get('patch_id'),
+            'dataset': match.get('dataset'),
+            'game_mode': match.get('game_mode'),
             'rad_picks': rad_picks,
             'dire_picks': dire_picks,
             'rad_bans': rad_bans,
@@ -296,25 +299,41 @@ class NeuralFeatureEncoder:
         return encoder
 
 
-def extract_raw_matches_from_db(db_path: str = None, patch_id: Optional[int] = None) -> List[Dict[str, Any]]:
+def extract_raw_matches_from_db(
+    db_path: str = None,
+    patch_id: Optional[int] = None,
+    patches: Optional[Tuple[int, ...]] = None,
+    game_modes: Tuple[int, ...] = (2, 22),
+    datasets: Optional[List[str]] = None,
+) -> List[Dict[str, Any]]:
     """
     Extrai do SQLite todas as partidas válidas com seus respectivos draft events e players,
     ordenadas por start_time ASC para split temporal estrito.
     """
     db_file = db_path or Config.SQLITE_PATH
-    logger.info(f"Extraindo partidas do banco SQLite: {db_file} (Filtro Patch: {patch_id or 'Todos'})")
+    patch_label = patches or patch_id or 'Todos'
+    logger.info(f"Extraindo partidas do banco SQLite: {db_file} (Patch: {patch_label}, game_modes={game_modes})")
 
     with sqlite3.connect(db_file) as conn:
         # 1. Partidas
-        query_matches = """
-            SELECT match_id, radiant_win, patch_id, start_time, duration, dataset
+        gm_placeholders = ','.join('?' for _ in game_modes)
+        query_matches = f"""
+            SELECT match_id, radiant_win, patch_id, start_time, duration, dataset, game_mode
             FROM matches
-            WHERE duration >= 1800 AND game_mode = 2 AND radiant_win IS NOT NULL
+            WHERE duration >= 1800 AND game_mode IN ({gm_placeholders}) AND radiant_win IS NOT NULL
         """
-        params = []
-        if patch_id is not None:
+        params: List[Any] = list(game_modes)
+        if patches:
+            p_placeholders = ','.join('?' for _ in patches)
+            query_matches += f" AND patch_id IN ({p_placeholders})"
+            params.extend(patches)
+        elif patch_id is not None:
             query_matches += " AND patch_id = ?"
             params.append(patch_id)
+        if datasets:
+            ds_placeholders = ','.join('?' for _ in datasets)
+            query_matches += f" AND dataset IN ({ds_placeholders})"
+            params.extend(datasets)
         query_matches += " ORDER BY start_time ASC, match_id ASC"
         matches_rows = conn.execute(query_matches, params).fetchall()
         if not matches_rows:
@@ -362,7 +381,7 @@ def extract_raw_matches_from_db(db_path: str = None, patch_id: Optional[int] = N
 
     # 4. Consolidar lista de dicionários
     results = []
-    for mid, radiant_win, patch_id, start_time, duration, dataset in matches_rows:
+    for mid, radiant_win, patch_id, start_time, duration, dataset, game_mode in matches_rows:
         draft = events_by_match.get(mid, {'rad_picks': [], 'dire_picks': [], 'rad_bans': [], 'dire_bans': []})
         players = players_by_match.get(mid, {'rad_players': [], 'dire_players': []})
 
@@ -375,6 +394,7 @@ def extract_raw_matches_from_db(db_path: str = None, patch_id: Optional[int] = N
                 'start_time': start_time,
                 'duration': duration,
                 'dataset': dataset,
+                'game_mode': game_mode,
                 'rad_picks': draft['rad_picks'],
                 'dire_picks': draft['dire_picks'],
                 'rad_bans': draft['rad_bans'],
@@ -392,32 +412,48 @@ def prepare_neural_dataset(
     train_ratio: float = 0.70,
     val_ratio: float = 0.15,
     test_ratio: float = 0.15,
-    patch_id: Optional[int] = None
+    patch_id: Optional[int] = None,
+    patches: Optional[Tuple[int, ...]] = None,
+    eval_patch: Optional[int] = None,
+    game_modes: Tuple[int, ...] = (2, 22),
+    datasets: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """
     Executa o pipeline completo da Fase 2:
-    - Extrai snapshot do banco (opcionalmente filtrado por patch)
-    - Aplica split temporal 70 / 15 / 15 por start_time
+    - Extrai snapshot do banco (opcionalmente filtrado por patch(es) e game_modes)
+    - Aplica split temporal 70 / 15 / 15 por start_time (ou sobre eval_patch mantendo patches anteriores no treino)
     - Fit do encoder unicamente no treino
     - Serializa encoder.json, splits.json e amostras codificadas (.joblib)
     """
-    matches = extract_raw_matches_from_db(patch_id=patch_id)
+    matches = extract_raw_matches_from_db(patch_id=patch_id, patches=patches, game_modes=game_modes, datasets=datasets)
     if not matches:
         raise ValueError("Nenhuma partida válida disponível para processar.")
 
     n_total = len(matches)
-    n_train = int(n_total * train_ratio)
-    n_val = int(n_total * val_ratio)
-
-    train_raw = matches[:n_train]
-    val_raw = matches[n_train:n_train + n_val]
-    test_raw = matches[n_train + n_val:]
+    if eval_patch is not None:
+        eval_matches = [m for m in matches if m.get('patch_id') == eval_patch]
+        prior_matches = [m for m in matches if m.get('patch_id') != eval_patch]
+        if not eval_matches:
+            raise ValueError(f"Nenhuma partida encontrada para eval_patch={eval_patch}.")
+        n_e = len(eval_matches)
+        n_e_train = int(n_e * train_ratio)
+        n_e_val = int(n_e * val_ratio)
+        eval_train = eval_matches[:n_e_train]
+        val_raw = eval_matches[n_e_train:n_e_train + n_e_val]
+        test_raw = eval_matches[n_e_train + n_e_val:]
+        train_raw = sorted(prior_matches + eval_train, key=lambda m: (m['start_time'], m['match_id']))
+    else:
+        n_train = int(n_total * train_ratio)
+        n_val = int(n_total * val_ratio)
+        train_raw = matches[:n_train]
+        val_raw = matches[n_train:n_train + n_val]
+        test_raw = matches[n_train + n_val:]
 
     logger.info(
-        f"Split Temporal: Total={n_total} (Patch {patch_id or 'Todos'}) | "
-        f"Treino={len(train_raw)} (70%) | "
-        f"Validação={len(val_raw)} (15%) | "
-        f"Teste={len(test_raw)} (15%)"
+        f"Split Temporal: Total={n_total} (Patch {patches or patch_id or 'Todos'}, eval_patch={eval_patch}) | "
+        f"Treino={len(train_raw)} | "
+        f"Validação={len(val_raw)} | "
+        f"Teste={len(test_raw)}"
     )
 
     # Fit apenas no treino
@@ -476,8 +512,23 @@ if __name__ == "__main__":
     setup_logging()
 
     parser = argparse.ArgumentParser(description="Extração e Preparação de Features Neurais")
-    parser.add_argument("--patch", type=int, default=None, help="Filtrar por patch específico (ex: 59)")
+    parser.add_argument("--patch", type=int, default=None, help="Filtrar por patch específico (ex: 61)")
+    parser.add_argument("--patches", type=str, default=None, help="Lista de patches separados por vírgula (ex: 60,61)")
+    parser.add_argument("--eval-patch", type=int, default=None, help="Patch alvo cujo 15%% val e 15%% test ficam congelados")
+    parser.add_argument("--game-modes", type=str, default="2,22", help="Game modes aceitos separados por vírgula (ex: 2 ou 2,22)")
+    parser.add_argument("--datasets", type=str, default=None, help="Datasets filtrados separados por vírgula (opcional)")
     parser.add_argument("--output-dir", type=str, default="data/processed_neural")
     args = parser.parse_args()
 
-    prepare_neural_dataset(output_dir=args.output_dir, patch_id=args.patch)
+    patches_tuple = tuple(int(x.strip()) for x in args.patches.split(",") if x.strip()) if args.patches else None
+    gm_tuple = tuple(int(x.strip()) for x in args.game_modes.split(",") if x.strip())
+    ds_list = [x.strip() for x in args.datasets.split(",") if x.strip()] if args.datasets else None
+
+    prepare_neural_dataset(
+        output_dir=args.output_dir,
+        patch_id=args.patch,
+        patches=patches_tuple,
+        eval_patch=args.eval_patch,
+        game_modes=gm_tuple,
+        datasets=ds_list,
+    )

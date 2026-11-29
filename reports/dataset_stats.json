@@ -1,30 +1,37 @@
 {
+  "patch_filter": 61,
   "matches_by_dataset": {
-    "community": 3192,
-    "pro": 2895
+    "pro": 85,
+    "public_cm": 600,
+    "ranked_allpick": 1200
   },
-  "radiant_win_rate": 0.5089535074749466,
-  "total_matches": 6087,
+  "matches_by_game_mode": {
+    "2": 685,
+    "22": 1200
+  },
+  "radiant_win_rate": 0.47214854111405835,
+  "total_matches": 1885,
   "duration_minutes": {
-    "min": 30.0,
-    "avg": 41.22,
-    "max": 111.63
+    "min": 30.03,
+    "avg": 42.86,
+    "max": 106.03
   },
   "matches_by_patch": {
-    "60": 6087
+    "61": 1885
   },
   "player_telemetry": {
-    "total_players_recorded": 60870,
-    "players_with_rank_tier": 48813,
-    "rank_tier_coverage_pct": 80.19,
-    "players_with_computed_mmr": 28815,
-    "computed_mmr_coverage_pct": 47.34,
-    "avg_computed_mmr": 4213.07
+    "total_players_recorded": 18850,
+    "players_with_rank_tier": 17827,
+    "rank_tier_coverage_pct": 94.57,
+    "avg_rank_tier": 64.67,
+    "players_with_computed_mmr": 17264,
+    "computed_mmr_coverage_pct": 91.59,
+    "avg_computed_mmr": 4165.34
   },
   "time_range": {
-    "start_timestamp": 1774314551,
-    "start_utc": "2026-03-24 01:09:11 UTC",
-    "end_timestamp": 1792696356,
-    "end_utc": "2026-10-22 19:12:36 UTC"
+    "start_timestamp": 1795037289,
+    "start_utc": "2026-11-18 21:28:09 UTC",
+    "end_timestamp": 1795876266,
+    "end_utc": "2026-11-28 14:31:06 UTC"
   }
 }

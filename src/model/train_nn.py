@@ -79,7 +79,9 @@ def train_neural_network(
     label_smoothing: float = 0.06,
     augment_symmetry: bool = True,
     patience: int = 20,
-    seed: int = 42
+    seed: int = 42,
+    eval_patch: int = None,
+    target_patch_weight: float = 1.0,
 ):
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -146,6 +148,7 @@ def train_neural_network(
                     'mmr': torch.stack([batch_dev['mmr'][:, 1], batch_dev['mmr'][:, 0]], dim=1),
                     'skill_masks': torch.stack([batch_dev['skill_masks'][:, 1], batch_dev['skill_masks'][:, 0]], dim=1),
                     'patch': batch_dev['patch'],
+                    'patch_ids': batch_dev['patch_ids'],
                     'target': 1.0 - batch_dev['target'],
                     'match_ids': batch_dev['match_ids'],
                     'composition_delta': -batch_dev['composition_delta'] if 'composition_delta' in batch_dev else None
@@ -167,7 +170,12 @@ def train_neural_network(
             else:
                 targets_smooth = targets
 
-            loss = criterion(logits, targets_smooth)
+            if eval_patch is not None and target_patch_weight != 1.0 and 'patch_ids' in train_batch:
+                loss_vec = nn.functional.binary_cross_entropy_with_logits(logits, targets_smooth, reduction='none')
+                weights = torch.where(train_batch['patch_ids'] == eval_patch, float(target_patch_weight), 1.0)
+                loss = (loss_vec * weights).sum() / weights.sum().clamp(min=1e-6)
+            else:
+                loss = criterion(logits, targets_smooth)
             loss.backward()
 
             # Gradient Clipping
@@ -244,6 +252,29 @@ def train_neural_network(
     test_calib_auc = float(roc_auc_score(test_targets_np, test_calib_probs))
     test_calib_brier = float(np.mean((test_calib_probs - test_targets_np) ** 2))
 
+    # Avaliação segmentada no teste (pro, cm, allpick)
+    test_samples = getattr(test_loader.dataset, 'samples', [])
+    segmented_test = {}
+    if len(test_samples) == len(test_targets_np):
+        seg_defs = {
+            'pro': [i for i, s in enumerate(test_samples) if s.get('dataset') == 'pro'],
+            'cm': [i for i, s in enumerate(test_samples) if s.get('game_mode') == 2],
+            'allpick': [i for i, s in enumerate(test_samples) if s.get('game_mode') == 22],
+        }
+        for seg_name, idxs in seg_defs.items():
+            if len(idxs) < 5:
+                continue
+            yt = test_targets_np[idxs]
+            yp = test_calib_probs[idxs]
+            seg_auc = round(float(roc_auc_score(yt, yp)), 4) if len(np.unique(yt)) > 1 else None
+            segmented_test[seg_name] = {
+                'n': len(idxs),
+                'log_loss': round(float(log_loss(yt, yp, labels=[0, 1])), 4),
+                'roc_auc': seg_auc,
+                'brier_score': round(float(np.mean((yp - yt) ** 2)), 4),
+                'accuracy': round(float(accuracy_score(yt, (yp >= 0.5).astype(int))), 4),
+            }
+
     logger.info("=" * 60)
     logger.info("RESULTADOS NO CONJUNTO DE TESTE (CONGELADO):")
     logger.info(f"Log Loss (Sem Calibrar): {test_eval['loss']:.4f}")
@@ -251,6 +282,8 @@ def train_neural_network(
     logger.info(f"Acurácia:                {test_calib_acc * 100:.2f}%")
     logger.info(f"ROC-AUC:                 {test_calib_auc:.4f}")
     logger.info(f"Brier Score:             {test_calib_brier:.4f}")
+    for seg_name, sv in segmented_test.items():
+        logger.info(f"  [{seg_name:8}] n={sv['n']} | LogLoss={sv['log_loss']:.4f} | AUC={sv['roc_auc']} | Acc={sv['accuracy']*100:.2f}%")
     logger.info("=" * 60)
 
     # 6. Salvar Artefato Autocontido em models/draft_win_nn/
@@ -281,6 +314,9 @@ def train_neural_network(
         'test_roc_auc': round(test_calib_auc, 4),
         'test_brier_score': round(test_calib_brier, 4),
         'optimal_temperature': round(scaler.temperature, 4),
+        'eval_patch': eval_patch,
+        'target_patch_weight': float(target_patch_weight),
+        'segmented_test': segmented_test,
         'history': history[-20:] # últimas 20 épocas
     }
 
@@ -299,6 +335,9 @@ if __name__ == "__main__":
     setup_logging()
 
     parser = argparse.ArgumentParser(description="Treinamento da Rede Neural Dota 2 Win Predictor")
+    parser.add_argument("--data-dir", type=str, default="data/processed_neural", help="Diretório do dataset neural")
+    parser.add_argument("--output-dir", type=str, default="models/draft_win_nn", help="Diretório de saída do modelo")
+    parser.add_argument("--reports-dir", type=str, default="reports", help="Diretório de relatórios")
     parser.add_argument("--epochs", type=int, default=100, help="Máximo de épocas de treino")
     parser.add_argument("--batch-size", type=int, default=32, help="Tamanho do lote")
     parser.add_argument("--lr", type=float, default=3e-4, help="Taxa de aprendizado inicial")
@@ -307,9 +346,14 @@ if __name__ == "__main__":
     parser.add_argument("--label-smoothing", type=float, default=0.06, help="Taxa de label smoothing")
     parser.add_argument("--no-augment", action="store_true", help="Desativar aumento de dados por simetria")
     parser.add_argument("--patience", type=int, default=20, help="Paciência do early stopping")
+    parser.add_argument("--eval-patch", type=int, default=None, help="Patch alvo ponderado durante o treino")
+    parser.add_argument("--target-patch-weight", type=float, default=1.0, help="Peso da loss para amostras do eval_patch")
     args = parser.parse_args()
 
     train_neural_network(
+        data_dir=args.data_dir,
+        output_dir=args.output_dir,
+        reports_dir=args.reports_dir,
         epochs=args.epochs,
         batch_size=args.batch_size,
         lr=args.lr,
@@ -317,5 +361,7 @@ if __name__ == "__main__":
         dropout=args.dropout,
         label_smoothing=args.label_smoothing,
         augment_symmetry=not args.no_augment,
-        patience=args.patience
+        patience=args.patience,
+        eval_patch=args.eval_patch,
+        target_patch_weight=args.target_patch_weight,
     )

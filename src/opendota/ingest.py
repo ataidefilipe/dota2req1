@@ -3,7 +3,7 @@ import argparse
 import sys
 import os
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from .client import OpenDotaClient
 from ..db import repo
 from ..config import Config
@@ -13,7 +13,8 @@ logger = logging.getLogger(__name__)
 
 PATCH_TIMESTAMPS = {
     59: {"start": 1765849783, "end": 1774313459, "name": "7.40"},
-    60: {"start": 1774313459, "end": None, "name": "7.41"},
+    60: {"start": 1774313459, "end": 1795037287, "name": "7.41"},
+    61: {"start": 1795037287, "end": None, "name": "7.42"},
 }
 
 def get_patch_time_bounds(patch_id: int):
@@ -43,7 +44,15 @@ def get_patch_time_bounds(patch_id: int):
 
     return None, None
 
-def fetch_and_save_match(client: OpenDotaClient, match_id: int, dataset: str, target_patch: int = None, max_leaver_status: int = 0) -> bool:
+def fetch_and_save_match(
+    client: OpenDotaClient,
+    match_id: int,
+    dataset: str,
+    target_patch: int = None,
+    max_leaver_status: int = 0,
+    allowed_game_modes: tuple = (2,),
+    min_avg_rank_tier: int = None,
+) -> bool:
     """
     Fetches full match details, validates quality filters,
     and atomically saves match, draft_events, and match_players.
@@ -57,8 +66,14 @@ def fetch_and_save_match(client: OpenDotaClient, match_id: int, dataset: str, ta
             logger.warning(f"Match {match_id} not found or empty.")
             return False
 
-        # Apply Quality Filters (Captain's Mode, 10 picks, 5/side, duration >= 30m, leavers <= max_leaver_status, target_patch)
-        if not is_valid_match(data, target_patch=target_patch, max_leaver_status=max_leaver_status):
+        # Apply Quality Filters
+        if not is_valid_match(
+            data,
+            target_patch=target_patch,
+            max_leaver_status=max_leaver_status,
+            allowed_game_modes=allowed_game_modes,
+            min_avg_rank_tier=min_avg_rank_tier,
+        ):
             logger.debug(f"Match {match_id} filtered out (criteria not met).")
             return False
 
@@ -376,6 +391,175 @@ def ingest_patch_community_matches(patch_id: int = None, limit: int = 500):
     finally:
         logger.info(f"Ingestão comunitária do Patch {patch_id} finalizada. Total salvo: {matches_saved} (Escaneadas: {total_scanned})")
 
+def ingest_patch_public_cm_matches(patch_id: int = None, min_rank: int = 50, limit: int = 500):
+    """
+    Ingere partidas públicas/Battle Cup em Captain's Mode (game_mode=2, lobby_type IN (1,7,9))
+    do patch especificado via OpenDota Explorer em public_matches.
+    """
+    if patch_id is None:
+        patch_id = Config.TARGET_PATCH
+
+    client = OpenDotaClient()
+    dataset = "public_cm"
+    min_time, max_time = get_patch_time_bounds(patch_id)
+    where_clauses = [
+        "game_mode = 2",
+        "lobby_type IN (1, 7, 9)",
+        "duration >= 1800",
+        f"(avg_rank_tier IS NULL OR avg_rank_tier >= {int(min_rank)})",
+    ]
+    if min_time is not None:
+        where_clauses.append(f"start_time >= {min_time}")
+    if max_time is not None:
+        where_clauses.append(f"start_time < {max_time}")
+
+    sql = f"""
+    SELECT match_id
+    FROM public_matches
+    WHERE {' AND '.join(where_clauses)}
+    ORDER BY match_id ASC
+    LIMIT {max(limit * 2, 1000)}
+    """
+    logger.info(f"Consultando partidas Captain's Mode em public_matches para Patch {patch_id}...")
+    res = client.get("/explorer", params={"sql": sql})
+    if not res or "rows" not in res:
+        logger.error(f"Falha ao obter lista CM de public_matches para Patch {patch_id}.")
+        return
+
+    mids = [row["match_id"] for row in res.get("rows", [])]
+    logger.info(f"Encontradas {len(mids)} partidas CM em public_matches para o Patch {patch_id}.")
+
+    with repo.get_db_connection() as conn:
+        if mids:
+            placeholders = ','.join('?' for _ in mids)
+            existing = {r[0] for r in conn.execute(f"SELECT match_id FROM matches WHERE match_id IN ({placeholders})", mids).fetchall()}
+        else:
+            existing = set()
+
+    to_fetch = [mid for mid in mids if mid not in existing]
+    logger.info(f"{len(existing)} partidas CM já no banco. Restam {len(to_fetch)} para processar.")
+
+    matches_saved = 0
+    total_scanned = 0
+    try:
+        for mid in to_fetch:
+            total_scanned += 1
+            if fetch_and_save_match(
+                client, mid, dataset, target_patch=patch_id,
+                max_leaver_status=1, allowed_game_modes=(2,)
+            ):
+                matches_saved += 1
+                if matches_saved % 25 == 0 or matches_saved == limit:
+                    logger.info(f"[+] Match public_cm {mid} salvo ({matches_saved}/{limit} | Escaneadas: {total_scanned})")
+            if matches_saved >= limit:
+                break
+    except KeyboardInterrupt:
+        logger.warning("Interrupção pelo usuário recebida.")
+    finally:
+        logger.info(f"Ingestão public_cm Patch {patch_id} finalizada. Salvas: {matches_saved} (Escaneadas: {total_scanned})")
+
+
+def ingest_patch_public_matches(patch_id: int = None, min_rank: int = None, limit: int = 1000, max_scanned: int = 3000):
+    """
+    Ingere partidas Ranked All Pick (game_mode=22, lobby_type=7) com avg_rank_tier >= min_rank
+    distribuídas cronologicamente ao longo do patch via OpenDota Explorer (public_matches).
+    """
+    if patch_id is None:
+        patch_id = Config.TARGET_PATCH
+    if min_rank is None:
+        min_rank = Config.PUBLICMATCHES_MIN_RANK
+
+    client = OpenDotaClient()
+    dataset = "ranked_allpick"
+    min_time, max_time = get_patch_time_bounds(patch_id)
+    now_ts = int(datetime.now(timezone.utc).timestamp())
+    end_ts = max_time if max_time is not None else now_ts
+
+    candidate_mids = []
+    seen_mids = set()
+
+    if min_time is not None and end_ts > min_time:
+        n_slices = 5
+        span = end_ts - min_time
+        per_slice_limit = max(limit // n_slices + 150, 300)
+        for idx in range(n_slices):
+            s_start = min_time + int(span * idx / n_slices)
+            s_end = min_time + int(span * (idx + 1) / n_slices)
+            sql = f"""
+            SELECT match_id
+            FROM public_matches
+            WHERE game_mode = 22
+              AND lobby_type = 7
+              AND duration >= 1800
+              AND avg_rank_tier >= {int(min_rank)}
+              AND start_time >= {s_start}
+              AND start_time < {s_end}
+            ORDER BY start_time ASC
+            LIMIT {per_slice_limit}
+            """
+            res = client.get("/explorer", params={"sql": sql})
+            rows = res.get("rows", []) if res else []
+            for row in rows:
+                mid = row["match_id"]
+                if mid not in seen_mids:
+                    seen_mids.add(mid)
+                    candidate_mids.append(mid)
+        logger.info(f"Explorer (5 fatias temporais) retornou {len(candidate_mids)} candidatas Ranked All Pick (min_rank={min_rank}, Patch {patch_id}).")
+    else:
+        sql = f"""
+        SELECT match_id
+        FROM public_matches
+        WHERE game_mode = 22
+          AND lobby_type = 7
+          AND duration >= 1800
+          AND avg_rank_tier >= {int(min_rank)}
+        ORDER BY match_id DESC
+        LIMIT {max_scanned}
+        """
+        res = client.get("/explorer", params={"sql": sql})
+        for row in (res.get("rows", []) if res else []):
+            mid = row["match_id"]
+            if mid not in seen_mids:
+                seen_mids.add(mid)
+                candidate_mids.append(mid)
+
+    if not candidate_mids:
+        logger.warning("Nenhuma partida Ranked All Pick encontrada via Explorer.")
+        return
+
+    with repo.get_db_connection() as conn:
+        placeholders = ','.join('?' for _ in candidate_mids)
+        existing = {r[0] for r in conn.execute(f"SELECT match_id FROM matches WHERE match_id IN ({placeholders})", candidate_mids).fetchall()}
+
+    to_fetch = [mid for mid in candidate_mids if mid not in existing][:max_scanned]
+    logger.info(f"{len(existing)} partidas já no banco. Restam {len(to_fetch)} candidatas Ranked All Pick para buscar detalhes.")
+
+    matches_saved = 0
+    total_scanned = 0
+    try:
+        for mid in to_fetch:
+            total_scanned += 1
+            if fetch_and_save_match(
+                client,
+                mid,
+                dataset,
+                target_patch=patch_id,
+                max_leaver_status=1,
+                allowed_game_modes=(2, 22),
+                min_avg_rank_tier=min_rank,
+            ):
+                matches_saved += 1
+                if matches_saved % 50 == 0 or matches_saved == limit:
+                    logger.info(f"[+] Match AllPick {mid} salvo ({matches_saved}/{limit} | Escaneadas: {total_scanned})")
+            if matches_saved >= limit:
+                logger.info("Limite de partidas Ranked All Pick atingido.")
+                break
+    except KeyboardInterrupt:
+        logger.warning("Interrupção pelo usuário recebida.")
+    finally:
+        logger.info(f"Ingestão Ranked All Pick Patch {patch_id} finalizada. Salvas: {matches_saved} (Escaneadas: {total_scanned})")
+
+
 # Funções de compatibilidade para Patch 59
 def ingest_patch59_pro_window(limit: int = 600):
     return ingest_patch_pro_window(patch_id=59, limit=limit)
@@ -391,9 +575,12 @@ if __name__ == "__main__":
     parser.add_argument("--patch", type=int, default=Config.TARGET_PATCH, help=f"ID do patch alvo (default: {Config.TARGET_PATCH})")
     parser.add_argument("--complete-patch", action="store_true", help="Ingerir partidas pro do patch alvo via Explorer")
     parser.add_argument("--community-patch", action="store_true", help="Ingerir partidas comunitárias do patch alvo via Explorer")
+    parser.add_argument("--public-cm-patch", action="store_true", help="Ingerir partidas públicas Captain's Mode (game_mode=2) do patch alvo")
+    parser.add_argument("--public-patch", action="store_true", help="Ingerir partidas Ranked All Pick (game_mode=22) do patch alvo")
+    parser.add_argument("--min-rank", type=int, default=Config.PUBLICMATCHES_MIN_RANK, help=f"Rank tier mínimo (default: {Config.PUBLICMATCHES_MIN_RANK})")
     parser.add_argument("--complete-patch59", action="store_true", help="Compatibilidade: Ingerir partidas pro do Patch 59")
     parser.add_argument("--community-patch59", action="store_true", help="Compatibilidade: Ingerir partidas comunitárias do Patch 59")
-    parser.add_argument("--dataset", choices=["pro", "ranked_high", "community"], default="pro", help="Origem do dataset")
+    parser.add_argument("--dataset", choices=["pro", "ranked_high", "community", "ranked_allpick", "public_cm"], default="pro", help="Origem do dataset")
     parser.add_argument("--direction", choices=["forward", "backfill"], default="forward", help="Sentido da coleta")
     parser.add_argument("--limit", type=int, default=500, help="Quantidade de partidas aceitas a salvar")
     parser.add_argument("--max-scanned", type=int, default=2000, help="Limite máximo de partidas a inspecionar")
@@ -403,6 +590,10 @@ if __name__ == "__main__":
         ingest_patch_pro_window(patch_id=args.patch, limit=args.limit)
     elif args.community_patch or args.dataset == "community":
         ingest_patch_community_matches(patch_id=args.patch, limit=args.limit)
+    elif args.public_cm_patch or args.dataset == "public_cm":
+        ingest_patch_public_cm_matches(patch_id=args.patch, min_rank=args.min_rank, limit=args.limit)
+    elif args.public_patch or args.dataset == "ranked_allpick":
+        ingest_patch_public_matches(patch_id=args.patch, min_rank=args.min_rank, limit=args.limit, max_scanned=args.max_scanned)
     elif args.complete_patch59:
         ingest_patch59_pro_window(limit=args.limit)
     elif args.community_patch59:

@@ -122,6 +122,40 @@ def insert_players(match_id: int, players: list, conn: sqlite3.Connection = None
             c.executemany(query, data)
             c.commit()
 
+def _resolve_draft_events(match_data: dict) -> list:
+    """
+    Returns picks_bans if it has 10 picks; otherwise synthesizes 10 pick events
+    from players (e.g. Ranked All Pick) while preserving any bans in picks_bans.
+    """
+    pbs = list(match_data.get('picks_bans') or [])
+    picks = [ev for ev in pbs if ev.get('is_pick')]
+    if len(picks) == 10:
+        return pbs
+
+    players = match_data.get('players') or []
+    if len(players) != 10:
+        return pbs
+
+    bans = [ev for ev in pbs if not ev.get('is_pick')]
+    sorted_players = sorted(players, key=lambda p: p.get('player_slot', 0))
+    synthesized_picks = []
+    base_order = max((ev.get('order', -1) or -1 for ev in bans), default=-1) + 1
+    for idx, p in enumerate(sorted_players):
+        hid = p.get('hero_id')
+        slot = p.get('player_slot')
+        if hid and hid > 0 and slot is not None:
+            synthesized_picks.append({
+                'order': base_order + idx,
+                'is_pick': True,
+                'team': 0 if slot < 128 else 1,
+                'hero_id': int(hid),
+            })
+
+    if len(synthesized_picks) == 10:
+        return bans + synthesized_picks
+    return pbs
+
+
 def save_full_match(match_data: dict, dataset: str) -> bool:
     """
     Persists match, draft_events, and match_players in a single atomic transaction.
@@ -136,7 +170,7 @@ def save_full_match(match_data: dict, dataset: str) -> bool:
             with conn: # Begins SQLite transaction, commits on exit, rollbacks on error
                 upsert_match(match_data, dataset, conn=conn)
                 
-                pbs = match_data.get('picks_bans')
+                pbs = _resolve_draft_events(match_data)
                 if pbs:
                     insert_draft_events(match_id, pbs, conn=conn)
                     

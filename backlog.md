@@ -369,4 +369,61 @@ Para considerar uma tarefa concluída:
 * Ingestão contínua programada via agendador de tarefas / cron.
 * Suporte a handicap de mapas (Bo3 / Bo5).
 
+---
+
+# Milestone M12 — Motor CLOB do Polymarket & Cliente de Mercado
+
+### T01 — Cliente Polymarket (Gamma + CLOB API) [CONCLUÍDO]
+* **Objetivo:** criar `src/polymarket/client.py` (somente leitura) para listar eventos ativos de Dota 2 (`tag_id=102366`), extrair mercados de mapa (`Game 1/2/3 Winner` + `Series Winner`) e consultar livro de ofertas (`/book`), spread e taxa (`feeSchedule`).
+* **DoD específico:** `python -m src.polymarket.client` lista mercados ativos e profundidade Top-5 em USD sem erros; testes unitários em `tests/test_polymarket.py`.
+
+### T02 — Precificação CLOB no Motor de Apostas (`src/betting/engine.py`) [CONCLUÍDO]
+* **Objetivo:** estender o motor quantitativo com cálculo de VWAP, taxa parabólica Taker (`feeRate * p * (1 - p)`) e cenário Maker (`0%` taxa, `bid + tick`) com travas de spread máximo e liquidez mínima.
+* **DoD específico:** testes unitários em `tests/test_betting.py` validando taxa parabólica, VWAP multi-nível e bloqueio por liquidez/spread.
+
+---
+
+# Milestone M13 — Captura de Draft Ao Vivo & Matching de Partidas
+
+### T03 — Live Watcher Multi-Fonte (`STRATZ` + `Steam` + `OpenDota /live`) [CONCLUÍDO]
+* **Objetivo:** criar `src/polymarket/live_watcher.py` com provedores plugáveis (`StratzLiveProvider`, `SteamLiveProvider`, `OpenDotaLiveProvider`) normalizados para `LiveDotaMatch`.
+* **DoD específico:** testes unitários de normalização para os 3 provedores e fallback seguro caso credenciais não estejam configuradas.
+
+### T04 — Matcher de Séries & Filtro de Neutralidade Pré-Jogo [CONCLUÍDO]
+* **Objetivo:** criar `src/polymarket/matcher.py` para casar partidas ao vivo com mercados `Game X Winner` do Polymarket, garantindo no máximo 1 entrada por `market_id` e marcando `is_neutral_entry` (`game_time <= 240s`, `|radiant_lead| <= 1000`, `total_kills <= 2`).
+* **DoD específico:** testes unitários cobrindo aliases de times, inversão Radiant/Dire vs outcomes, idempotência e filtro de neutralidade.
+
+---
+
+# Milestone M14 — Engine de Paper Trading & Liquidação Automática
+
+### T05 — Persistência de `paper_trades` (SQLite local / PostgreSQL no Railway) [CONCLUÍDO]
+* **Objetivo:** criar `src/polymarket/storage.py` (suportando `DATABASE_URL` PostgreSQL no Railway e SQLite local) com tabelas `paper_trades` e `watcher_heartbeats`.
+* **DoD específico:** schema idempotente + smoke test de inserção e liquidação.
+
+### T06 — Worker 24/7 + Liquidação Automática + Alertas [CONCLUÍDO]
+* **Objetivo:** criar `src/polymarket/worker.py` executando descoberta (5 min), monitoramento ao vivo (20s), inferência (`LR` + `NN`), registro em `paper_trades`, liquidação automática (10 min) e alertas opcionais via webhook.
+* **DoD específico:** modo `--once` validado localmente e teste de integração ponta a ponta.
+
+---
+
+# Milestone M15 — Deploy no Railway & Painel de Acompanhamento
+
+### T07 — Preparação de Deploy no Railway (Worker + PostgreSQL) [CONCLUÍDO]
+* **Objetivo:** configurar serviço `worker` 24/7 + banco PostgreSQL no Railway com `Dockerfile.worker`, `railway.worker.toml`, `Procfile` e guia de variáveis de ambiente.
+* **DoD específico:** artefatos de container, dependências PostgreSQL (`psycopg2-binary`) e documentação de deploy prontos para subir no Railway.
+
+### T08 — Atualização do Dashboard (`src/dashboard/app.py`) [CONCLUÍDO]
+* **Objetivo:** atualizar textos do dashboard para o Patch 61 (v7.42, modelo 60+61) e adicionar aba "Paper Trading (Polymarket)" com curva de ROI Maker vs Taker, quebra por delay e Brier Score vs mercado.
+* **DoD específico:** dashboard funcional local e em nuvem.
+
+---
+
+# Milestone M16 — Gate de Validação Estatística (Decisão Go / No-Go)
+
+### T09 — Auditoria Pós-Amostra (50–100 Mapas Liquidados)
+* **Objetivo:** criar `scripts/eval_paper_trading.py` [IMPLEMENTADO] e rodar após 50–100 mapas liquidados para decidir entre avançar para execução real Maker (`py-clob-client`, M17) após checagem de compliance, ou reduzir latência via captura de stream + OCR/VLM se o delay DotaTV corroer o edge.
+* **DoD específico:** relatório estatístico pós-amostra com decisão Go/No-Go documentada.
+
+
 

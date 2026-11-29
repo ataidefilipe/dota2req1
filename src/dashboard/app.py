@@ -188,7 +188,7 @@ def main():
 
     # 2. Header & Branding
     st.title("🛡️ Aegis Draft • Simulador e Oráculo de Vitórias")
-    st.caption("Motor Preditivo para Dota 2 • Patch 60 (v7.41) • Rede Neural Deep Sets & Cross-Attention com Calibração")
+    st.caption("Motor Preditivo para Dota 2 • Patch 61 (v7.42 • Modelo Multi-Patch 60+61) • Rede Neural Deep Sets & Cross-Attention com Calibração")
 
     # 3. Seção Hero: O Simulador de Draft Interativo
     preset_choice = st.selectbox(
@@ -464,13 +464,14 @@ def main():
 
     # 4. Abas de Apoio e Storytelling (Abaixo da Seção Principal)
     st.markdown("---")
-    st.subheader("📚 Inteligência de Domínio, História & Auditoria do Modelo")
-    story_tab_hist, story_tab1, story_tab2, story_tab3, story_tab4 = st.tabs([
+    st.subheader("📚 Inteligência de Domínio, Paper Trading & Auditoria do Modelo")
+    story_tab_hist, story_tab1, story_tab2, story_tab3, story_tab4, story_tab_paper = st.tabs([
         "📖 A Jornada: O que Aprendemos (Jogo & Números)",
-        "🦸 Meta-Game & Arquétipos do Patch 60",
+        "🦸 Meta-Game & Arquétipos do Patch 61",
         "🔬 A Ciência do Modelo (Auditoria)",
         "💰 Teoria dos Jogos & Gestão de Banca",
-        "📊 Dados & Volume de Partidas"
+        "📊 Dados & Volume de Partidas",
+        "📈 Paper Trading (Polymarket)"
     ])
 
     # Aba 0: A Jornada Científica — Evolução, Jogo e Números
@@ -572,7 +573,7 @@ def main():
 
     # Aba 1: Meta-Game & Tendências
     with story_tab1:
-        st.markdown("##### Dinâmica de Poder dos Heróis no Patch Atual (v7.41)")
+        st.markdown("##### Dinâmica de Poder dos Heróis no Patch Atual (v7.42)")
         m_col1, m_col2 = st.columns(2)
 
         with m_col1:
@@ -627,7 +628,9 @@ def main():
             {"Iteração": "8. Regressão Logística (Base 4.593)", "Features": "509 + 21 comp", "Amostra": "4.593", "ROC-AUC": "0.7324", "Acurácia": "65.94%", "Log Loss": "0.6169", "Brier Score": "0.2129"},
             {"Iteração": "9. Rede Neural Calibrada (Base 4.593)", "Features": "Attention + 21 comp", "Amostra": "4.593", "ROC-AUC": "0.7356", "Acurácia": "67.10%", "Log Loss": "0.6083", "Brier Score": "0.2094"},
             {"Iteração": "10. Regressão Logística (Base 6.087)", "Features": "509 + 21 comp", "Amostra": "6.087", "ROC-AUC": "0.7566", "Acurácia": "68.88%", "Log Loss": "0.5894", "Brier Score": "0.2017"},
-            {"Iteração": "★ Rede Neural Calibrada (Base 6.087)", "Features": "Attention + 21 comp", "Amostra": "6.087", "ROC-AUC": "0.7568", "Acurácia": "68.93%", "Log Loss": "0.5858", "Brier Score": "0.2005"}
+            {"Iteração": "11. Rede Neural Calibrada (Base 6.087)", "Features": "Attention + 21 comp", "Amostra": "6.087", "ROC-AUC": "0.7568", "Acurácia": "68.93%", "Log Loss": "0.5858", "Brier Score": "0.2005"},
+            {"Iteração": "12. LR Multi-Patch 60+61 (Teste Pro 7.42)", "Features": "511 + 21 comp", "Amostra": "6.772", "ROC-AUC": "0.8158", "Acurácia": "74.19%", "Log Loss": "0.5332", "Brier Score": "0.1786"},
+            {"Iteração": "★ NN Multi-Patch 60+61 (Teste Pro 7.42)", "Features": "Attention + 21 comp", "Amostra": "6.772", "ROC-AUC": "0.7836", "Acurácia": "77.42%", "Log Loss": "0.5877", "Brier Score": "0.1991"}
         ])
         st.dataframe(evolution_df, use_container_width=True)
 
@@ -688,6 +691,91 @@ def main():
             with b_col2:
                 st.write("**Top 10 Heróis Mais Banidos:**")
                 st.bar_chart(filtered_events[filtered_events['is_pick'] == 0]['hero_name'].value_counts().head(10))
+
+    # Aba 5: Paper Trading (Polymarket)
+    with story_tab_paper:
+        st.markdown("##### 📈 Monitor de Paper Trading (Polymarket CLOB)")
+        st.caption("Acompanhamento automático de entradas simuladas pré-jogo (Maker 0% vs Taker c/ taxa) e auditoria do impacto de delay.")
+        try:
+            from src.polymarket.storage import PaperTradeStorage
+            pt_storage = PaperTradeStorage()
+            trades = pt_storage.list_all_trades(limit=500)
+            hb = pt_storage.get_latest_heartbeat()
+        except Exception as exc:
+            trades = []
+            hb = None
+            st.warning(f"Não foi possível consultar o banco de paper trading: {exc}")
+
+        if hb:
+            st.info(
+                f"💓 Último heartbeat: `{hb.get('recorded_at')}` | Eventos Dota 2: **{hb.get('active_events', 0)}** | "
+                f"Jogos ao vivo: **{hb.get('live_matches', 0)}** | Novos trades: **{hb.get('new_trades', 0)}** | "
+                f"Status: `{hb.get('status_note', 'ok')}`"
+            )
+
+        if not trades:
+            st.info(
+                "Nenhuma operação de Paper Trading registrada ainda. Execute `python -m src.polymarket.worker --once` "
+                "(ou inicie o worker 24/7) para começar a registrar mapas ao vivo."
+            )
+        else:
+            df_pt = pd.DataFrame(trades)
+            settled_df = df_pt[df_pt['status'] == 'settled'].copy()
+
+            pnl_maker_total = float(settled_df['pnl_maker_usd'].fillna(0.0).sum()) if not settled_df.empty else 0.0
+            pnl_taker_total = float(settled_df['pnl_taker_usd'].fillna(0.0).sum()) if not settled_df.empty else 0.0
+
+            brier_model_str = "N/A"
+            brier_mkt_str = "N/A"
+            if not settled_df.empty:
+                valid_brier = settled_df.dropna(subset=['p_ensemble', 'winner_side'])
+                if not valid_brier.empty:
+                    y_rad = (valid_brier['winner_side'] == 'radiant').astype(float)
+                    b_mod = float(((valid_brier['p_ensemble'].astype(float) - y_rad) ** 2).mean())
+                    brier_model_str = f"{b_mod:.4f}"
+                    valid_mkt = valid_brier.dropna(subset=['market_prob_radiant'])
+                    if not valid_mkt.empty:
+                        y_mkt = (valid_mkt['winner_side'] == 'radiant').astype(float)
+                        b_mkt = float(((valid_mkt['market_prob_radiant'].astype(float) - y_mkt) ** 2).mean())
+                        brier_mkt_str = f"{b_mkt:.4f}"
+
+            k1, k2, k3, k4, k5 = st.columns(5)
+            k1.metric("Mapas Monitorados", len(df_pt))
+            k2.metric("Mapas Liquidados", len(settled_df))
+            k3.metric("PnL Maker (USDC)", f"${pnl_maker_total:+.2f}")
+            k4.metric("PnL Taker (USDC)", f"${pnl_taker_total:+.2f}")
+            k5.metric("Brier Modelo vs Mercado", brier_model_str, f"Mercado: {brier_mkt_str}")
+
+            if not settled_df.empty:
+                st.markdown("**Curva de PnL Acumulado (Maker vs Taker):**")
+                settled_chrono = settled_df.sort_values('settled_at', ascending=True)
+                curve_df = pd.DataFrame({
+                    "Maker Cumulativo (USDC)": settled_chrono['pnl_maker_usd'].fillna(0.0).cumsum().values,
+                    "Taker Cumulativo (USDC)": settled_chrono['pnl_taker_usd'].fillna(0.0).cumsum().values,
+                })
+                st.line_chart(curve_df, height=240)
+
+                st.markdown("**Quebra por Delay (`game_time`) e Neutralidade:**")
+                settled_chrono['faixa_delay'] = pd.cut(
+                    settled_chrono['game_time'].fillna(0),
+                    bins=[-1, 120, 240, 100000],
+                    labels=['<= 120s', '120s - 240s', '> 240s'],
+                )
+                delay_summary = settled_chrono.groupby(['faixa_delay', 'is_neutral_entry'], observed=False).agg(
+                    mapas=('market_id', 'count'),
+                    pnl_maker=('pnl_maker_usd', 'sum'),
+                    pnl_taker=('pnl_taker_usd', 'sum'),
+                ).reset_index()
+                st.dataframe(delay_summary, use_container_width=True)
+
+            st.markdown("**Operações Recentes:**")
+            cols_show = [
+                'detected_at', 'event_title', 'game_number', 'source', 'game_time',
+                'is_neutral_entry', 'p_ensemble', 'chosen_side', 'ev_maker', 'ev_taker',
+                'status', 'winner_side', 'pnl_maker_usd', 'pnl_taker_usd',
+            ]
+            cols_avail = [c for c in cols_show if c in df_pt.columns]
+            st.dataframe(df_pt[cols_avail].head(50), use_container_width=True)
 
 
 if __name__ == "__main__":

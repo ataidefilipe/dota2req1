@@ -1,4 +1,9 @@
+import os
+import sqlite3
+import tempfile
 import unittest
+from src.config import Config
+from src.db import repo, schema
 from src.features.filters import is_valid_match
 
 class TestFilters(unittest.TestCase):
@@ -123,6 +128,71 @@ class TestFilters(unittest.TestCase):
         # But actual abandon (status=2) is rejected even with max_leaver_status=1
         match['players'][-1]['leaver_status'] = 2
         self.assertFalse(is_valid_match(match, max_leaver_status=1))
+
+    def test_allpick_without_picks_bans_and_rank_filter(self):
+        match = {
+            'match_id': 99001,
+            'game_mode': 22,
+            'duration': 2100,
+            'radiant_win': True,
+            'patch': 61,
+            'picks_bans': None,
+            'players': [
+                {'player_slot': i, 'hero_id': i + 1, 'leaver_status': 0, 'rank_tier': 55}
+                for i in range(5)
+            ] + [
+                {'player_slot': 128 + i, 'hero_id': i + 6, 'leaver_status': 0, 'rank_tier': 52}
+                for i in range(5)
+            ]
+        }
+        # Default allowed_game_modes=(2,) rejects All Pick
+        self.assertFalse(is_valid_match(match, target_patch=61))
+        # Allowing game_mode=22 with min_avg_rank_tier=50 accepts it
+        self.assertTrue(is_valid_match(match, target_patch=61, allowed_game_modes=(2, 22), min_avg_rank_tier=50))
+        # Higher min_avg_rank_tier rejects it
+        self.assertFalse(is_valid_match(match, target_patch=61, allowed_game_modes=(2, 22), min_avg_rank_tier=60))
+
+    def test_save_full_match_synthesizes_allpick_draft_events(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            orig_path = Config.SQLITE_PATH
+            Config.SQLITE_PATH = os.path.join(tmpdir, 'test_ap.sqlite')
+            try:
+                schema.init_db()
+                match = {
+                    'match_id': 99002,
+                    'start_time': 1795500000,
+                    'duration': 2000,
+                    'radiant_win': False,
+                    'game_mode': 22,
+                    'lobby_type': 7,
+                    'patch': 61,
+                    'picks_bans': [{'is_pick': False, 'team': 0, 'hero_id': 11, 'order': 0}],
+                    'players': [
+                        {'player_slot': i, 'hero_id': i + 1, 'leaver_status': 0, 'rank_tier': 54}
+                        for i in range(5)
+                    ] + [
+                        {'player_slot': 128 + i, 'hero_id': i + 6, 'leaver_status': 0, 'rank_tier': 56}
+                        for i in range(5)
+                    ]
+                }
+                ok = repo.save_full_match(match, 'ranked_allpick')
+                self.assertTrue(ok)
+                conn = sqlite3.connect(Config.SQLITE_PATH)
+                try:
+                    picks = conn.execute(
+                        "SELECT team, hero_id FROM draft_events WHERE match_id = 99002 AND is_pick = 1"
+                    ).fetchall()
+                    bans = conn.execute(
+                        "SELECT team, hero_id FROM draft_events WHERE match_id = 99002 AND is_pick = 0"
+                    ).fetchall()
+                finally:
+                    conn.close()
+                self.assertEqual(len(picks), 10)
+                self.assertEqual(sum(1 for t, _ in picks if t == 0), 5)
+                self.assertEqual(sum(1 for t, _ in picks if t == 1), 5)
+                self.assertEqual(len(bans), 1)
+            finally:
+                Config.SQLITE_PATH = orig_path
 
 if __name__ == '__main__':
     unittest.main()

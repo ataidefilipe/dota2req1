@@ -97,6 +97,7 @@ def collate_dota_batch(batch: List[Dict[str, Any]]) -> Dict[str, torch.Tensor]:
 
     # 6. Patch: [B]
     patch = torch.tensor([s['patch_token'] for s in batch], dtype=torch.long)
+    patch_ids = torch.tensor([(s.get('patch_id') or 0) for s in batch], dtype=torch.long)
 
     # 7. Match IDs: [B]
     match_ids = torch.tensor([(s.get('match_id') or 0) for s in batch], dtype=torch.long)
@@ -124,6 +125,7 @@ def collate_dota_batch(batch: List[Dict[str, Any]]) -> Dict[str, torch.Tensor]:
         'mmr': mmr,
         'skill_masks': skill_masks,
         'patch': patch,
+        'patch_ids': patch_ids,
         'target': target,
         'match_ids': match_ids,
         'composition_delta': composition_delta
