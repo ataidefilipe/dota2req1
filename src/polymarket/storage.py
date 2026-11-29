@@ -131,6 +131,12 @@ class PaperTradeStorage:
             cur.execute("SELECT market_id FROM paper_trades")
             return {str(r[0]) for r in cur.fetchall()}
 
+    def get_seen_match_ids(self) -> Set[int]:
+        with self._connection() as conn:
+            cur = conn.cursor()
+            cur.execute("SELECT DISTINCT match_id FROM paper_trades WHERE match_id IS NOT NULL")
+            return {int(r[0]) for r in cur.fetchall()}
+
     def insert_paper_trade(self, record: Dict[str, Any]) -> bool:
         """Insere um registro em paper_trades de forma idempotente (ignora se market_id já existir)."""
         cols = [

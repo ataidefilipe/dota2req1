@@ -4,6 +4,8 @@ import inspect
 import logging
 import os
 import tempfile
+import pytest
+import requests
 
 from src.polymarket.client import PolymarketClient, OrderBookSnapshot, OrderBookLevel
 from src.polymarket.live_watcher import (
@@ -92,10 +94,12 @@ def test_live_watcher_providers_normalization_and_priority():
                         "direTeam": {"name": "1w Team"},
                         "players": [{"heroId": i, "isRadiant": True} for i in range(1, 6)]
                         + [{"heroId": i, "isRadiant": False} for i in range(6, 11)],
-                        "pickBans": [
-                            {"heroId": 11, "isPick": False, "isRadiant": True},
-                            {"heroId": 12, "isPick": False, "isRadiant": False},
-                        ],
+                        "playbackData": {
+                            "pickBans": [
+                                {"heroId": 11, "bannedHeroId": 11, "isPick": False, "isRadiant": True},
+                                {"bannedHeroId": 12, "isPick": False, "isRadiant": False},
+                            ],
+                        },
                     }
                 ]
             }
@@ -605,6 +609,8 @@ def test_worker_gates_actionable_on_neutrality_and_logs_unmatched(caplog):
 
 def test_stratz_provider_logs_graphql_errors(caplog):
     class _FakeResp:
+        status_code = 200
+
         def raise_for_status(self):
             return None
 
@@ -621,3 +627,130 @@ def test_stratz_provider_logs_graphql_errors(caplog):
 
     assert matches == []
     assert any("STRATZ GraphQL errors" in r.message for r in caplog.records)
+
+
+def test_stratz_provider_logs_http_400_body(caplog):
+    class _Fake400Resp:
+        status_code = 400
+        text = '{"errors":[{"message":"Cannot query field pickBans on type MatchLiveType"}]}'
+
+        def raise_for_status(self):
+            raise requests.HTTPError("400 Client Error: Bad Request")
+
+    class _FakeSession:
+        def post(self, *args, **kwargs):
+            return _Fake400Resp()
+
+    provider = StratzLiveProvider(api_token="fake-token", session=_FakeSession())
+    with caplog.at_level(logging.WARNING):
+        with pytest.raises(requests.HTTPError):
+            provider.fetch_live_matches()
+
+    assert any("STRATZ HTTP 400" in r.message and "pickBans" in r.message for r in caplog.records)
+
+
+def test_worker_dedupes_match_id_across_bo3_markets(caplog):
+    with tempfile.TemporaryDirectory() as tmpdir:
+        db_path = os.path.join(tmpdir, "dedupe_match.sqlite")
+        storage = PaperTradeStorage(database_url="", sqlite_path=db_path)
+
+        ev = PolymarketClient.parse_event_payload({
+            "id": "e_bo3",
+            "title": "Dota 2: Team Yandex vs 1win (BO3)",
+            "slug": "dota2-ty-1w",
+            "live": True,
+            "ended": False,
+            "markets": [
+                {
+                    "id": "m_g1",
+                    "question": "Dota 2: Team Yandex vs 1win - Game 1 Winner",
+                    "slug": "g1",
+                    "outcomes": '["Team Yandex", "1win"]',
+                    "clobTokenIds": '["t1", "t2"]',
+                    "acceptingOrders": True,
+                    "closed": False,
+                },
+                {
+                    "id": "m_g2",
+                    "question": "Dota 2: Team Yandex vs 1win - Game 2 Winner",
+                    "slug": "g2",
+                    "outcomes": '["Team Yandex", "1win"]',
+                    "clobTokenIds": '["t3", "t4"]',
+                    "acceptingOrders": True,
+                    "closed": False,
+                },
+            ],
+        })
+
+        class _MockClient:
+            def list_dota2_events(self, active_only=True, limit=50):
+                return [ev]
+
+            def get_order_book(self, token_id, outcome=""):
+                return OrderBookSnapshot(
+                    token_id=token_id,
+                    outcome=outcome,
+                    bids=[OrderBookLevel(0.49, 500.0)],
+                    asks=[OrderBookLevel(0.55, 500.0)],
+                    best_bid=0.49,
+                    best_ask=0.55,
+                    spread=0.06,
+                    top5_depth_usd=500.0,
+                )
+
+            def get_market_by_id(self, market_id):
+                return ev.markets[0]
+
+        class _MockWatcher:
+            def fetch_matches(self):
+                return [
+                    LiveDotaMatch(
+                        match_id=9110288553,
+                        source="opendota",
+                        league_id=20208,
+                        radiant_team="1win",
+                        dire_team="Team Yandex",
+                        radiant_heroes=[1, 2, 3, 4, 5],
+                        dire_heroes=[6, 7, 8, 9, 10],
+                        game_time=90,
+                        radiant_lead=100,
+                        radiant_score=0,
+                        dire_score=0,
+                    )
+                ]
+
+        class _MockPredictor:
+            model = True
+
+            def predict(self, **kwargs):
+                return 0.65
+
+        worker1 = PaperTradingWorker(
+            client=_MockClient(),
+            watcher=_MockWatcher(),
+            storage=storage,
+            lr_predictor=_MockPredictor(),
+            nn_predictor=_MockPredictor(),
+            webhook_url="",
+            patch_id=61,
+        )
+        res1 = worker1.run_once(bankroll_usd=1000.0)
+        assert res1["new_trades"] == 1
+        assert 9110288553 in storage.get_seen_match_ids()
+
+        # Simula novo worker após restart vendo o mesmo match_id=9110288553 ainda no /live
+        worker2 = PaperTradingWorker(
+            client=_MockClient(),
+            watcher=_MockWatcher(),
+            storage=storage,
+            lr_predictor=_MockPredictor(),
+            nn_predictor=_MockPredictor(),
+            webhook_url="",
+            patch_id=61,
+        )
+        with caplog.at_level(logging.INFO):
+            res2 = worker2.run_once(bankroll_usd=1000.0)
+
+        assert res2["new_trades"] == 0
+        assert len(storage.list_all_trades()) == 1
+        assert not any("[UNMATCHED]" in r.message for r in caplog.records)

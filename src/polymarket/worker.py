@@ -159,9 +159,12 @@ class PaperTradingWorker:
             errors_count += 1
 
         seen_markets = self.storage.get_seen_market_ids()
+        seen_match_ids = self.storage.get_seen_match_ids()
         new_trades = 0
 
         for live in live_matches:
+            if live.match_id in seen_match_ids:
+                continue
             matched = match_live_game_to_polymarket(live, self._cached_events, seen_market_ids=seen_markets)
             if not matched:
                 if (
@@ -265,6 +268,7 @@ class PaperTradingWorker:
                 }
                 inserted = self.storage.insert_paper_trade(record)
                 if inserted:
+                    seen_match_ids.add(live.match_id)
                     new_trades += 1
                     logger.info(
                         f"[PAPER TRADE] {matched.event.title} G{market.game_number} | source={live.source} | "

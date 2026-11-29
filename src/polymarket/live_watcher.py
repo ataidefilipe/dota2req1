@@ -37,7 +37,7 @@ class StratzLiveProvider:
     QUERY = """
     query {
       live {
-        matches {
+        matches(request: { isCompleted: false, isLeague: true, take: 50 }) {
           matchId
           leagueId
           gameTime
@@ -48,7 +48,9 @@ class StratzLiveProvider:
           radiantTeam { name }
           direTeam { name }
           players { heroId isRadiant }
-          pickBans { heroId isPick isRadiant }
+          playbackData {
+            pickBans { heroId bannedHeroId isPick isRadiant }
+          }
         }
       }
     }
@@ -80,9 +82,12 @@ class StratzLiveProvider:
 
             rad_bans: List[int] = []
             dire_bans: List[int] = []
-            for pb in m.get("pickBans") or []:
-                hid = int(pb.get("heroId") or 0)
-                if hid <= 0 or pb.get("isPick"):
+            raw_pick_bans = ((m.get("playbackData") or {}).get("pickBans")) or m.get("pickBans") or []
+            for pb in raw_pick_bans:
+                if pb.get("isPick"):
+                    continue
+                hid = int(pb.get("bannedHeroId") or pb.get("heroId") or 0)
+                if hid <= 0:
                     continue
                 if pb.get("isRadiant"):
                     rad_bans.append(hid)
@@ -122,6 +127,8 @@ class StratzLiveProvider:
             },
             timeout=15,
         )
+        if resp.status_code >= 400:
+            logger.warning(f"STRATZ HTTP {resp.status_code}: {resp.text[:500]}")
         resp.raise_for_status()
         payload = resp.json()
         if isinstance(payload, dict) and payload.get("errors"):
