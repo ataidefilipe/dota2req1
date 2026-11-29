@@ -58,6 +58,8 @@ class PaperTradingWorker:
         self.patch_id = patch_id if patch_id is not None else Config.TARGET_PATCH
         self._cached_events: List[PolymarketEvent] = []
         self._last_discovery_ts: float = 0.0
+        self._logged_unmatched_ids: set[int] = set()
+        self._matched_match_ids: set[int] = set()
 
     def _ensure_predictors_loaded(self) -> None:
         if self.lr_predictor is None:
@@ -162,8 +164,19 @@ class PaperTradingWorker:
         for live in live_matches:
             matched = match_live_game_to_polymarket(live, self._cached_events, seen_market_ids=seen_markets)
             if not matched:
+                if (
+                    live.match_id not in self._matched_match_ids
+                    and live.match_id not in self._logged_unmatched_ids
+                ):
+                    self._logged_unmatched_ids.add(live.match_id)
+                    logger.info(
+                        f"[UNMATCHED] match_id={live.match_id} | source={live.source} | "
+                        f"league={live.league_id} | {live.radiant_team} vs {live.dire_team} "
+                        f"(game_time={live.game_time}s)"
+                    )
                 continue
 
+            self._matched_match_ids.add(live.match_id)
             market = matched.market
             seen_markets.add(market.market_id)
 
@@ -199,13 +212,18 @@ class PaperTradingWorker:
                     fee_rate=market.fee_rate,
                 )
 
-                chosen_side = opp.best_side
-                if chosen_side == "dire":
+                raw_side = opp.best_side
+                if raw_side == "dire":
                     side_eval = opp.dire_eval
-                elif chosen_side == "radiant":
+                elif raw_side == "radiant":
                     side_eval = opp.radiant_eval
                 else:
                     side_eval = opp.radiant_eval if opp.radiant_eval.ev_maker >= opp.dire_eval.ev_maker else opp.dire_eval
+
+                actionable_taker = bool(opp.is_actionable_taker and matched.is_neutral_entry)
+                actionable_maker = bool(opp.is_actionable_maker and matched.is_neutral_entry)
+                chosen_side = opp.best_side if (actionable_taker or actionable_maker) else None
+                preferred_mode = opp.preferred_mode if (actionable_taker or actionable_maker) else None
 
                 record = {
                     "market_id": market.market_id,
@@ -229,7 +247,7 @@ class PaperTradingWorker:
                     "p_ensemble": round(p_ens, 4),
                     "market_prob_radiant": _book_midpoint(rad_book.best_bid, rad_book.best_ask),
                     "chosen_side": chosen_side,
-                    "preferred_mode": opp.preferred_mode,
+                    "preferred_mode": preferred_mode,
                     "best_bid": side_eval.best_bid,
                     "best_ask": side_eval.best_ask,
                     "spread": side_eval.spread,
@@ -241,21 +259,22 @@ class PaperTradingWorker:
                     "ev_maker": side_eval.ev_maker,
                     "stake_taker_usd": side_eval.stake_taker_usd,
                     "stake_maker_usd": side_eval.stake_maker_usd,
-                    "is_actionable_taker": opp.is_actionable_taker,
-                    "is_actionable_maker": opp.is_actionable_maker,
+                    "is_actionable_taker": actionable_taker,
+                    "is_actionable_maker": actionable_maker,
                     "status": "open",
                 }
                 inserted = self.storage.insert_paper_trade(record)
                 if inserted:
                     new_trades += 1
                     logger.info(
-                        f"[PAPER TRADE] {matched.event.title} G{market.game_number} | "
-                        f"P(Rad)={p_ens:.2%} | Neutral={matched.is_neutral_entry} | {opp.reason}"
+                        f"[PAPER TRADE] {matched.event.title} G{market.game_number} | source={live.source} | "
+                        f"P(Rad)={p_ens:.2%} | Neutral={matched.is_neutral_entry} | "
+                        f"Actionable(M/T)={actionable_maker}/{actionable_taker} | {opp.reason}"
                     )
-                    if opp.is_actionable_maker or opp.is_actionable_taker:
+                    if actionable_maker or actionable_taker:
                         self._send_alert(
                             f"[Aegis Paper Entry] {matched.event.title} G{market.game_number} | "
-                            f"Side={chosen_side} ({opp.preferred_mode}) | P(Rad)={p_ens:.1%} | "
+                            f"Side={chosen_side} ({preferred_mode}) | P(Rad)={p_ens:.1%} | "
                             f"EV_maker={side_eval.ev_maker:+.1%} | EV_taker={side_eval.ev_taker:+.1%} | "
                             f"Neutral={matched.is_neutral_entry}"
                         )
@@ -294,9 +313,15 @@ class PaperTradingWorker:
         settle_seconds: int = 600,
         bankroll_usd: float = 1000.0,
     ) -> None:
+        enabled_providers = [
+            p.__class__.__name__
+            for p in getattr(self.watcher, "providers", [])
+            if getattr(p, "enabled", True)
+        ]
         logger.info(
             f"Iniciando PaperTradingWorker 24/7 (poll={poll_seconds}s, discovery={discovery_seconds}s, "
-            f"settle={settle_seconds}s, patch={self.patch_id}, bankroll=${bankroll_usd:.2f})"
+            f"settle={settle_seconds}s, patch={self.patch_id}, bankroll=${bankroll_usd:.2f}, "
+            f"providers={enabled_providers})"
         )
         last_settle_ts = 0.0
         try:

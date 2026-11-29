@@ -123,7 +123,10 @@ class StratzLiveProvider:
             timeout=15,
         )
         resp.raise_for_status()
-        return self.parse_response(resp.json())
+        payload = resp.json()
+        if isinstance(payload, dict) and payload.get("errors"):
+            logger.warning(f"STRATZ GraphQL errors: {payload['errors']}")
+        return self.parse_response(payload)
 
 
 class SteamLiveProvider:

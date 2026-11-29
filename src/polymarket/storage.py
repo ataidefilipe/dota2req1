@@ -67,7 +67,7 @@ class PaperTradeStorage:
             event_id TEXT,
             event_title TEXT,
             game_number INTEGER,
-            match_id INTEGER,
+            match_id BIGINT,
             source TEXT,
             radiant_team TEXT,
             dire_team TEXT,
@@ -122,6 +122,8 @@ class PaperTradeStorage:
             cur = conn.cursor()
             cur.execute(ddl_trades)
             cur.execute(ddl_heartbeats)
+            if self.is_postgres:
+                cur.execute("ALTER TABLE paper_trades ALTER COLUMN match_id TYPE BIGINT;")
 
     def get_seen_market_ids(self) -> Set[str]:
         with self._connection() as conn:

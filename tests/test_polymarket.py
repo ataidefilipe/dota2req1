@@ -1,5 +1,7 @@
 """Testes unitários e de integração para o módulo Polymarket (client, live_watcher, matcher, storage e worker)."""
 
+import inspect
+import logging
 import os
 import tempfile
 
@@ -438,3 +440,184 @@ def test_worker_run_once_end_to_end_and_settlement():
         assert settled["winner_side"] == "radiant"
         assert settled["pnl_maker_usd"] == settled["stake_maker_usd"]  # odd 2.00 -> lucro = 1x stake
         assert settled["pnl_taker_usd"] > 0.0
+
+
+def test_storage_64bit_match_id_and_postgres_bigint_ddl():
+    ddl_src = inspect.getsource(PaperTradeStorage.init_schema)
+    assert "match_id BIGINT" in ddl_src
+    assert "ALTER TABLE paper_trades ALTER COLUMN match_id TYPE BIGINT" in ddl_src
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        db_path = os.path.join(tmpdir, "bigint_test.sqlite")
+        storage = PaperTradeStorage(database_url="", sqlite_path=db_path)
+        record = {
+            "market_id": "7424889",
+            "event_id": "ev_big",
+            "event_title": "Dota 2: Team Yandex vs 1win (BO3)",
+            "game_number": 1,
+            "match_id": 9110288553,
+            "source": "opendota",
+            "radiant_team": "1win",
+            "dire_team": "Team Yandex",
+            "radiant_outcome_index": 1,
+            "radiant_heroes": [1, 2, 3, 4, 5],
+            "dire_heroes": [6, 7, 8, 9, 10],
+            "game_time": 120,
+            "radiant_lead": 100,
+            "total_kills": 1,
+            "is_neutral_entry": True,
+            "neutrality_reason": "ok",
+        }
+        assert storage.insert_paper_trade(record) is True
+        rows = storage.list_all_trades()
+        assert len(rows) == 1
+        assert rows[0]["match_id"] == 9110288553
+
+
+def test_worker_gates_actionable_on_neutrality_and_logs_unmatched(caplog):
+    with tempfile.TemporaryDirectory() as tmpdir:
+        db_path = os.path.join(tmpdir, "non_neutral.sqlite")
+        storage = PaperTradeStorage(database_url="", sqlite_path=db_path)
+
+        ev = PolymarketClient.parse_event_payload({
+            "id": "e_late",
+            "title": "Dota 2: PARIVISION vs Team Liquid (BO3)",
+            "slug": "dota2-pv-tl-late",
+            "live": True,
+            "ended": False,
+            "markets": [
+                {
+                    "id": "m_late_1",
+                    "question": "Dota 2: PARIVISION vs Team Liquid - Game 1 Winner",
+                    "slug": "g1",
+                    "outcomes": '["PARIVISION", "Team Liquid"]',
+                    "clobTokenIds": '["tok_pv", "tok_tl"]',
+                    "acceptingOrders": True,
+                    "closed": False,
+                    "feeSchedule": {"rate": 0.05},
+                }
+            ],
+        })
+
+        class _MockClient:
+            def __init__(self):
+                self.closed = False
+
+            def list_dota2_events(self, active_only=True, limit=50):
+                return [ev]
+
+            def get_order_book(self, token_id, outcome=""):
+                return OrderBookSnapshot(
+                    token_id=token_id,
+                    outcome=outcome,
+                    bids=[OrderBookLevel(0.10, 500.0)],
+                    asks=[OrderBookLevel(0.12, 500.0)],
+                    best_bid=0.10,
+                    best_ask=0.12,
+                    spread=0.02,
+                    top5_depth_usd=100.0,
+                )
+
+            def get_market_by_id(self, market_id):
+                if not self.closed:
+                    return ev.markets[0]
+                return PolymarketClient.parse_market_payload({
+                    "id": market_id,
+                    "question": "Dota 2: PARIVISION vs Team Liquid - Game 1 Winner",
+                    "slug": "g1",
+                    "outcomes": '["PARIVISION", "Team Liquid"]',
+                    "clobTokenIds": '["tok_pv", "tok_tl"]',
+                    "outcomePrices": '["1", "0"]',
+                    "acceptingOrders": False,
+                    "closed": True,
+                })
+
+        class _MockWatcher:
+            def fetch_matches(self):
+                return [
+                    LiveDotaMatch(
+                        match_id=9110288553,
+                        source="opendota",
+                        league_id=16000,
+                        radiant_team="PARIVISION",
+                        dire_team="Team Liquid",
+                        radiant_heroes=[1, 2, 3, 4, 5],
+                        dire_heroes=[6, 7, 8, 9, 10],
+                        game_time=3069,
+                        radiant_lead=15581,
+                        radiant_score=30,
+                        dire_score=25,
+                    ),
+                    LiveDotaMatch(
+                        match_id=9110289999,
+                        source="opendota",
+                        league_id=16001,
+                        radiant_team="Unknown A",
+                        dire_team="Unknown B",
+                        radiant_heroes=[11, 12, 13, 14, 15],
+                        dire_heroes=[16, 17, 18, 19, 20],
+                        game_time=100,
+                    ),
+                ]
+
+        class _MockPredictor:
+            model = True
+
+            def predict(self, **kwargs):
+                return 0.65
+
+        client = _MockClient()
+        worker = PaperTradingWorker(
+            client=client,
+            watcher=_MockWatcher(),
+            storage=storage,
+            lr_predictor=_MockPredictor(),
+            nn_predictor=_MockPredictor(),
+            webhook_url="",
+            patch_id=61,
+        )
+
+        with caplog.at_level(logging.INFO):
+            res = worker.run_once(bankroll_usd=1000.0)
+            # Segundo ciclo para confirmar [UNMATCHED] apenas uma vez por match_id
+            worker.run_once(bankroll_usd=1000.0)
+
+        assert res["new_trades"] == 1
+        trades = storage.list_all_trades()
+        assert len(trades) == 1
+        assert trades[0]["is_neutral_entry"] == 0
+        assert trades[0]["is_actionable_maker"] == 0
+        assert trades[0]["is_actionable_taker"] == 0
+        assert trades[0]["chosen_side"] is None
+        assert trades[0]["preferred_mode"] is None
+
+        unmatched_logs = [r.message for r in caplog.records if "[UNMATCHED]" in r.message]
+        assert len(unmatched_logs) == 1
+        assert "9110289999" in unmatched_logs[0]
+
+        client.closed = True
+        res_settle = worker.run_once(bankroll_usd=1000.0)
+        assert res_settle["settled_trades"] == 1
+        settled = storage.list_all_trades()[0]
+        assert settled["pnl_maker_usd"] == 0.0
+        assert settled["pnl_taker_usd"] == 0.0
+
+
+def test_stratz_provider_logs_graphql_errors(caplog):
+    class _FakeResp:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"errors": [{"message": "Cannot query field matches on type LiveQuery"}]}
+
+    class _FakeSession:
+        def post(self, *args, **kwargs):
+            return _FakeResp()
+
+    provider = StratzLiveProvider(api_token="fake-token", session=_FakeSession())
+    with caplog.at_level(logging.WARNING):
+        matches = provider.fetch_live_matches()
+
+    assert matches == []
+    assert any("STRATZ GraphQL errors" in r.message for r in caplog.records)
