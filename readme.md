@@ -9,6 +9,13 @@
 
 O **Aegis Draft** é um sistema completo de inteligência artificial preditiva e análise quantitativa de apostas para o **Dota 2 (Patch 7.41 / Patch 60)**. O projeto combina modelos de Deep Learning e Machine Learning interpretável para prever a probabilidade de vitória de confrontos competitivos utilizando apenas a seleção de heróis (*draft*), além de fornecer um motor de **Teoria dos Jogos** que identifica assimetrias de preço (*+EV - Positive Expected Value*) contra casas de apostas com gestão de banca pelo **Critério de Kelly Fracionário**.
 
+> ⚠️ **Atualização (dez/2026): as métricas de AUC 0,78–0,81 e acurácia de 72–75% citadas abaixo vinham de vazamento de alvo**, corrigido no commit `dc859b4`.
+> - Sem o vazamento, o modelo fica em AUC ~0,52 em public CM e ~0,63 em partidas pro fora do período de treino.
+> - No paper trading, o mercado da Polymarket foi bem mais calibrado que o modelo (Brier 0,163 contra 0,218).
+>
+> O diagnóstico completo, o raciocínio e as Fases 0–4 implementadas em resposta estão em
+> [docs/PROCESSO_DE_AVALIACAO_E_RACIOCINIO.md](docs/PROCESSO_DE_AVALIACAO_E_RACIOCINIO.md) e [docs/AVALIACAO_FASES_0_4.md](docs/AVALIACAO_FASES_0_4.md).
+
 ---
 
 ## 🌟 Principais Recursos

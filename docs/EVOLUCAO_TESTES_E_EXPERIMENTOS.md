@@ -241,3 +241,36 @@ Todos os objetivos planejados foram concluídos com sucesso e integrados ao ecos
 
 
 
+
+---
+
+## 6. Revisão de dezembro de 2026: vazamento, diagnóstico e Fases 0–4
+
+> **As métricas de 0,78–0,81 de AUC registradas nas seções anteriores estavam infladas por vazamento de alvo** no `matchup_advantage`, corrigido no commit `dc859b4`.
+
+### 6.1 Métricas sem vazamento
+
+| Modelo | Teste | AUC | Brier |
+|---|---|---|---|
+| LR stacking (Elo+Draft) | CM Patch 61 (n=1396) | 0,525 | 0,2505 |
+| NN | CM Patch 61 (n=1077) | 0,516 | 0,2531 |
+| Stacking | Pro fora do período de treino (n=500) | 0,626 | 0,2375 |
+
+### 6.2 Paper trading
+
+Em 22 mapas liquidados, a Polymarket teve Brier 0,163 contra 0,218 do modelo. O ROI maker foi de −27% em 17 apostas.
+
+### 6.3 Respostas implementadas
+
+- **Fase 0:** travas de trading e blend com o mercado.
+- **Fase 1:** CLV e Brier pareado.
+- **Fase 2:** filtro de 10 min, Glicko com tier, rating online e walk-forward pro-only.
+- **Fase 3:** modelo pro com features densas.
+- **Fase 4:** residual de mercado com teste de significância.
+
+A suíte passou de 74 para **101 testes**.
+
+### 6.4 Onde está o detalhe
+
+- [PROCESSO_DE_AVALIACAO_E_RACIOCINIO.md](PROCESSO_DE_AVALIACAO_E_RACIOCINIO.md): diagnóstico, três análises especializadas, raciocínio e lições.
+- [AVALIACAO_FASES_0_4.md](AVALIACAO_FASES_0_4.md): números da avaliação sintética.
