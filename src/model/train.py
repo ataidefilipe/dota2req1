@@ -1,5 +1,6 @@
 import logging
 import os
+import shutil
 import joblib
 import json
 import numpy as np
@@ -11,9 +12,30 @@ from ..features.composition_features import CompositionScaler, FEATURE_NAMES
 
 logger = logging.getLogger(__name__)
 
+DEFAULT_DATASET_WEIGHTS = {
+    'pro': 1.0,
+    'community': 0.5,
+    'public_cm': 0.2,
+}
+
+
+def _parse_dataset_weights(spec: str) -> dict:
+    if not spec:
+        return {}
+    weights = {}
+    for item in spec.split(','):
+        item = item.strip()
+        if not item or '=' not in item:
+            continue
+        key, val = item.split('=', 1)
+        weights[key.strip()] = float(val.strip())
+    return weights
+
+
 def _compute_segmented_metrics(y_true: np.ndarray, probs: np.ndarray, meta_slice: list) -> dict:
     segments = {
         'pro': [i for i, m in enumerate(meta_slice) if m.get('dataset') == 'pro'],
+        'public_cm': [i for i, m in enumerate(meta_slice) if m.get('dataset') == 'public_cm'],
         'cm': [i for i, m in enumerate(meta_slice) if m.get('game_mode') == 2],
         'allpick': [i for i, m in enumerate(meta_slice) if m.get('game_mode') == 22],
     }
@@ -34,7 +56,15 @@ def _compute_segmented_metrics(y_true: np.ndarray, probs: np.ndarray, meta_slice
     return out
 
 
-def train_model(data_dir='data/processed', model_dir='models', reports_dir='reports', eval_patch: int = None, target_patch_weight: float = 1.0):
+def train_model(
+    data_dir='data/processed',
+    model_dir='models',
+    reports_dir='reports',
+    eval_patch: int = None,
+    target_patch_weight: float = 1.0,
+    eval_pro_ratio: float = None,
+    dataset_weights: dict = None,
+):
     # Paths
     x_path = os.path.join(data_dir, 'X.npz')
     y_path = os.path.join(data_dir, 'y.npy')
@@ -44,6 +74,9 @@ def train_model(data_dir='data/processed', model_dir='models', reports_dir='repo
     if not os.path.exists(x_path):
         logger.error(f"Dataset not found at {x_path}. Run build_features first.")
         return
+
+    if dataset_weights is None:
+        dataset_weights = dict(DEFAULT_DATASET_WEIGHTS)
 
     # Load
     logger.info("Loading dataset...")
@@ -57,25 +90,37 @@ def train_model(data_dir='data/processed', model_dir='models', reports_dir='repo
         logger.error("Mismatch in dataset dimensions.")
         return
 
-    # Temporal Split (80/20 global ou congelando últimos 20% de eval_patch)
+    # Temporal Split (80/20 global ou congelando cauda de eval_patch)
     n_total = len(y)
     if eval_patch is not None:
         eval_indices = [i for i, m in enumerate(meta) if m.get('patch_id') == eval_patch]
         if len(eval_indices) < 10:
             raise ValueError(f"Poucas partidas para eval_patch={eval_patch} ({len(eval_indices)}).")
-        n_eval_train = int(len(eval_indices) * 0.8)
-        test_idx = eval_indices[n_eval_train:]
+        if eval_pro_ratio is not None:
+            pro_eval_indices = [i for i in eval_indices if meta[i].get('dataset') == 'pro']
+            if len(pro_eval_indices) < 5:
+                raise ValueError(f"Poucas partidas pro para eval_patch={eval_patch} ({len(pro_eval_indices)}).")
+            cutoff_idx = max(1, min(len(pro_eval_indices) - 1, int(len(pro_eval_indices) * (1.0 - eval_pro_ratio))))
+            cutoff_time = meta[pro_eval_indices[cutoff_idx]]['start_time']
+            test_idx = [i for i in eval_indices if meta[i]['start_time'] >= cutoff_time]
+        else:
+            n_eval_train = int(len(eval_indices) * 0.8)
+            test_idx = eval_indices[n_eval_train:]
         test_set = set(test_idx)
         train_idx = [i for i in range(n_total) if i not in test_set]
-        sample_weight_train = np.array(
-            [float(target_patch_weight) if meta[i].get('patch_id') == eval_patch else 1.0 for i in train_idx],
-            dtype=np.float32,
-        )
     else:
         n_train = int(n_total * 0.8)
         train_idx = list(range(n_train))
         test_idx = list(range(n_train, n_total))
-        sample_weight_train = None
+
+    sample_weight_train = np.array(
+        [
+            (float(target_patch_weight) if (eval_patch is not None and meta[i].get('patch_id') == eval_patch) else 1.0)
+            * float(dataset_weights.get(meta[i].get('dataset'), 1.0))
+            for i in train_idx
+        ],
+        dtype=np.float32,
+    )
 
     X_train_base = X[train_idx]
     y_train = y[train_idx]
@@ -84,7 +129,7 @@ def train_model(data_dir='data/processed', model_dir='models', reports_dir='repo
     meta_test = [meta[i] for i in test_idx]
 
     logger.info(
-        f"Split Temporal (eval_patch={eval_patch}, weight={target_patch_weight}): "
+        f"Split Temporal (eval_patch={eval_patch}, eval_pro_ratio={eval_pro_ratio}, weight={target_patch_weight}, ds_weights={dataset_weights}): "
         f"Treino={len(train_idx)}, Teste={len(test_idx)}"
     )
 
@@ -160,6 +205,62 @@ def train_model(data_dir='data/processed', model_dir='models', reports_dir='repo
         joblib.dump(comp_scaler, scaler_path)
         logger.info(f"Scaler de composição salvo em {scaler_path}")
 
+    src_matchups_path = os.path.join(data_dir, 'matchup_matrix.json')
+    if os.path.exists(src_matchups_path):
+        dst_matchups_path = os.path.join(model_dir, 'draft_win_matchups.json')
+        shutil.copy2(src_matchups_path, dst_matchups_path)
+        logger.info(f"Matriz de matchups copiada para {dst_matchups_path}")
+
+    # Benchmark Out-of-Time estrito em partidas Pro (ultimos min(500, 20%) jogos Pro)
+    pro_oot_benchmark = None
+    all_pro_idx = [i for i, m in enumerate(meta) if m.get('dataset') == 'pro']
+    if len(all_pro_idx) >= 50:
+        n_oot = min(500, max(10, int(len(all_pro_idx) * 0.2)))
+        oot_test_idx = all_pro_idx[-n_oot:]
+        oot_cutoff_time = meta[oot_test_idx[0]]['start_time']
+        oot_train_idx = [i for i in range(n_total) if meta[i]['start_time'] < oot_cutoff_time]
+        if len(oot_train_idx) >= 50:
+            oot_weights = np.array(
+                [float(dataset_weights.get(meta[i].get('dataset'), 1.0)) for i in oot_train_idx],
+                dtype=np.float32,
+            )
+            oot_y_tr = y[oot_train_idx]
+            oot_y_te = y[oot_test_idx]
+
+            clf_oot_base = LogisticRegression(C=0.1, max_iter=1000, solver='lbfgs', random_state=42)
+            clf_oot_base.fit(X[oot_train_idx], oot_y_tr, sample_weight=oot_weights)
+            probs_oot_base = clf_oot_base.predict_proba(X[oot_test_idx])[:, 1]
+
+            pro_oot_benchmark = {
+                'n_train': int(len(oot_train_idx)),
+                'n_test': int(len(oot_test_idx)),
+                'cutoff_time': int(oot_cutoff_time),
+                'base': {
+                    'log_loss': round(float(log_loss(oot_y_te, probs_oot_base, labels=[0, 1])), 4),
+                    'roc_auc': round(float(roc_auc_score(oot_y_te, probs_oot_base)), 4) if len(np.unique(oot_y_te)) > 1 else None,
+                    'brier_score': round(float(brier_score_loss(oot_y_te, probs_oot_base)), 4),
+                    'accuracy': round(float(accuracy_score(oot_y_te, (probs_oot_base >= 0.5).astype(int))), 4),
+                },
+            }
+
+            if comp is not None:
+                oot_scaler = CompositionScaler()
+                oot_comp_tr = oot_scaler.fit_transform(comp[oot_train_idx])
+                oot_comp_te = oot_scaler.transform(comp[oot_test_idx])
+                X_oot_tr = sparse.hstack([X[oot_train_idx], sparse.csr_matrix(oot_comp_tr)], format='csr')
+                X_oot_te = sparse.hstack([X[oot_test_idx], sparse.csr_matrix(oot_comp_te)], format='csr')
+                clf_oot_comp = LogisticRegression(C=0.1, max_iter=1000, solver='lbfgs', random_state=42)
+                clf_oot_comp.fit(X_oot_tr, oot_y_tr, sample_weight=oot_weights)
+                probs_oot_comp = clf_oot_comp.predict_proba(X_oot_te)[:, 1]
+                pro_oot_benchmark['comp'] = {
+                    'log_loss': round(float(log_loss(oot_y_te, probs_oot_comp, labels=[0, 1])), 4),
+                    'roc_auc': round(float(roc_auc_score(oot_y_te, probs_oot_comp)), 4) if len(np.unique(oot_y_te)) > 1 else None,
+                    'brier_score': round(float(brier_score_loss(oot_y_te, probs_oot_comp)), 4),
+                    'accuracy': round(float(accuracy_score(oot_y_te, (probs_oot_comp >= 0.5).astype(int))), 4),
+                }
+
+            logger.info(f"Pro OOT Benchmark (n={len(oot_test_idx)}): {pro_oot_benchmark}")
+
     # Salvar relatórios
     os.makedirs(reports_dir, exist_ok=True)
     with open(os.path.join(reports_dir, 'tabular_benchmark.json'), 'w') as f:
@@ -170,13 +271,16 @@ def train_model(data_dir='data/processed', model_dir='models', reports_dir='repo
         'n_train': int(len(train_idx)),
         'n_test': int(len(test_idx)),
         'eval_patch': eval_patch,
+        'eval_pro_ratio': eval_pro_ratio,
         'target_patch_weight': float(target_patch_weight),
+        'dataset_weights': dataset_weights,
         'train_log_loss': prod_metrics['train_log_loss'],
         'test_log_loss': prod_metrics['test_log_loss'],
         'test_roc_auc': prod_metrics['test_roc_auc'],
         'test_brier_score': prod_metrics['test_brier_score'],
         'test_accuracy': prod_metrics['test_accuracy'],
         'segmented_test': segmented_test,
+        'pro_oot_benchmark': pro_oot_benchmark,
     }
     with open(os.path.join(reports_dir, 'metrics.json'), 'w') as f:
         json.dump(metrics, f, indent=2)
@@ -190,8 +294,10 @@ if __name__ == "__main__":
     parser.add_argument("--data-dir", type=str, default="data/processed")
     parser.add_argument("--model-dir", type=str, default="models")
     parser.add_argument("--reports-dir", type=str, default="reports")
-    parser.add_argument("--eval-patch", type=int, default=None, help="Congelar últimos 20% deste patch como teste")
+    parser.add_argument("--eval-patch", type=int, default=None, help="Congelar cauda deste patch como teste")
+    parser.add_argument("--eval-pro-ratio", type=float, default=None, help="Fração final das partidas pro de eval_patch usada como cutoff de teste")
     parser.add_argument("--target-patch-weight", type=float, default=1.0, help="Peso amostral no treino para eval_patch")
+    parser.add_argument("--dataset-weights", type=str, default="pro=1.0,community=0.5,public_cm=0.2", help="Pesos por dataset no treino")
     args = parser.parse_args()
     train_model(
         data_dir=args.data_dir,
@@ -199,5 +305,7 @@ if __name__ == "__main__":
         reports_dir=args.reports_dir,
         eval_patch=args.eval_patch,
         target_patch_weight=args.target_patch_weight,
+        eval_pro_ratio=args.eval_pro_ratio,
+        dataset_weights=_parse_dataset_weights(args.dataset_weights),
     )
 

@@ -24,7 +24,7 @@ class NeuralFeatureEncoder:
     UNK_TOKEN = 1
     MISSING_TOKEN = 0
 
-    def __init__(self, constants_dir: str = 'data/constants'):
+    def __init__(self, constants_dir: str = 'data/constants', use_static_matchups: bool = False):
         self.hero_to_idx: Dict[int, int] = {}
         self.idx_to_hero: Dict[int, int] = {}
         self.patch_to_idx: Dict[int, int] = {}
@@ -35,12 +35,20 @@ class NeuralFeatureEncoder:
         self.mmr_q01: float = 0.0
         self.mmr_q99: float = 8000.0
 
-        self.comp_extractor = CompositionFeatureExtractor(constants_dir=constants_dir)
+        self.comp_extractor = CompositionFeatureExtractor(
+            constants_dir=constants_dir,
+            use_static_matchups=use_static_matchups,
+        )
         self.comp_scaler = CompositionScaler()
+        self._train_matchup_overrides: Dict[int, float] = {}
 
         self.fitted: bool = False
 
-    def fit(self, train_matches: List[Dict[str, Any]]) -> "NeuralFeatureEncoder":
+    def fit(
+        self,
+        train_matches: List[Dict[str, Any]],
+        dataset_weights: Optional[Dict[str, float]] = None,
+    ) -> "NeuralFeatureEncoder":
         """
         Ajusta os vocabulários e estatísticas de normalização exclusivamente no treino.
         """
@@ -108,13 +116,29 @@ class NeuralFeatureEncoder:
             self.mmr_q01 = 0.0
             self.mmr_q99 = 8000.0
 
+        # Matchups estritamente no passado (expanding window sem target leakage)
+        w_map = dataset_weights or {'pro': 1.0, 'community': 0.5, 'public_cm': 0.2, 'ranked_allpick': 0.15}
+        matchup_weights = [float(w_map.get(m.get('dataset'), 1.0)) for m in train_matches]
+        train_matchup_advs = self.comp_extractor.compute_expanding_matchup_advantages(
+            train_matches,
+            prior_c=20.0,
+            weights=matchup_weights,
+        )
+        self._train_matchup_overrides = {
+            m['match_id']: float(train_matchup_advs[i])
+            for i, m in enumerate(train_matches)
+            if m.get('match_id') is not None
+        }
+
         # Ajustar CompositionScaler (RMS sem subtrair média para preservar inversão)
         train_deltas = []
-        for m in train_matches:
+        for i, m in enumerate(train_matches):
             rad_raw = [h for h in (m.get('rad_picks') or []) if h is not None]
             dire_raw = [h for h in (m.get('dire_picks') or []) if h is not None]
             if len(rad_raw) == 5 and len(dire_raw) == 5:
-                train_deltas.append(self.comp_extractor.transform(rad_raw, dire_raw))
+                v_rad = self.comp_extractor.team_vector(rad_raw)
+                v_dire = self.comp_extractor.team_vector(dire_raw)
+                train_deltas.append(np.append(v_rad - v_dire, np.float32(train_matchup_advs[i])))
             else:
                 train_deltas.append(np.zeros(len(FEATURE_NAMES), dtype=np.float32))
 
@@ -152,7 +176,7 @@ class NeuralFeatureEncoder:
         norm = (clipped - self.mmr_mean) / max(self.mmr_std, 1e-4)
         return float(norm), True
 
-    def transform_match(self, match: Dict[str, Any]) -> Dict[str, Any]:
+    def transform_match(self, match: Dict[str, Any], matchup_override: Optional[float] = None) -> Dict[str, Any]:
         """
         Converte uma partida estruturada em arrays/listas codificados.
         """
@@ -241,7 +265,12 @@ class NeuralFeatureEncoder:
         rad_raw = [h for h in (match.get('rad_picks') or []) if h is not None]
         dire_raw = [h for h in (match.get('dire_picks') or []) if h is not None]
         if len(rad_raw) == 5 and len(dire_raw) == 5:
-            raw_delta = self.comp_extractor.transform(rad_raw, dire_raw)
+            if matchup_override is not None:
+                v_rad = self.comp_extractor.team_vector(rad_raw)
+                v_dire = self.comp_extractor.team_vector(dire_raw)
+                raw_delta = np.append(v_rad - v_dire, np.float32(matchup_override))
+            else:
+                raw_delta = self.comp_extractor.transform(rad_raw, dire_raw)
             if self.comp_scaler.fitted:
                 scaled_delta = self.comp_scaler.transform(raw_delta.reshape(1, -1))[0]
             else:
@@ -265,7 +294,8 @@ class NeuralFeatureEncoder:
             'num_heroes': len(self.hero_to_idx),
             'num_patches': len(self.patch_to_idx),
             'num_ranks': len(self.rank_to_idx),
-            'comp_scale': self.comp_scaler.scale_.tolist() if self.comp_scaler.fitted else None
+            'comp_scale': self.comp_scaler.scale_.tolist() if self.comp_scaler.fitted else None,
+            'matchup_matrix': self.comp_extractor.export_matchup_matrix(),
         }
         os.makedirs(os.path.dirname(filepath), exist_ok=True)
         with open(filepath, 'w', encoding='utf-8') as f:
@@ -277,7 +307,7 @@ class NeuralFeatureEncoder:
         with open(filepath, 'r', encoding='utf-8') as f:
             data = json.load(f)
 
-        encoder = cls()
+        encoder = cls(use_static_matchups=False)
         encoder.hero_to_idx = {
             (int(k) if k.isdigit() else k): v for k, v in data['hero_to_idx'].items()
         }
@@ -295,6 +325,8 @@ class NeuralFeatureEncoder:
         if data.get('comp_scale'):
             encoder.comp_scaler.scale_ = np.array(data['comp_scale'], dtype=np.float32)
             encoder.comp_scaler.fitted = True
+        if data.get('matchup_matrix') is not None:
+            encoder.comp_extractor.load_matchup_matrix(data['matchup_matrix'])
         encoder.fitted = True
         return encoder
 
@@ -415,8 +447,10 @@ def prepare_neural_dataset(
     patch_id: Optional[int] = None,
     patches: Optional[Tuple[int, ...]] = None,
     eval_patch: Optional[int] = None,
+    eval_pro_split: bool = False,
     game_modes: Tuple[int, ...] = (2, 22),
     datasets: Optional[List[str]] = None,
+    dataset_weights: Optional[Dict[str, float]] = None,
 ) -> Dict[str, Any]:
     """
     Executa o pipeline completo da Fase 2:
@@ -435,12 +469,22 @@ def prepare_neural_dataset(
         prior_matches = [m for m in matches if m.get('patch_id') != eval_patch]
         if not eval_matches:
             raise ValueError(f"Nenhuma partida encontrada para eval_patch={eval_patch}.")
-        n_e = len(eval_matches)
-        n_e_train = int(n_e * train_ratio)
-        n_e_val = int(n_e * val_ratio)
-        eval_train = eval_matches[:n_e_train]
-        val_raw = eval_matches[n_e_train:n_e_train + n_e_val]
-        test_raw = eval_matches[n_e_train + n_e_val:]
+        if eval_pro_split:
+            pro_eval = [m for m in eval_matches if m.get('dataset') == 'pro']
+            if len(pro_eval) < 10:
+                raise ValueError(f"Poucas partidas pro para eval_pro_split em eval_patch={eval_patch} ({len(pro_eval)}).")
+            t_val = pro_eval[int(len(pro_eval) * 0.45)]['start_time']
+            t_test = pro_eval[int(len(pro_eval) * 0.70)]['start_time']
+            eval_train = [m for m in eval_matches if m['start_time'] < t_val]
+            val_raw = [m for m in eval_matches if t_val <= m['start_time'] < t_test]
+            test_raw = [m for m in eval_matches if m['start_time'] >= t_test]
+        else:
+            n_e = len(eval_matches)
+            n_e_train = int(n_e * train_ratio)
+            n_e_val = int(n_e * val_ratio)
+            eval_train = eval_matches[:n_e_train]
+            val_raw = eval_matches[n_e_train:n_e_train + n_e_val]
+            test_raw = eval_matches[n_e_train + n_e_val:]
         train_raw = sorted(prior_matches + eval_train, key=lambda m: (m['start_time'], m['match_id']))
     else:
         n_train = int(n_total * train_ratio)
@@ -450,18 +494,21 @@ def prepare_neural_dataset(
         test_raw = matches[n_train + n_val:]
 
     logger.info(
-        f"Split Temporal: Total={n_total} (Patch {patches or patch_id or 'Todos'}, eval_patch={eval_patch}) | "
+        f"Split Temporal: Total={n_total} (Patch {patches or patch_id or 'Todos'}, eval_patch={eval_patch}, eval_pro_split={eval_pro_split}) | "
         f"Treino={len(train_raw)} | "
         f"Validação={len(val_raw)} | "
         f"Teste={len(test_raw)}"
     )
 
     # Fit apenas no treino
-    encoder = NeuralFeatureEncoder()
-    encoder.fit(train_raw)
+    encoder = NeuralFeatureEncoder(use_static_matchups=False)
+    encoder.fit(train_raw, dataset_weights=dataset_weights)
 
-    # Transformar cada partição
-    train_encoded = [encoder.transform_match(m) for m in train_raw]
+    # Transformar cada partição (treino usa expanding past-only; val/test usam matriz congelada do treino)
+    train_encoded = [
+        encoder.transform_match(m, matchup_override=encoder._train_matchup_overrides.get(m.get('match_id')))
+        for m in train_raw
+    ]
     val_encoded = [encoder.transform_match(m) for m in val_raw]
     test_encoded = [encoder.transform_match(m) for m in test_raw]
 
@@ -514,21 +561,30 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Extração e Preparação de Features Neurais")
     parser.add_argument("--patch", type=int, default=None, help="Filtrar por patch específico (ex: 61)")
     parser.add_argument("--patches", type=str, default=None, help="Lista de patches separados por vírgula (ex: 60,61)")
-    parser.add_argument("--eval-patch", type=int, default=None, help="Patch alvo cujo 15%% val e 15%% test ficam congelados")
+    parser.add_argument("--eval-patch", type=int, default=None, help="Patch alvo cujo val e test ficam congelados")
+    parser.add_argument("--eval-pro-split", action="store_true", help="Fazer cutoffs temporais de val/test usando as partidas pro do eval_patch")
     parser.add_argument("--game-modes", type=str, default="2,22", help="Game modes aceitos separados por vírgula (ex: 2 ou 2,22)")
     parser.add_argument("--datasets", type=str, default=None, help="Datasets filtrados separados por vírgula (opcional)")
+    parser.add_argument("--dataset-weights", type=str, default="pro=1.0,community=0.5,public_cm=0.2", help="Pesos por dataset para matriz expanding de matchups")
     parser.add_argument("--output-dir", type=str, default="data/processed_neural")
     args = parser.parse_args()
 
     patches_tuple = tuple(int(x.strip()) for x in args.patches.split(",") if x.strip()) if args.patches else None
     gm_tuple = tuple(int(x.strip()) for x in args.game_modes.split(",") if x.strip())
     ds_list = [x.strip() for x in args.datasets.split(",") if x.strip()] if args.datasets else None
+    ds_weights = {}
+    for item in (args.dataset_weights or "").split(","):
+        if "=" in item:
+            k, v = item.split("=", 1)
+            ds_weights[k.strip()] = float(v.strip())
 
     prepare_neural_dataset(
         output_dir=args.output_dir,
         patch_id=args.patch,
         patches=patches_tuple,
         eval_patch=args.eval_patch,
+        eval_pro_split=args.eval_pro_split,
         game_modes=gm_tuple,
         datasets=ds_list,
+        dataset_weights=ds_weights or None,
     )

@@ -8,15 +8,22 @@ import os
 from collections import defaultdict
 from ..db.repo import get_db_connection
 from ..config import Config
-from .composition_features import CompositionFeatureExtractor, FEATURE_NAMES
+from .composition_features import CompositionFeatureExtractor, FEATURE_NAMES, TEAM_FEATURE_NAMES
 
 logger = logging.getLogger(__name__)
+
+DEFAULT_MATCHUP_DATASET_WEIGHTS = {
+    'pro': 1.0,
+    'community': 0.5,
+    'public_cm': 0.2,
+    'ranked_allpick': 0.15,
+}
 
 class DatasetBuilder:
     def __init__(self):
         self.feature_map = {} # feature_name -> index
         self.feature_names = [] # index -> feature_name (for verification)
-        self.comp_extractor = CompositionFeatureExtractor()
+        self.comp_extractor = CompositionFeatureExtractor(use_static_matchups=False)
         
     def _get_feature_index(self, feature_name):
         if feature_name not in self.feature_map:
@@ -148,19 +155,37 @@ class DatasetBuilder:
         y_final = np.array([y_list[i] for i in valid_indices], dtype=np.int8)
         meta_final = [meta_list[i] for i in valid_indices]
         
-        # Compute Composition Features (11 features)
-        comp_deltas = []
-        for i in valid_indices:
+        # Compute Composition Features (20 static team diffs + 1 expanding past-only matchup_advantage)
+        team_deltas = []
+        match_records = []
+        matchup_weights = []
+        for idx_pos, i in enumerate(valid_indices):
             mid = match_ids[i]
             events = match_events.get(mid, [])
             rad_picks = [ev[2] for ev in events if ev[3] == 1 and ev[1] == 0]
             dire_picks = [ev[2] for ev in events if ev[3] == 1 and ev[1] == 1]
             if len(rad_picks) == 5 and len(dire_picks) == 5:
-                delta = self.comp_extractor.transform(rad_picks, dire_picks)
+                v_rad = self.comp_extractor.team_vector(rad_picks)
+                v_dire = self.comp_extractor.team_vector(dire_picks)
+                team_deltas.append(v_rad - v_dire)
             else:
-                delta = np.zeros(len(FEATURE_NAMES), dtype=np.float32)
-            comp_deltas.append(delta)
-        comp_deltas = np.array(comp_deltas, dtype=np.float32)
+                team_deltas.append(np.zeros(len(TEAM_FEATURE_NAMES), dtype=np.float32))
+            ds_name = meta_final[idx_pos].get('dataset')
+            match_records.append({
+                'rad_picks': rad_picks,
+                'dire_picks': dire_picks,
+                'radiant_win': bool(y_final[idx_pos]),
+                'dataset': ds_name,
+            })
+            matchup_weights.append(DEFAULT_MATCHUP_DATASET_WEIGHTS.get(ds_name, 1.0))
+
+        team_deltas_arr = np.array(team_deltas, dtype=np.float32)
+        matchup_advs = self.comp_extractor.compute_expanding_matchup_advantages(
+            match_records,
+            prior_c=20.0,
+            weights=matchup_weights,
+        )
+        comp_deltas = np.hstack([team_deltas_arr, matchup_advs[:, None]]).astype(np.float32)
 
         # Build Sparse Matrix
         n_samples = len(valid_indices)
@@ -174,6 +199,7 @@ class DatasetBuilder:
         sparse.save_npz(self._path(output_dir, 'X.npz'), X_csr)
         np.save(self._path(output_dir, 'y.npy'), y_final)
         np.save(self._path(output_dir, 'composition_delta.npy'), comp_deltas)
+        self.comp_extractor.save_matchups(self._path(output_dir, 'matchup_matrix.json'))
         
         with open(self._path(output_dir, 'composition_feature_names.json'), 'w', encoding='utf-8') as f:
             json.dump(list(FEATURE_NAMES), f, indent=2)

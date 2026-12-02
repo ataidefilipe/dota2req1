@@ -5,6 +5,14 @@ import joblib
 from typing import List, Dict, Any, Optional, Tuple
 from ..features.neural_features import NeuralFeatureEncoder
 
+DATASET_TO_ID = {
+    'unknown': 0,
+    'pro': 1,
+    'community': 2,
+    'public_cm': 3,
+    'ranked_allpick': 4,
+}
+
 class DotaNeuralDataset(Dataset):
     """
     PyTorch Dataset que encapsula amostras de partidas codificadas pelo NeuralFeatureEncoder.
@@ -99,8 +107,9 @@ def collate_dota_batch(batch: List[Dict[str, Any]]) -> Dict[str, torch.Tensor]:
     patch = torch.tensor([s['patch_token'] for s in batch], dtype=torch.long)
     patch_ids = torch.tensor([(s.get('patch_id') or 0) for s in batch], dtype=torch.long)
 
-    # 7. Match IDs: [B]
+    # 7. Match IDs & Dataset IDs: [B]
     match_ids = torch.tensor([(s.get('match_id') or 0) for s in batch], dtype=torch.long)
+    dataset_ids = torch.tensor([DATASET_TO_ID.get(s.get('dataset'), 0) for s in batch], dtype=torch.long)
 
     # 8. Target: [B] (se presente)
     has_target = batch[0].get('target') is not None
@@ -128,6 +137,7 @@ def collate_dota_batch(batch: List[Dict[str, Any]]) -> Dict[str, torch.Tensor]:
         'patch_ids': patch_ids,
         'target': target,
         'match_ids': match_ids,
+        'dataset_ids': dataset_ids,
         'composition_delta': composition_delta
     }
 

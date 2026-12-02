@@ -11,13 +11,32 @@ import torch.optim as optim
 from torch.optim.lr_scheduler import CosineAnnealingLR
 from sklearn.metrics import log_loss, accuracy_score, roc_auc_score
 
-from .neural_dataset import create_data_loaders
+from .neural_dataset import create_data_loaders, DATASET_TO_ID
 from .neural_network import DotaWinPredictorNN
 from .calibration import TemperatureScaler
 from ..config import Config
 from ..features.composition_features import FEATURE_NAMES
 
 logger = logging.getLogger(__name__)
+
+DEFAULT_DATASET_WEIGHTS = {
+    'pro': 1.0,
+    'community': 0.5,
+    'public_cm': 0.2,
+}
+
+
+def _parse_dataset_weights(spec: str) -> dict:
+    if not spec:
+        return {}
+    weights = {}
+    for item in spec.split(','):
+        item = item.strip()
+        if not item or '=' not in item:
+            continue
+        key, val = item.split('=', 1)
+        weights[key.strip()] = float(val.strip())
+    return weights
 
 def evaluate_model(model: nn.Module, data_loader, criterion, device) -> dict:
     model.eval()
@@ -82,12 +101,21 @@ def train_neural_network(
     seed: int = 42,
     eval_patch: int = None,
     target_patch_weight: float = 1.0,
+    dataset_weights: dict = None,
 ):
     torch.manual_seed(seed)
     np.random.seed(seed)
 
+    if dataset_weights is None:
+        dataset_weights = dict(DEFAULT_DATASET_WEIGHTS)
+
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    logger.info(f"Dispositivo de treinamento selecionado: {device}")
+    logger.info(f"Dispositivo de treinamento selecionado: {device} | Dataset weights: {dataset_weights}")
+
+    ds_weight_lut = torch.ones(max(DATASET_TO_ID.values()) + 1, dtype=torch.float32, device=device)
+    for ds_name, ds_idx in DATASET_TO_ID.items():
+        if ds_name in dataset_weights:
+            ds_weight_lut[ds_idx] = float(dataset_weights[ds_name])
 
     # 1. Carregar DataLoaders e Encoder
     train_loader, val_loader, test_loader, encoder = create_data_loaders(
@@ -151,6 +179,7 @@ def train_neural_network(
                     'patch_ids': batch_dev['patch_ids'],
                     'target': 1.0 - batch_dev['target'],
                     'match_ids': batch_dev['match_ids'],
+                    'dataset_ids': batch_dev['dataset_ids'],
                     'composition_delta': -batch_dev['composition_delta'] if 'composition_delta' in batch_dev else None
                 }
                 train_batch = {
@@ -170,12 +199,11 @@ def train_neural_network(
             else:
                 targets_smooth = targets
 
+            loss_vec = nn.functional.binary_cross_entropy_with_logits(logits, targets_smooth, reduction='none')
+            weights = ds_weight_lut[train_batch['dataset_ids']] if 'dataset_ids' in train_batch else torch.ones_like(targets_smooth)
             if eval_patch is not None and target_patch_weight != 1.0 and 'patch_ids' in train_batch:
-                loss_vec = nn.functional.binary_cross_entropy_with_logits(logits, targets_smooth, reduction='none')
-                weights = torch.where(train_batch['patch_ids'] == eval_patch, float(target_patch_weight), 1.0)
-                loss = (loss_vec * weights).sum() / weights.sum().clamp(min=1e-6)
-            else:
-                loss = criterion(logits, targets_smooth)
+                weights = weights * torch.where(train_batch['patch_ids'] == eval_patch, float(target_patch_weight), 1.0)
+            loss = (loss_vec * weights).sum() / weights.sum().clamp(min=1e-6)
             loss.backward()
 
             # Gradient Clipping
@@ -204,7 +232,7 @@ def train_neural_network(
             'lr': float(scheduler.get_last_lr()[0])
         })
 
-        is_best = val_auc > best_val_score
+        is_best = val_loss < best_val_loss
         if is_best:
             best_val_score = val_auc
             best_val_loss = val_loss
@@ -223,13 +251,13 @@ def train_neural_network(
         if not is_best:
             epochs_no_improve += 1
             if epochs_no_improve >= patience:
-                logger.info(f"Early Stopping acionado após {epoch} épocas sem melhora no Val AUC.")
+                logger.info(f"Early Stopping acionado após {epoch} épocas sem melhora no Val Loss.")
                 break
 
     # Restaurar melhores pesos
     if best_weights is not None:
         model.load_state_dict(best_weights)
-        logger.info(f"Melhor checkpoint restaurado com Val AUC: {best_val_score:.4f} (Val Loss: {best_val_loss:.4f})")
+        logger.info(f"Melhor checkpoint restaurado com Val Loss: {best_val_loss:.4f} (Val AUC: {best_val_score:.4f})")
 
     # 4. Calibração de Probabilidades (Temperature Scaling)
     val_final_eval = evaluate_model(model, val_loader, criterion, device)
@@ -258,6 +286,7 @@ def train_neural_network(
     if len(test_samples) == len(test_targets_np):
         seg_defs = {
             'pro': [i for i, s in enumerate(test_samples) if s.get('dataset') == 'pro'],
+            'public_cm': [i for i, s in enumerate(test_samples) if s.get('dataset') == 'public_cm'],
             'cm': [i for i, s in enumerate(test_samples) if s.get('game_mode') == 2],
             'allpick': [i for i, s in enumerate(test_samples) if s.get('game_mode') == 22],
         }
@@ -316,6 +345,7 @@ def train_neural_network(
         'optimal_temperature': round(scaler.temperature, 4),
         'eval_patch': eval_patch,
         'target_patch_weight': float(target_patch_weight),
+        'dataset_weights': dataset_weights,
         'segmented_test': segmented_test,
         'history': history[-20:] # últimas 20 épocas
     }
@@ -348,6 +378,7 @@ if __name__ == "__main__":
     parser.add_argument("--patience", type=int, default=20, help="Paciência do early stopping")
     parser.add_argument("--eval-patch", type=int, default=None, help="Patch alvo ponderado durante o treino")
     parser.add_argument("--target-patch-weight", type=float, default=1.0, help="Peso da loss para amostras do eval_patch")
+    parser.add_argument("--dataset-weights", type=str, default="pro=1.0,community=0.5,public_cm=0.2", help="Pesos por dataset na loss de treino")
     args = parser.parse_args()
 
     train_neural_network(
@@ -364,4 +395,5 @@ if __name__ == "__main__":
         patience=args.patience,
         eval_patch=args.eval_patch,
         target_patch_weight=args.target_patch_weight,
+        dataset_weights=_parse_dataset_weights(args.dataset_weights),
     )

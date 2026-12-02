@@ -138,5 +138,47 @@ class TestCompositionFeatures(unittest.TestCase):
             if os.path.exists(tmp_path):
                 os.remove(tmp_path)
 
+    def test_expanding_matchups_no_target_leakage(self):
+        rad = [1, 18, 5, 33, 99]
+        dire = [2, 14, 25, 40, 74]
+
+        seq_a = [
+            {'rad_picks': rad, 'dire_picks': dire, 'radiant_win': True},
+            {'rad_picks': rad, 'dire_picks': dire, 'radiant_win': True},
+            {'rad_picks': rad, 'dire_picks': dire, 'radiant_win': False},
+            {'rad_picks': rad, 'dire_picks': dire, 'radiant_win': True},
+            {'rad_picks': rad, 'dire_picks': dire, 'radiant_win': False},
+            {'rad_picks': rad, 'dire_picks': dire, 'radiant_win': True},
+        ]
+        seq_b = [dict(m) for m in seq_a]
+        seq_b[3]['radiant_win'] = False  # flip target of index 3
+
+        ext_a = CompositionFeatureExtractor(constants_dir='data/constants', use_static_matchups=False)
+        ext_b = CompositionFeatureExtractor(constants_dir='data/constants', use_static_matchups=False)
+
+        adv_a = ext_a.compute_expanding_matchup_advantages(seq_a, prior_c=20.0)
+        adv_b = ext_b.compute_expanding_matchup_advantages(seq_b, prior_c=20.0)
+
+        # Match 3's own label MUST NOT leak into index <= 3
+        np.testing.assert_array_equal(adv_a[:4], adv_b[:4])
+        self.assertAlmostEqual(float(adv_a[0]), 0.0, places=6)
+        # Subsequent matches MUST reflect match 3's outcome
+        self.assertGreater(float(adv_a[4]), float(adv_b[4]))
+
+        # Antisymmetry and export/load round-trip
+        self.assertAlmostEqual(
+            ext_a.calc_matchup_advantage(rad, dire),
+            -ext_a.calc_matchup_advantage(dire, rad),
+            places=6,
+        )
+        entries = ext_a.export_matchup_matrix()
+        ext_c = CompositionFeatureExtractor(constants_dir='data/constants', use_static_matchups=False)
+        ext_c.load_matchup_matrix(entries)
+        self.assertAlmostEqual(
+            ext_c.calc_matchup_advantage(rad, dire),
+            ext_a.calc_matchup_advantage(rad, dire),
+            places=5,
+        )
+
 if __name__ == '__main__':
     unittest.main()

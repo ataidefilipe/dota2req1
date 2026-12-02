@@ -33,7 +33,14 @@ class WinPredictor:
         if os.path.exists(self.scaler_path):
             self.scaler = joblib.load(self.scaler_path)
             from ..features.composition_features import CompositionFeatureExtractor
-            self.comp_extractor = CompositionFeatureExtractor()
+            model_matchups = os.path.join(os.path.dirname(self.model_path), 'draft_win_matchups.json')
+            data_matchups = os.path.join(os.path.dirname(self.feature_map_path), 'matchup_matrix.json')
+            if os.path.exists(model_matchups):
+                self.comp_extractor = CompositionFeatureExtractor(use_static_matchups=False).load_matchups(model_matchups)
+            elif os.path.exists(data_matchups):
+                self.comp_extractor = CompositionFeatureExtractor(use_static_matchups=False).load_matchups(data_matchups)
+            else:
+                self.comp_extractor = CompositionFeatureExtractor()
 
         # Load Feature Map
         if not os.path.exists(self.feature_map_path):

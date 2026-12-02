@@ -2,7 +2,7 @@ import json
 import os
 import logging
 from dataclasses import dataclass
-from typing import Sequence, Dict, Any, Tuple
+from typing import Sequence, Dict, Any, Tuple, Optional
 import numpy as np
 
 logger = logging.getLogger(__name__)
@@ -90,13 +90,14 @@ class CompositionFeatureExtractor:
     feature_names: Tuple[str, ...] = FEATURE_NAMES
     team_feature_names: Tuple[str, ...] = TEAM_FEATURE_NAMES
 
-    def __init__(self, constants_dir: str = 'data/constants'):
+    def __init__(self, constants_dir: str = 'data/constants', use_static_matchups: bool = True):
         self.constants_dir = constants_dir
         self.profiles: Dict[int, HeroProfile] = {}
         self.matchup_matrix = np.zeros((250, 250), dtype=np.float32)
         self.synergy_matrix = np.zeros((250, 250), dtype=np.float32)
         self._load_and_build_profiles()
-        self._load_and_build_matchups()
+        if use_static_matchups:
+            self._load_and_build_matchups()
         self._load_and_build_synergies()
 
     def _load_and_build_profiles(self):
@@ -318,6 +319,80 @@ class CompositionFeatureExtractor:
             return 0.0
         submatrix = self.matchup_matrix[np.ix_(rad_arr, dire_arr)]
         return float(np.mean(submatrix))
+
+    def compute_expanding_matchup_advantages(
+        self,
+        matches: Sequence[Dict[str, Any]],
+        prior_c: float = 20.0,
+        weights: Optional[Sequence[float]] = None,
+    ) -> np.ndarray:
+        """
+        Calcula vantagem pairwise estritamente no passado (expanding window) para evitar target leakage.
+        Cada partida é pontuada ANTES de atualizar as contagens wins/games com seu próprio resultado.
+        Ao final, atualiza `self.matchup_matrix` com a matriz acumulada (antissimétrica).
+        """
+        wins = np.zeros((250, 250), dtype=np.float64)
+        games = np.zeros((250, 250), dtype=np.float64)
+        advantages = np.zeros(len(matches), dtype=np.float32)
+
+        for i, m in enumerate(matches):
+            rad = [int(h) for h in (m.get('rad_picks') or []) if h is not None and 0 <= int(h) < 250]
+            dire = [int(h) for h in (m.get('dire_picks') or []) if h is not None and 0 <= int(h) < 250]
+            if len(rad) != 5 or len(dire) != 5:
+                continue
+
+            sub_w = wins[np.ix_(rad, dire)]
+            sub_g = games[np.ix_(rad, dire)]
+            advantages[i] = float(np.mean((sub_w - 0.5 * sub_g) / (sub_g + prior_c)))
+
+            rad_win = m.get('radiant_win')
+            if rad_win is not None:
+                w = float(weights[i]) if weights is not None else 1.0
+                if w > 0.0:
+                    games[np.ix_(rad, dire)] += w
+                    games[np.ix_(dire, rad)] += w
+                    if bool(rad_win):
+                        wins[np.ix_(rad, dire)] += w
+                    else:
+                        wins[np.ix_(dire, rad)] += w
+
+        self.matchup_matrix = ((wins - 0.5 * games) / (games + prior_c)).astype(np.float32)
+        np.fill_diagonal(self.matchup_matrix, 0.0)
+        return advantages
+
+    def export_matchup_matrix(self, tol: float = 1e-7) -> list:
+        """Serializa apenas triângulo superior não-nulo [[r, d, val], ...] da matriz antissimétrica."""
+        entries = []
+        for r in range(250):
+            for d in range(r + 1, 250):
+                val = float(self.matchup_matrix[r, d])
+                if abs(val) > tol:
+                    entries.append([r, d, round(val, 6)])
+        return entries
+
+    def load_matchup_matrix(self, entries: Sequence[Sequence[Any]]) -> "CompositionFeatureExtractor":
+        """Restaura matriz antissimétrica a partir de entradas [[r, d, val], ...]."""
+        self.matchup_matrix = np.zeros((250, 250), dtype=np.float32)
+        for item in entries:
+            r, d, val = int(item[0]), int(item[1]), float(item[2])
+            if 0 <= r < 250 and 0 <= d < 250 and r != d:
+                self.matchup_matrix[r, d] = np.float32(val)
+                self.matchup_matrix[d, r] = np.float32(-val)
+        return self
+
+    def save_matchups(self, filepath: str):
+        os.makedirs(os.path.dirname(filepath), exist_ok=True)
+        payload = {"prior_c": 20.0, "entries": self.export_matchup_matrix()}
+        with open(filepath, 'w', encoding='utf-8') as f:
+            json.dump(payload, f)
+        logger.info(f"Matriz de matchups leak-free ({len(payload['entries'])} pares) salva em {filepath}")
+
+    def load_matchups(self, filepath: str) -> "CompositionFeatureExtractor":
+        with open(filepath, 'r', encoding='utf-8') as f:
+            payload = json.load(f)
+        self.load_matchup_matrix(payload.get("entries", []))
+        logger.info(f"Matriz de matchups carregada de {filepath} ({len(payload.get('entries', []))} pares).")
+        return self
 
     def team_vector(self, hero_ids: Sequence[int]) -> np.ndarray:
         """
