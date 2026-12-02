@@ -424,6 +424,7 @@ Para considerar uma tarefa concluída:
 ### T09 — Auditoria Pós-Amostra (50–100 Mapas Liquidados)
 * **Objetivo:** criar `scripts/eval_paper_trading.py` [IMPLEMENTADO] e rodar após 50–100 mapas liquidados para decidir entre avançar para execução real Maker (`py-clob-client`, M17) após checagem de compliance, ou reduzir latência via captura de stream + OCR/VLM se o delay DotaTV corroer o edge.
 * **DoD específico:** relatório estatístico pós-amostra com decisão Go/No-Go documentada.
+* **Nota de auditoria parcial (`02/12/2026`, 22/50 mapas liquidados):** identificado viés sistemático pró-zebra em confrontos assimétricos (Tier-1 vs Tier-2/3 / stacks sem histórico de Elo) + compressão da NN no ensemble `50/50`, além de 100% de fallback via `OpenDota /live` (sem bans) e pequenos ajustes pendentes em `eval_paper_trading.py`. Diagnóstico completo registrado em [`docs/DIAGNOSTICO_PAPER_TRADING_RAILWAY.md`](docs/DIAGNOSTICO_PAPER_TRADING_RAILWAY.md).
 
 
 
