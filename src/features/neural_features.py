@@ -396,9 +396,10 @@ def extract_raw_matches_from_db(
         query_matches = f"""
             SELECT match_id, radiant_win, patch_id, start_time, duration, dataset, game_mode, radiant_team_id, dire_team_id
             FROM matches
-            WHERE duration >= 1800 AND game_mode IN ({gm_placeholders}) AND radiant_win IS NOT NULL
+            WHERE duration >= ? AND game_mode IN ({gm_placeholders}) AND radiant_win IS NOT NULL
         """
-        params: List[Any] = list(game_modes)
+        from .filters import MIN_MATCH_DURATION_S
+        params: List[Any] = [MIN_MATCH_DURATION_S, *game_modes]
         if patches:
             p_placeholders = ','.join('?' for _ in patches)
             query_matches += f" AND patch_id IN ({p_placeholders})"

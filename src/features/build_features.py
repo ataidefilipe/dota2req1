@@ -10,6 +10,7 @@ from ..db.repo import get_db_connection
 from ..config import Config
 from .composition_features import CompositionFeatureExtractor, FEATURE_NAMES, TEAM_FEATURE_NAMES
 from .elo_features import EloTracker, ELO_FEATURE_NAMES
+from .filters import MIN_MATCH_DURATION_S
 
 logger = logging.getLogger(__name__)
 
@@ -33,9 +34,9 @@ class DatasetBuilder:
             self.feature_names.append(feature_name)
         return self.feature_map[feature_name]
 
-    def load_raw_data(self, patch_id: int = None, patches: tuple = None, game_modes: tuple = (2, 22), datasets: list = None):
+    def load_raw_data(self, patch_id: int = None, patches: tuple = None, game_modes: tuple = (2, 22), datasets: list = None, min_duration: int = MIN_MATCH_DURATION_S):
         """
-        Loads all matches that pass the basic valid flag (target patch(es), allowed game_modes, duration >= 1800s).
+        Loads all matches that pass the basic valid flag (target patch(es), allowed game_modes, duration >= min_duration).
         We fetch match_id, radiant_win, patch_id, start_time, game_mode, dataset.
         Then we fetch all draft events for these matches.
         """
@@ -56,11 +57,12 @@ class DatasetBuilder:
             ds_placeholders = ','.join('?' for _ in datasets)
             ds_clause = f" AND dataset IN ({ds_placeholders})"
             params.extend(datasets)
+        params.append(int(min_duration))
 
         query_matches = f"""
             SELECT match_id, radiant_win, patch_id, start_time, game_mode, dataset, radiant_team_id, dire_team_id
             FROM matches
-            WHERE {patch_clause} AND duration >= 1800 AND game_mode IN ({gm_placeholders}) AND radiant_win IS NOT NULL{ds_clause}
+            WHERE {patch_clause} AND game_mode IN ({gm_placeholders}) AND radiant_win IS NOT NULL{ds_clause} AND duration >= ?
             ORDER BY start_time ASC, match_id ASC
         """
         

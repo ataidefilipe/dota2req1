@@ -1,0 +1,639 @@
+{
+  "scene": {
+    "n_matches": 7906,
+    "n_pro": 5879,
+    "share_ge_30min": 0.809,
+    "oracle_log_loss_pro": 0.64423,
+    "market_log_loss_pro": 0.65439
+  },
+  "phase2_duration_filter": {
+    "filtro_30min": {
+      "n": 2389,
+      "log_loss": 0.68235,
+      "brier": 0.24462,
+      "auc": 0.59878,
+      "ece": 0.03526,
+      "pred_std": 0.0443,
+      "tails": {
+        "low": {
+          "n": 0,
+          "pred": null,
+          "obs": null
+        },
+        "high": {
+          "n": 0,
+          "pred": null,
+          "obs": null
+        }
+      },
+      "n_train": 3888
+    },
+    "sem_filtro_10min": {
+      "n": 2389,
+      "log_loss": 0.66289,
+      "brier": 0.23505,
+      "auc": 0.64123,
+      "ece": 0.01583,
+      "pred_std": 0.124,
+      "tails": {
+        "low": {
+          "n": 118,
+          "pred": 0.2525,
+          "obs": 0.2542
+        },
+        "high": {
+          "n": 173,
+          "pred": 0.7482,
+          "obs": 0.6994
+        }
+      },
+      "n_train": 4743
+    }
+  },
+  "phase2_glicko_vs_elo": {
+    "glicko_best_params": {
+      "rd_growth_per_day": 5.0,
+      "default_prior": 1400.0
+    },
+    "glicko_grid": [
+      {
+        "params": {
+          "rd_growth_per_day": 5.0,
+          "default_prior": 1400.0
+        },
+        "log_loss": 0.67096
+      },
+      {
+        "params": {
+          "rd_growth_per_day": 5.0,
+          "default_prior": 1450.0
+        },
+        "log_loss": 0.67096
+      },
+      {
+        "params": {
+          "rd_growth_per_day": 15.0,
+          "default_prior": 1400.0
+        },
+        "log_loss": 0.68213
+      },
+      {
+        "params": {
+          "rd_growth_per_day": 15.0,
+          "default_prior": 1450.0
+        },
+        "log_loss": 0.68213
+      },
+      {
+        "params": {
+          "rd_growth_per_day": 30.0,
+          "default_prior": 1400.0
+        },
+        "log_loss": 0.70318
+      },
+      {
+        "params": {
+          "rd_growth_per_day": 30.0,
+          "default_prior": 1450.0
+        },
+        "log_loss": 0.70318
+      }
+    ],
+    "prequential_log_loss": {
+      "glicko": 0.67096,
+      "elo_legacy_win_prob": 0.67838,
+      "constant": 0.69293
+    }
+  },
+  "phase2_3_walk_forward": {
+    "n_folds": 16,
+    "n_eval": 4974,
+    "base_rate": 0.5117,
+    "best_model": "pro_lr_full",
+    "summary": {
+      "glicko_only": {
+        "log_loss": 0.66977,
+        "brier": 0.23845,
+        "auc": 0.62475,
+        "ece": 0.03556,
+        "pred_std": 0.1449,
+        "delta_log_loss_vs_elo": -0.00072,
+        "tails": {
+          "low": {
+            "n": 443,
+            "pred": 0.2386,
+            "obs": 0.2957
+          },
+          "high": {
+            "n": 487,
+            "pred": 0.7614,
+            "obs": 0.7125
+          }
+        }
+      },
+      "elo_legacy_lr": {
+        "log_loss": 0.67049,
+        "brier": 0.23887,
+        "auc": 0.61894,
+        "ece": 0.00784,
+        "pred_std": 0.1089,
+        "delta_log_loss_vs_elo": 0.0,
+        "tails": {
+          "low": {
+            "n": 170,
+            "pred": 0.2637,
+            "obs": 0.2941
+          },
+          "high": {
+            "n": 240,
+            "pred": 0.7391,
+            "obs": 0.7208
+          }
+        }
+      },
+      "pro_lr_dense": {
+        "log_loss": 0.66284,
+        "brier": 0.23528,
+        "auc": 0.63782,
+        "ece": 0.01054,
+        "pred_std": 0.1061,
+        "delta_log_loss_vs_elo": -0.00765,
+        "tails": {
+          "low": {
+            "n": 128,
+            "pred": 0.2578,
+            "obs": 0.2344
+          },
+          "high": {
+            "n": 181,
+            "pred": 0.7417,
+            "obs": 0.8066
+          }
+        }
+      },
+      "pro_lr_full": {
+        "log_loss": 0.66261,
+        "brier": 0.23518,
+        "auc": 0.63765,
+        "ece": 0.0134,
+        "pred_std": 0.1072,
+        "delta_log_loss_vs_elo": -0.00788,
+        "tails": {
+          "low": {
+            "n": 135,
+            "pred": 0.2568,
+            "obs": 0.2519
+          },
+          "high": {
+            "n": 198,
+            "pred": 0.7409,
+            "obs": 0.8131
+          }
+        }
+      },
+      "pro_hgb": {
+        "log_loss": 0.67688,
+        "brier": 0.24175,
+        "auc": 0.60707,
+        "ece": 0.02288,
+        "pred_std": 0.1207,
+        "delta_log_loss_vs_elo": 0.00639,
+        "tails": {
+          "low": {
+            "n": 260,
+            "pred": 0.2512,
+            "obs": 0.3346
+          },
+          "high": {
+            "n": 249,
+            "pred": 0.7562,
+            "obs": 0.6867
+          }
+        }
+      }
+    }
+  },
+  "phase4_and_policy": {
+    "mercado_ruidoso_sd0.30": {
+      "market_log_loss_pro": 0.65841,
+      "residual_pro_model": {
+        "fitted_at": "2026-12-02T22:33:14Z",
+        "n": 6681,
+        "use_for_trading": true,
+        "market_coef": 0.6219,
+        "model_coef": 0.3904,
+        "intercept": 0.0158,
+        "market_coef_ci95": [
+          0.5293,
+          0.7161
+        ],
+        "model_coef_ci95": [
+          0.2516,
+          0.5637
+        ],
+        "intercept_ci95": [
+          -0.0387,
+          0.0612
+        ],
+        "log_loss_market": 0.65322,
+        "log_loss_model": 0.66253,
+        "oos_n": 5345,
+        "oos_delta_log_loss_vs_market": -0.00358,
+        "oos_delta_ci95": [
+          -0.0061,
+          -0.00117
+        ],
+        "reason": "modelo adiciona informação ao preço (b>0 e melhora OOS significativa)",
+        "label": "pro_lr_full"
+      },
+      "residual_legacy_model": {
+        "fitted_at": "2026-12-02T22:33:15Z",
+        "n": 6681,
+        "use_for_trading": true,
+        "market_coef": 0.6748,
+        "model_coef": 0.3259,
+        "intercept": 0.0135,
+        "market_coef_ci95": [
+          0.5814,
+          0.7663
+        ],
+        "model_coef_ci95": [
+          0.1945,
+          0.4807
+        ],
+        "intercept_ci95": [
+          -0.0396,
+          0.0592
+        ],
+        "log_loss_market": 0.65322,
+        "log_loss_model": 0.66954,
+        "oos_n": 5345,
+        "oos_delta_log_loss_vs_market": -0.0032,
+        "oos_delta_ci95": [
+          -0.00578,
+          -0.00029
+        ],
+        "reason": "modelo adiciona informação ao preço (b>0 e melhora OOS significativa)",
+        "label": "elo_legacy_lr"
+      },
+      "policy_mc_maker": {
+        "legacy_policy+compressed": {
+          "bets": 4750,
+          "staked": 186254.55,
+          "pnl": 33436.8,
+          "roi": 0.1795,
+          "roi_ci95": [
+            0.131,
+            0.2309
+          ],
+          "p_roi_positive": 1.0,
+          "avg_price": 0.3483,
+          "share_longshot_lt_0.30": 0.306
+        },
+        "phase0_policy+compressed": {
+          "bets": 261,
+          "staked": 2298.85,
+          "pnl": 63.45,
+          "roi": 0.0276,
+          "roi_ci95": [
+            -0.1494,
+            0.2216
+          ],
+          "p_roi_positive": 0.573,
+          "avg_price": 0.3129,
+          "share_longshot_lt_0.30": 0.33
+        },
+        "legacy_policy+legacy_model": {
+          "bets": 4698,
+          "staked": 176843.72,
+          "pnl": 32424.37,
+          "roi": 0.1834,
+          "roi_ci95": [
+            0.1379,
+            0.2319
+          ],
+          "p_roi_positive": 1.0,
+          "avg_price": 0.3713,
+          "share_longshot_lt_0.30": 0.298
+        },
+        "phase0_policy+legacy_model": {
+          "bets": 525,
+          "staked": 5566.34,
+          "pnl": 486.08,
+          "roi": 0.0873,
+          "roi_ci95": [
+            -0.0233,
+            0.1866
+          ],
+          "p_roi_positive": 0.91,
+          "avg_price": 0.371,
+          "share_longshot_lt_0.30": 0.164
+        },
+        "phase0_policy+pro_model": {
+          "bets": 297,
+          "staked": 3010.07,
+          "pnl": 496.41,
+          "roi": 0.1649,
+          "roi_ci95": [
+            0.0115,
+            0.3201
+          ],
+          "p_roi_positive": 0.977,
+          "avg_price": 0.3657,
+          "share_longshot_lt_0.30": 0.135
+        },
+        "phase4_blend+pro_model": {
+          "bets": 681,
+          "staked": 8964.15,
+          "pnl": 1509.59,
+          "roi": 0.1684,
+          "roi_ci95": [
+            0.085,
+            0.2715
+          ],
+          "p_roi_positive": 1.0,
+          "avg_price": 0.411,
+          "share_longshot_lt_0.30": 0.059
+        }
+      },
+      "policy_mc_taker": {
+        "legacy_policy+compressed": {
+          "bets": 4085,
+          "staked": 155672.91,
+          "pnl": 14816.41,
+          "roi": 0.0952,
+          "roi_ci95": [
+            0.0449,
+            0.1496
+          ],
+          "p_roi_positive": 1.0,
+          "avg_price": 0.3451,
+          "share_longshot_lt_0.30": 0.3
+        },
+        "phase0_policy+compressed": {
+          "bets": 278,
+          "staked": 1356.58,
+          "pnl": -54.86,
+          "roi": -0.0404,
+          "roi_ci95": [
+            -0.2211,
+            0.1214
+          ],
+          "p_roi_positive": 0.283,
+          "avg_price": 0.3216,
+          "share_longshot_lt_0.30": 0.241
+        },
+        "legacy_policy+legacy_model": {
+          "bets": 3967,
+          "staked": 143858.03,
+          "pnl": 14762.95,
+          "roi": 0.1026,
+          "roi_ci95": [
+            0.0527,
+            0.1611
+          ],
+          "p_roi_positive": 1.0,
+          "avg_price": 0.3696,
+          "share_longshot_lt_0.30": 0.29
+        },
+        "phase0_policy+legacy_model": {
+          "bets": 537,
+          "staked": 3364.41,
+          "pnl": 65.86,
+          "roi": 0.0196,
+          "roi_ci95": [
+            -0.0915,
+            0.1156
+          ],
+          "p_roi_positive": 0.667,
+          "avg_price": 0.3778,
+          "share_longshot_lt_0.30": 0.125
+        },
+        "phase0_policy+pro_model": {
+          "bets": 305,
+          "staked": 1763.09,
+          "pnl": 169.48,
+          "roi": 0.0961,
+          "roi_ci95": [
+            -0.0721,
+            0.2349
+          ],
+          "p_roi_positive": 0.877,
+          "avg_price": 0.3726,
+          "share_longshot_lt_0.30": 0.111
+        },
+        "phase4_blend+pro_model": {
+          "bets": 685,
+          "staked": 5946.52,
+          "pnl": 651.84,
+          "roi": 0.1096,
+          "roi_ci95": [
+            0.0095,
+            0.1904
+          ],
+          "p_roi_positive": 0.993,
+          "avg_price": 0.4188,
+          "share_longshot_lt_0.30": 0.05
+        }
+      }
+    },
+    "mercado_afiado_sd0.10": {
+      "market_log_loss_pro": 0.64673,
+      "residual_pro_model": {
+        "fitted_at": "2026-12-02T22:35:21Z",
+        "n": 6681,
+        "use_for_trading": false,
+        "market_coef": 0.9161,
+        "model_coef": 0.0424,
+        "intercept": 0.0061,
+        "market_coef_ci95": [
+          0.81,
+          1.0323
+        ],
+        "model_coef_ci95": [
+          -0.1182,
+          0.222
+        ],
+        "intercept_ci95": [
+          -0.047,
+          0.0529
+        ],
+        "log_loss_market": 0.64135,
+        "log_loss_model": 0.66253,
+        "oos_n": 5345,
+        "oos_delta_log_loss_vs_market": 0.00152,
+        "oos_delta_ci95": [
+          0.00014,
+          0.00268
+        ],
+        "reason": "IC do coeficiente do modelo inclui 0: o modelo não adiciona informação ao preço",
+        "label": "pro_lr_full"
+      },
+      "residual_legacy_model": {
+        "fitted_at": "2026-12-02T22:35:22Z",
+        "n": 6681,
+        "use_for_trading": false,
+        "market_coef": 0.9009,
+        "model_coef": 0.0934,
+        "intercept": 0.0058,
+        "market_coef_ci95": [
+          0.7955,
+          1.0041
+        ],
+        "model_coef_ci95": [
+          -0.0451,
+          0.2524
+        ],
+        "intercept_ci95": [
+          -0.0471,
+          0.0517
+        ],
+        "log_loss_market": 0.64135,
+        "log_loss_model": 0.66954,
+        "oos_n": 5345,
+        "oos_delta_log_loss_vs_market": 0.00126,
+        "oos_delta_ci95": [
+          -9e-05,
+          0.00265
+        ],
+        "reason": "IC do coeficiente do modelo inclui 0: o modelo não adiciona informação ao preço",
+        "label": "elo_legacy_lr"
+      },
+      "policy_mc_maker": {
+        "legacy_policy+compressed": {
+          "bets": 4738,
+          "staked": 179914.47,
+          "pnl": 10757.63,
+          "roi": 0.0598,
+          "roi_ci95": [
+            0.0108,
+            0.1041
+          ],
+          "p_roi_positive": 0.99,
+          "avg_price": 0.3569,
+          "share_longshot_lt_0.30": 0.281
+        },
+        "phase0_policy+compressed": {
+          "bets": 200,
+          "staked": 1766.16,
+          "pnl": 10.39,
+          "roi": 0.0059,
+          "roi_ci95": [
+            -0.1683,
+            0.1843
+          ],
+          "p_roi_positive": 0.477,
+          "avg_price": 0.3125,
+          "share_longshot_lt_0.30": 0.365
+        },
+        "legacy_policy+legacy_model": {
+          "bets": 4647,
+          "staked": 168898.89,
+          "pnl": 10127.19,
+          "roi": 0.06,
+          "roi_ci95": [
+            0.0166,
+            0.1061
+          ],
+          "p_roi_positive": 0.993,
+          "avg_price": 0.3813,
+          "share_longshot_lt_0.30": 0.274
+        },
+        "phase0_policy+legacy_model": {
+          "bets": 408,
+          "staked": 4289.26,
+          "pnl": 138.32,
+          "roi": 0.0322,
+          "roi_ci95": [
+            -0.0893,
+            0.1628
+          ],
+          "p_roi_positive": 0.693,
+          "avg_price": 0.3701,
+          "share_longshot_lt_0.30": 0.179
+        },
+        "phase0_policy+pro_model": {
+          "bets": 202,
+          "staked": 2005.17,
+          "pnl": 81.32,
+          "roi": 0.0406,
+          "roi_ci95": [
+            -0.1515,
+            0.2436
+          ],
+          "p_roi_positive": 0.653,
+          "avg_price": 0.3677,
+          "share_longshot_lt_0.30": 0.144
+        }
+      },
+      "policy_mc_taker": {
+        "legacy_policy+compressed": {
+          "bets": 3986,
+          "staked": 146620.62,
+          "pnl": -2922.79,
+          "roi": -0.0199,
+          "roi_ci95": [
+            -0.078,
+            0.0276
+          ],
+          "p_roi_positive": 0.21,
+          "avg_price": 0.3521,
+          "share_longshot_lt_0.30": 0.285
+        },
+        "phase0_policy+compressed": {
+          "bets": 207,
+          "staked": 1000.28,
+          "pnl": -28.31,
+          "roi": -0.0283,
+          "roi_ci95": [
+            -0.2299,
+            0.1472
+          ],
+          "p_roi_positive": 0.373,
+          "avg_price": 0.3235,
+          "share_longshot_lt_0.30": 0.232
+        },
+        "legacy_policy+legacy_model": {
+          "bets": 3842,
+          "staked": 133128.52,
+          "pnl": -2573.07,
+          "roi": -0.0193,
+          "roi_ci95": [
+            -0.07,
+            0.0335
+          ],
+          "p_roi_positive": 0.26,
+          "avg_price": 0.3798,
+          "share_longshot_lt_0.30": 0.272
+        },
+        "phase0_policy+legacy_model": {
+          "bets": 410,
+          "staked": 2499.15,
+          "pnl": -57.41,
+          "roi": -0.023,
+          "roi_ci95": [
+            -0.1461,
+            0.0953
+          ],
+          "p_roi_positive": 0.337,
+          "avg_price": 0.3794,
+          "share_longshot_lt_0.30": 0.117
+        },
+        "phase0_policy+pro_model": {
+          "bets": 201,
+          "staked": 1102.93,
+          "pnl": -3.96,
+          "roi": -0.0036,
+          "roi_ci95": [
+            -0.1799,
+            0.1517
+          ],
+          "p_roi_positive": 0.493,
+          "avg_price": 0.3798,
+          "share_longshot_lt_0.30": 0.08
+        }
+      }
+    }
+  },
+  "elapsed_s": 299.8
+}

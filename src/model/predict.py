@@ -109,9 +109,12 @@ class WinPredictor:
         dire_team_id=None,
         rad_account_ids=None,
         dire_account_ids=None,
+        current_ts=None,
+        **_ignored,
     ):
         """
         Predicts radiant win probability.
+        ``current_ts`` aplica o mesmo decaimento temporal do Elo usado no treino (paridade treino/produção).
         Args:
             radiant_heroes: list of hero names/ids
             dire_heroes: list of hero names/ids
@@ -197,6 +200,7 @@ class WinPredictor:
                             dire_team_id=dire_team_id,
                             rad_account_ids=rad_account_ids,
                             dire_account_ids=dire_account_ids,
+                            current_ts=current_ts,
                         )
                         scaled_elo = self.elo_scaler.transform(raw_elo.reshape(1, -1))
                         X = sparse.hstack([X, sparse.csr_matrix(scaled_elo)], format='csr')

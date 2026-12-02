@@ -33,6 +33,8 @@ class OrderBookSnapshot:
     best_ask: Optional[float] = None
     spread: Optional[float] = None
     top5_depth_usd: float = 0.0
+    tick_size: float = 0.01
+    min_order_size: Optional[float] = None
 
     def bids_tuples(self) -> List[Tuple[float, float]]:
         return [(lvl.price, lvl.size) for lvl in self.bids]
@@ -208,6 +210,17 @@ class PolymarketClient:
         top5_bid = sum(x.price * x.size for x in bids[:5])
         top5_ask = sum(x.price * x.size for x in asks[:5])
 
+        try:
+            tick_size = float(payload.get("tick_size") or 0.01)
+        except (TypeError, ValueError):
+            tick_size = 0.01
+        if not (0.0 < tick_size < 0.5):
+            tick_size = 0.01
+        try:
+            min_order_size = float(payload["min_order_size"]) if payload.get("min_order_size") is not None else None
+        except (TypeError, ValueError):
+            min_order_size = None
+
         return OrderBookSnapshot(
             token_id=str(token_id),
             outcome=outcome,
@@ -217,6 +230,8 @@ class PolymarketClient:
             best_ask=best_ask,
             spread=spread,
             top5_depth_usd=round(top5_bid + top5_ask, 2),
+            tick_size=tick_size,
+            min_order_size=min_order_size,
         )
 
     def list_dota2_events(self, active_only: bool = True, limit: int = 50) -> List[PolymarketEvent]:

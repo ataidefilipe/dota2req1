@@ -2,17 +2,22 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+# Duração mínima aceita (s). Partidas pro de 15-25 min são, em geral, atropelos do favorito.
+MIN_MATCH_DURATION_S = 600
+
 def is_valid_match(
     match_data: dict,
     target_patch: int = None,
     max_leaver_status: int = 0,
     allowed_game_modes: tuple = (2,),
     min_avg_rank_tier: int = None,
+    min_duration: int = None,
 ) -> bool:
     """
     Validates if a match meets the strict criteria for the dataset:
     1. Game Mode in allowed_game_modes (default: (2,) Captain's Mode; 22 = Ranked All Pick)
-    2. Duration >= 1800s (30 mins)
+    2. Duration >= min_duration (default MIN_MATCH_DURATION_S = 600s; só descarta remakes/jogos abortados.
+       O antigo corte de 30 min excluía os atropelos e comprimia as probabilidades do modelo.)
     3. Target radiant_win is boolean (not None)
     4. Picks/Bans: Exactly 10 picks total, 5 per team, no duplicate picked heroes
        (For game_mode == 22 without full picks_bans, falls back to players' hero_id)
@@ -36,9 +41,10 @@ def is_valid_match(
         return False
 
     # 2. Duration
-    duration = match_data.get('duration', 0)
-    if duration < 1800:
-        logger.debug(f"Match {mid} rejected: duration {duration} < 1800")
+    duration = match_data.get('duration', 0) or 0
+    min_dur = MIN_MATCH_DURATION_S if min_duration is None else int(min_duration)
+    if duration < min_dur:
+        logger.debug(f"Match {mid} rejected: duration {duration} < {min_dur}")
         return False
 
     # 3. Target

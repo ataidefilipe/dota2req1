@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_DATASET_WEIGHTS = {
     'pro': 1.0,
     'community': 0.5,
-    'public_cm': 0.2,
+    'public_cm': 0.0,  # Fase 2: pubs fora do treino (sinal de outra população)
 }
 
 
@@ -398,7 +398,7 @@ if __name__ == "__main__":
     parser.add_argument("--eval-patch", type=int, default=None, help="Congelar cauda deste patch como teste")
     parser.add_argument("--eval-pro-ratio", type=float, default=None, help="Fração final das partidas pro de eval_patch usada como cutoff de teste")
     parser.add_argument("--target-patch-weight", type=float, default=1.0, help="Peso amostral no treino para eval_patch")
-    parser.add_argument("--dataset-weights", type=str, default="pro=1.0,community=0.5,public_cm=0.2", help="Pesos por dataset no treino")
+    parser.add_argument("--dataset-weights", type=str, default="pro=1.0,community=0.5,public_cm=0.0", help="Pesos por dataset no treino")
     args = parser.parse_args()
     train_model(
         data_dir=args.data_dir,

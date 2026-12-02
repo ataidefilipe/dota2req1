@@ -23,6 +23,25 @@ from src.polymarket.matcher import (
 )
 from src.polymarket.storage import PaperTradeStorage
 from src.polymarket.worker import PaperTradingWorker
+from src.betting.policy import TradingPolicy
+
+# Reproduz a lógica pré-Fase 0 (ensemble 50/50, sem prior de mercado, travas frouxas) para
+# testar a mecânica do worker isoladamente das travas novas.
+LEGACY_PERMISSIVE_POLICY = TradingPolicy(
+    model_weight=1.0,
+    min_edge_pp=0.0,
+    min_price=0.0,
+    max_price=1.0,
+    kelly_multiplier=0.25,
+    max_stake_pct_map=0.05,
+    max_stake_pct_series=1.0,
+    max_open_exposure_pct=1.0,
+    max_spread=0.12,
+    min_liquidity_usd=0.0,
+    max_game_time=240,
+    use_nn=True,
+    nn_weight=0.5,
+)
 
 
 def test_parse_polymarket_event_and_book():
@@ -233,10 +252,24 @@ def test_matcher_aliases_side_inversion_idempotency_and_neutrality():
     assert matched.dire_outcome_index == 0
     assert matched.is_neutral_entry is True
 
-    # Trava de duplicidade em m_g1 avança para m_g2 (ou bloqueia se todos vistos)
+    # m_g1 já negociado e ainda pendente: a partida é o mesmo jogo ou um remake -> NÃO desloca para m_g2
+    assert match_live_game_to_polymarket(live, [ev], seen_market_ids={"m_g1"}) is None
+    assert match_live_game_to_polymarket(live, [ev], seen_market_ids={"m_g1", "m_g2"}) is None
+
+    # Quando o G1 já está decidido (0.999/0.001 aceitando ordens), o jogo ao vivo é o G2
+    ev.markets[0].outcome_prices = [0.999, 0.001]
     matched2 = match_live_game_to_polymarket(live, [ev], seen_market_ids={"m_g1"})
     assert matched2 is not None and matched2.market.market_id == "m_g2"
-    assert match_live_game_to_polymarket(live, [ev], seen_market_ids={"m_g1", "m_g2"}) is None
+    # ... mesmo que o worker tenha perdido o G1 (não visto)
+    matched3 = match_live_game_to_polymarket(live, [ev], seen_market_ids=set())
+    assert matched3 is not None and matched3.market.market_id == "m_g2"
+    ev.markets[0].outcome_prices = []
+
+    # Placar da série informado pela fonte ao vivo tem prioridade
+    live.series_game_number = 2
+    matched4 = match_live_game_to_polymarket(live, [ev], seen_market_ids=set())
+    assert matched4 is not None and matched4.market.market_id == "m_g2"
+    live.series_game_number = None
 
     # Filtro de neutralidade rejeita jogo já avançado ou com vantagem alta
     late_live = LiveDotaMatch(
@@ -422,6 +455,7 @@ def test_worker_run_once_end_to_end_and_settlement():
             nn_predictor=_MockPredictor(0.72),  # ensemble = 0.70
             webhook_url="",
             patch_id=61,
+            policy=LEGACY_PERMISSIVE_POLICY,
         )
 
         # Ciclo 1: detecta e grava entrada

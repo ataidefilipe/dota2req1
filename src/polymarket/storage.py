@@ -17,6 +17,59 @@ def _utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+# Colunas adicionadas nas Fases 0-2 (migração idempotente sobre tabelas já existentes)
+EXTRA_TRADE_COLUMNS: Dict[str, str] = {
+    "p_model": "REAL",
+    "p_market": "REAL",
+    "p_star": "REAL",
+    "model_weight": "REAL",
+    "edge_pp": "REAL",
+    "delay_s": "INTEGER",
+    "tick_size": "REAL",
+    "liquidity_usd": "REAL",
+    "series_game_number": "INTEGER",
+    "block_reason": "TEXT",
+    "policy_version": "TEXT",
+    "payout": "REAL",
+    "remake_suspected": "INTEGER",
+    "league_id": "INTEGER",
+    "radiant_team_id": "BIGINT",
+    "dire_team_id": "BIGINT",
+    "radiant_account_ids_json": "TEXT",
+    "dire_account_ids_json": "TEXT",
+    "radiant_bans_json": "TEXT",
+    "dire_bans_json": "TEXT",
+    "rating_updated": "INTEGER",
+}
+
+TRADE_INSERT_COLUMNS: List[str] = [
+    "market_id", "event_id", "event_title", "game_number", "match_id", "source",
+    "radiant_team", "dire_team", "radiant_outcome_index", "radiant_heroes_json", "dire_heroes_json",
+    "detected_at", "game_time", "radiant_lead", "total_kills", "is_neutral_entry", "neutrality_reason",
+    "p_lr", "p_nn", "p_ensemble", "market_prob_radiant",
+    "chosen_side", "preferred_mode", "best_bid", "best_ask", "spread",
+    "vwap_taker", "effective_taker_price", "maker_price", "fee_rate",
+    "ev_taker", "ev_maker", "stake_taker_usd", "stake_maker_usd",
+    "is_actionable_taker", "is_actionable_maker", "status",
+    *EXTRA_TRADE_COLUMNS.keys(),
+]
+
+SNAPSHOT_COLUMNS: List[str] = [
+    "market_id", "event_id", "match_id", "label", "captured_at", "game_time",
+    "rad_best_bid", "rad_best_ask", "dire_best_bid", "dire_best_ask", "p_market_radiant",
+]
+
+
+def trade_exposure_usd(trade: Dict[str, Any]) -> float:
+    """Stake efetivamente comprometido em um trade (modo preferido; 0 se não acionável)."""
+    mode = trade.get("preferred_mode")
+    if mode == "taker" and trade.get("is_actionable_taker"):
+        return float(trade.get("stake_taker_usd") or 0.0)
+    if mode == "maker" and trade.get("is_actionable_maker"):
+        return float(trade.get("stake_maker_usd") or 0.0)
+    return 0.0
+
+
 class PaperTradeStorage:
     """Persistência idempotente de paper_trades e watcher_heartbeats para SQLite ou PostgreSQL."""
 
@@ -118,12 +171,49 @@ class PaperTradeStorage:
             status_note TEXT
         )
         """
+        ddl_snapshots = f"""
+        CREATE TABLE IF NOT EXISTS market_snapshots (
+            id {id_col},
+            market_id TEXT,
+            event_id TEXT,
+            match_id BIGINT,
+            label TEXT,
+            captured_at TEXT,
+            game_time INTEGER,
+            rad_best_bid REAL,
+            rad_best_ask REAL,
+            dire_best_bid REAL,
+            dire_best_ask REAL,
+            p_market_radiant REAL
+        )
+        """
+        ddl_kv = """
+        CREATE TABLE IF NOT EXISTS kv_state (
+            key TEXT PRIMARY KEY,
+            value TEXT,
+            updated_at TEXT
+        )
+        """
         with self._connection() as conn:
             cur = conn.cursor()
             cur.execute(ddl_trades)
             cur.execute(ddl_heartbeats)
+            cur.execute(ddl_snapshots)
+            cur.execute(ddl_kv)
             if self.is_postgres:
                 cur.execute("ALTER TABLE paper_trades ALTER COLUMN match_id TYPE BIGINT;")
+            self._ensure_columns(cur, "paper_trades", EXTRA_TRADE_COLUMNS)
+
+    def _ensure_columns(self, cur, table: str, columns: Dict[str, str]) -> None:
+        if self.is_postgres:
+            for name, col_type in columns.items():
+                cur.execute(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {name} {col_type};")
+            return
+        cur.execute(f"PRAGMA table_info({table})")
+        existing = {row[1] for row in cur.fetchall()}
+        for name, col_type in columns.items():
+            if name not in existing:
+                cur.execute(f"ALTER TABLE {table} ADD COLUMN {name} {col_type}")
 
     def get_seen_market_ids(self) -> Set[str]:
         with self._connection() as conn:
@@ -139,16 +229,7 @@ class PaperTradeStorage:
 
     def insert_paper_trade(self, record: Dict[str, Any]) -> bool:
         """Insere um registro em paper_trades de forma idempotente (ignora se market_id já existir)."""
-        cols = [
-            "market_id", "event_id", "event_title", "game_number", "match_id", "source",
-            "radiant_team", "dire_team", "radiant_outcome_index", "radiant_heroes_json", "dire_heroes_json",
-            "detected_at", "game_time", "radiant_lead", "total_kills", "is_neutral_entry", "neutrality_reason",
-            "p_lr", "p_nn", "p_ensemble", "market_prob_radiant",
-            "chosen_side", "preferred_mode", "best_bid", "best_ask", "spread",
-            "vwap_taker", "effective_taker_price", "maker_price", "fee_rate",
-            "ev_taker", "ev_maker", "stake_taker_usd", "stake_maker_usd",
-            "is_actionable_taker", "is_actionable_maker", "status",
-        ]
+        cols = TRADE_INSERT_COLUMNS
         placeholders = ", ".join(["?"] * len(cols))
         col_list = ", ".join(cols)
         if self.is_postgres:
@@ -156,56 +237,109 @@ class PaperTradeStorage:
         else:
             sql = f"INSERT OR IGNORE INTO paper_trades ({col_list}) VALUES ({placeholders})"
 
-        rad_heroes = record.get("radiant_heroes_json")
-        if rad_heroes is None:
-            rad_heroes = json.dumps(record.get("radiant_heroes") or [])
-        dire_heroes = record.get("dire_heroes_json")
-        if dire_heroes is None:
-            dire_heroes = json.dumps(record.get("dire_heroes") or [])
+        row = dict(record)
+        for json_col, list_key in (
+            ("radiant_heroes_json", "radiant_heroes"),
+            ("dire_heroes_json", "dire_heroes"),
+            ("radiant_account_ids_json", "radiant_account_ids"),
+            ("dire_account_ids_json", "dire_account_ids"),
+            ("radiant_bans_json", "radiant_bans"),
+            ("dire_bans_json", "dire_bans"),
+        ):
+            if row.get(json_col) is None:
+                row[json_col] = json.dumps(row.get(list_key) or [])
+        row["market_id"] = str(row["market_id"])
+        row["detected_at"] = row.get("detected_at") or _utc_now_iso()
+        for int_col in ("game_time", "radiant_lead", "total_kills"):
+            row[int_col] = int(row.get(int_col) or 0)
+        for flag_col in ("is_neutral_entry", "is_actionable_taker", "is_actionable_maker", "remake_suspected", "rating_updated"):
+            row[flag_col] = 1 if row.get(flag_col) else 0
+        row["status"] = row.get("status") or "open"
 
-        vals = (
-            str(record["market_id"]),
-            record.get("event_id"),
-            record.get("event_title"),
-            record.get("game_number"),
-            record.get("match_id"),
-            record.get("source"),
-            record.get("radiant_team"),
-            record.get("dire_team"),
-            record.get("radiant_outcome_index"),
-            rad_heroes,
-            dire_heroes,
-            record.get("detected_at") or _utc_now_iso(),
-            int(record.get("game_time") or 0),
-            int(record.get("radiant_lead") or 0),
-            int(record.get("total_kills") or 0),
-            1 if record.get("is_neutral_entry") else 0,
-            record.get("neutrality_reason"),
-            record.get("p_lr"),
-            record.get("p_nn"),
-            record.get("p_ensemble"),
-            record.get("market_prob_radiant"),
-            record.get("chosen_side"),
-            record.get("preferred_mode"),
-            record.get("best_bid"),
-            record.get("best_ask"),
-            record.get("spread"),
-            record.get("vwap_taker"),
-            record.get("effective_taker_price"),
-            record.get("maker_price"),
-            record.get("fee_rate"),
-            record.get("ev_taker"),
-            record.get("ev_maker"),
-            record.get("stake_taker_usd"),
-            record.get("stake_maker_usd"),
-            1 if record.get("is_actionable_taker") else 0,
-            1 if record.get("is_actionable_maker") else 0,
-            record.get("status") or "open",
-        )
+        vals = tuple(row.get(c) for c in cols)
         with self._connection() as conn:
             cur = conn.cursor()
             cur.execute(self._sql(sql), vals)
             return cur.rowcount > 0
+
+    def get_trade(self, market_id: str) -> Optional[Dict[str, Any]]:
+        with self._connection() as conn:
+            cur = conn.cursor()
+            cur.execute(self._sql("SELECT * FROM paper_trades WHERE market_id = ?"), (str(market_id),))
+            rows = self._rows_to_dicts(cur, cur.fetchall())
+            return rows[0] if rows else None
+
+    def get_event_exposure_usd(self, event_id: str) -> float:
+        """Stake comprometido em todos os mapas já negociados de uma série/evento."""
+        with self._connection() as conn:
+            cur = conn.cursor()
+            cur.execute(self._sql("SELECT * FROM paper_trades WHERE event_id = ?"), (str(event_id),))
+            return round(sum(trade_exposure_usd(t) for t in self._rows_to_dicts(cur, cur.fetchall())), 2)
+
+    def get_open_exposure_usd(self) -> float:
+        """Stake comprometido em trades ainda não liquidados."""
+        with self._connection() as conn:
+            cur = conn.cursor()
+            cur.execute("SELECT * FROM paper_trades WHERE status = 'open'")
+            return round(sum(trade_exposure_usd(t) for t in self._rows_to_dicts(cur, cur.fetchall())), 2)
+
+    def flag_remake(self, market_id: str) -> None:
+        with self._connection() as conn:
+            cur = conn.cursor()
+            cur.execute(self._sql("UPDATE paper_trades SET remake_suspected = 1 WHERE market_id = ?"), (str(market_id),))
+
+    def mark_rating_updated(self, market_id: str) -> None:
+        with self._connection() as conn:
+            cur = conn.cursor()
+            cur.execute(self._sql("UPDATE paper_trades SET rating_updated = 1 WHERE market_id = ?"), (str(market_id),))
+
+    # --- Snapshots de mercado (Fase 1: CLV e simulação de fill maker) ---------------------
+
+    def insert_snapshot(self, snapshot: Dict[str, Any]) -> None:
+        cols = SNAPSHOT_COLUMNS
+        sql = f"INSERT INTO market_snapshots ({', '.join(cols)}) VALUES ({', '.join(['?'] * len(cols))})"
+        row = dict(snapshot)
+        row["market_id"] = str(row["market_id"])
+        row["captured_at"] = row.get("captured_at") or _utc_now_iso()
+        with self._connection() as conn:
+            cur = conn.cursor()
+            cur.execute(self._sql(sql), tuple(row.get(c) for c in cols))
+
+    def get_snapshot_labels(self, market_id: str) -> Set[str]:
+        with self._connection() as conn:
+            cur = conn.cursor()
+            cur.execute(self._sql("SELECT DISTINCT label FROM market_snapshots WHERE market_id = ?"), (str(market_id),))
+            return {str(r[0]) for r in cur.fetchall()}
+
+    def list_snapshots(self, market_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        with self._connection() as conn:
+            cur = conn.cursor()
+            if market_id is None:
+                cur.execute("SELECT * FROM market_snapshots ORDER BY id ASC")
+            else:
+                cur.execute(self._sql("SELECT * FROM market_snapshots WHERE market_id = ? ORDER BY id ASC"), (str(market_id),))
+            return self._rows_to_dicts(cur, cur.fetchall())
+
+    # --- Estado chave-valor (Fase 2: rating online persistido entre deploys) ---------------
+
+    def set_state(self, key: str, value: str) -> None:
+        if self.is_postgres:
+            sql = (
+                "INSERT INTO kv_state (key, value, updated_at) VALUES (?, ?, ?) "
+                "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = EXCLUDED.updated_at"
+            )
+        else:
+            sql = "INSERT OR REPLACE INTO kv_state (key, value, updated_at) VALUES (?, ?, ?)"
+        with self._connection() as conn:
+            cur = conn.cursor()
+            cur.execute(self._sql(sql), (key, value, _utc_now_iso()))
+
+    def get_state(self, key: str) -> Optional[str]:
+        with self._connection() as conn:
+            cur = conn.cursor()
+            cur.execute(self._sql("SELECT value FROM kv_state WHERE key = ?"), (key,))
+            row = cur.fetchone()
+            return str(row[0]) if row else None
 
     def _rows_to_dicts(self, cur, rows) -> List[Dict[str, Any]]:
         col_names = [desc[0] for desc in cur.description]
@@ -224,21 +358,31 @@ class PaperTradeStorage:
         pnl_taker_usd: float,
         pnl_maker_usd: float,
         settled_at: Optional[str] = None,
+        payout: Optional[float] = None,
     ) -> None:
+        """Liquida o trade. ``payout`` é o valor por share do lado Radiant (1, 0 ou 0.5 em 50-50)."""
         sql = """
         UPDATE paper_trades
         SET status = 'settled',
             winner_side = ?,
             pnl_taker_usd = ?,
             pnl_maker_usd = ?,
-            settled_at = ?
+            settled_at = ?,
+            payout = ?
         WHERE market_id = ?
         """
         with self._connection() as conn:
             cur = conn.cursor()
             cur.execute(
                 self._sql(sql),
-                (winner_side, float(pnl_taker_usd), float(pnl_maker_usd), settled_at or _utc_now_iso(), str(market_id)),
+                (
+                    winner_side,
+                    float(pnl_taker_usd),
+                    float(pnl_maker_usd),
+                    settled_at or _utc_now_iso(),
+                    payout,
+                    str(market_id),
+                ),
             )
 
     def list_all_trades(self, limit: int = 500) -> List[Dict[str, Any]]:

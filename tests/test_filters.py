@@ -41,7 +41,7 @@ class TestFilters(unittest.TestCase):
         match = {
             'match_id': 1,
             'game_mode': 2,
-            'duration': 1799,
+            'duration': 599,
             'radiant_win': True,
             'picks_bans': [{'is_pick': True} for _ in range(10)],
             'players': [{'leaver_status': 0} for _ in range(10)]

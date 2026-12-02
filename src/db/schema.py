@@ -61,6 +61,26 @@ def init_db():
         c.execute("ALTER TABLE match_players ADD COLUMN rank_tier INTEGER")
     if "computed_mmr" not in existing_cols:
         c.execute("ALTER TABLE match_players ADD COLUMN computed_mmr REAL")
+    if "hero_id" not in existing_cols:
+        c.execute("ALTER TABLE match_players ADD COLUMN hero_id INTEGER")
+
+    # Fase 2/3: contexto de série e tier da liga
+    c.execute("PRAGMA table_info(matches)")
+    match_cols = {row[1] for row in c.fetchall()}
+    for col, col_type in (("series_id", "INTEGER"), ("series_type", "INTEGER"), ("league_tier", "TEXT")):
+        if col not in match_cols:
+            c.execute(f"ALTER TABLE matches ADD COLUMN {col} {col_type}")
+
+    c.execute('''
+    CREATE TABLE IF NOT EXISTS league_ref (
+        leagueid INTEGER PRIMARY KEY,
+        name TEXT,
+        tier TEXT
+    )
+    ''')
+    c.execute("CREATE INDEX IF NOT EXISTS idx_matches_start ON matches(start_time)")
+    c.execute("CREATE INDEX IF NOT EXISTS idx_players_match ON match_players(match_id)")
+    c.execute("CREATE INDEX IF NOT EXISTS idx_draft_match ON draft_events(match_id)")
 
     
     # Ingestion state (checkpoints)

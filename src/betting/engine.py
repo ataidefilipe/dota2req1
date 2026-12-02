@@ -340,6 +340,9 @@ class CLOBSideEvaluation:
     kelly_taker_fraction: float
     stake_taker_usd: float
     taker_filled: bool
+    top5_bid_depth_usd: float = 0.0
+    market_prob: Optional[float] = None
+    edge_pp: Optional[float] = None
 
 
 @dataclass
@@ -425,8 +428,9 @@ def _evaluate_clob_side(
     best_ask = parsed_asks[0][0] if parsed_asks else None
     spread = round(best_ask - best_bid, 4) if (best_bid is not None and best_ask is not None) else None
     top5_ask_depth = round(sum(p * s for p, s in parsed_asks[:5]), 2)
+    top5_bid_depth = round(sum(p * s for p, s in parsed_bids[:5]), 2)
 
-    # 1. Maker (Post-Only, 0% taxa)
+    # 1. Maker (Post-Only, 0% taxa): melhora o bid em 1 tick real do mercado
     maker_price: Optional[float] = None
     if best_bid is not None and best_ask is not None:
         if (best_ask - best_bid) > tick_size + 1e-9:
@@ -491,7 +495,55 @@ def _evaluate_clob_side(
         kelly_taker_fraction=round(k_taker, 4),
         stake_taker_usd=stake_taker,
         taker_filled=taker_filled,
+        top5_bid_depth_usd=top5_bid_depth,
     )
+
+
+def _side_mode_blocks(
+    ev_side: CLOBSideEvaluation,
+    mode: str,
+    min_ev: float,
+    max_spread: float,
+    min_depth_usd: float,
+    min_edge_pp: Optional[float],
+    min_price: Optional[float],
+    max_price: Optional[float],
+) -> list:
+    """Lista os motivos que bloqueiam a entrada de um lado em um modo (maker/taker)."""
+    blocks = []
+    if ev_side.spread is None or ev_side.spread > max_spread:
+        blocks.append(f"spread={ev_side.spread} > {max_spread}")
+
+    if mode == "taker":
+        depth = ev_side.top5_ask_depth_usd
+        price = ev_side.effective_taker_price
+        ev = ev_side.ev_taker
+        stake = ev_side.stake_taker_usd
+        if not ev_side.taker_filled:
+            blocks.append("taker_not_filled")
+    else:
+        # Ordem passiva: o que importa é a atividade total do livro, não só o lado vendedor.
+        depth = ev_side.top5_ask_depth_usd + ev_side.top5_bid_depth_usd
+        price = ev_side.maker_price
+        ev = ev_side.ev_maker
+        stake = ev_side.stake_maker_usd
+
+    if depth < min_depth_usd:
+        blocks.append(f"depth=${depth:.2f} < ${min_depth_usd}")
+    if price is None:
+        blocks.append("price=None")
+    else:
+        if min_price is not None and price < min_price:
+            blocks.append(f"price={price} < {min_price}")
+        if max_price is not None and price > max_price:
+            blocks.append(f"price={price} > {max_price}")
+    if ev < min_ev:
+        blocks.append(f"EV_{mode}={ev*100:.1f}% < {min_ev*100:.1f}%")
+    if min_edge_pp is not None and ev_side.edge_pp is not None and ev_side.edge_pp < min_edge_pp:
+        blocks.append(f"edge={ev_side.edge_pp*100:.1f}pp < {min_edge_pp*100:.1f}pp")
+    if stake <= 0.0:
+        blocks.append("stake=0")
+    return blocks
 
 
 def evaluate_clob_opportunity(
@@ -508,8 +560,19 @@ def evaluate_clob_opportunity(
     max_spread: float = 0.12,
     min_depth_usd: float = 50.0,
     tick_size: float = 0.01,
+    market_prob_radiant: Optional[float] = None,
+    min_edge_pp: Optional[float] = None,
+    min_price: Optional[float] = None,
+    max_price: Optional[float] = None,
+    allowed_sides: Optional[Sequence[str]] = None,
 ) -> CLOBBetOpportunity:
-    """Avalia oportunidades Maker e Taker em um mercado binário do Polymarket CLOB."""
+    """Avalia oportunidades Maker e Taker em um mercado binário do Polymarket CLOB.
+
+    ``p_model_radiant`` deve ser a probabilidade final usada para decidir (na Fase 0, o
+    ``p*`` combinado com o mercado). As travas opcionais (edge em pontos percentuais
+    contra ``market_prob_radiant`` e faixa de preço de entrada) ficam desligadas quando
+    ``None``. ``allowed_sides`` restringe os lados elegíveis (ex.: só o lado que o modelo favorece).
+    """
     rad_eval = _evaluate_clob_side(
         "radiant", p_model_radiant, rad_bids, rad_asks,
         bankroll_usd, fee_rate, kelly_multiplier, max_stake_pct, tick_size,
@@ -519,19 +582,41 @@ def evaluate_clob_opportunity(
         bankroll_usd, fee_rate, kelly_multiplier, max_stake_pct, tick_size,
     )
 
-    best_eval = rad_eval if max(rad_eval.ev_maker, rad_eval.ev_taker) >= max(dire_eval.ev_maker, dire_eval.ev_taker) else dire_eval
+    if market_prob_radiant is not None:
+        rad_eval.market_prob = round(float(market_prob_radiant), 4)
+        dire_eval.market_prob = round(1.0 - float(market_prob_radiant), 4)
+        rad_eval.edge_pp = round(rad_eval.model_prob - rad_eval.market_prob, 4)
+        dire_eval.edge_pp = round(dire_eval.model_prob - dire_eval.market_prob, 4)
 
-    spread_ok = best_eval.spread is not None and best_eval.spread <= max_spread
-    depth_ok = best_eval.top5_ask_depth_usd >= min_depth_usd
+    gate_args = (min_ev, max_spread, min_depth_usd, min_edge_pp, min_price, max_price)
+    side_status = {}
+    for ev_side in (rad_eval, dire_eval):
+        maker_blocks = _side_mode_blocks(ev_side, "maker", *gate_args)
+        taker_blocks = _side_mode_blocks(ev_side, "taker", *gate_args)
+        if allowed_sides is not None and ev_side.side not in allowed_sides:
+            msg = "modelo não favorece este lado"
+            maker_blocks = maker_blocks + [msg]
+            taker_blocks = taker_blocks + [msg]
+        side_status[ev_side.side] = (maker_blocks, taker_blocks)
 
-    actionable_maker = spread_ok and depth_ok and best_eval.ev_maker >= min_ev and best_eval.stake_maker_usd > 0.0
-    actionable_taker = (
-        spread_ok
-        and depth_ok
-        and best_eval.taker_filled
-        and best_eval.ev_taker >= min_ev
-        and best_eval.stake_taker_usd > 0.0
-    )
+    def _ok_ev(ev_side: CLOBSideEvaluation) -> float:
+        maker_blocks, taker_blocks = side_status[ev_side.side]
+        candidates = []
+        if not maker_blocks:
+            candidates.append(ev_side.ev_maker)
+        if not taker_blocks:
+            candidates.append(ev_side.ev_taker)
+        return max(candidates) if candidates else float("-inf")
+
+    rad_ok, dire_ok = _ok_ev(rad_eval), _ok_ev(dire_eval)
+    if rad_ok > float("-inf") or dire_ok > float("-inf"):
+        best_eval = rad_eval if rad_ok >= dire_ok else dire_eval
+    else:
+        best_eval = rad_eval if max(rad_eval.ev_maker, rad_eval.ev_taker) >= max(dire_eval.ev_maker, dire_eval.ev_taker) else dire_eval
+
+    maker_blocks, taker_blocks = side_status[best_eval.side]
+    actionable_maker = not maker_blocks
+    actionable_taker = not taker_blocks
 
     if actionable_taker:
         preferred = "taker"
@@ -549,13 +634,8 @@ def evaluate_clob_opportunity(
         )
     else:
         preferred = None
-        blocks = []
-        if not spread_ok:
-            blocks.append(f"spread={best_eval.spread} > {max_spread}")
-        if not depth_ok:
-            blocks.append(f"depth=${best_eval.top5_ask_depth_usd} < ${min_depth_usd}")
-        if best_eval.ev_maker < min_ev:
-            blocks.append(f"EV_maker={best_eval.ev_maker*100:.1f}% < {min_ev*100:.1f}%")
+        blocks = list(maker_blocks)
+        blocks.extend(b for b in taker_blocks if b not in blocks)
         reason = f"Sem entrada acionável em {best_eval.side.upper()} ({', '.join(blocks)})."
 
     return CLOBBetOpportunity(

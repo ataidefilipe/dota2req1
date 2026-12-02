@@ -13,6 +13,15 @@ def get_db_connection():
     finally:
         conn.close()
 
+def _league_tier(match_data: dict):
+    """Tier da liga (premium/professional/amateur) quando o payload da OpenDota o informa."""
+    league = match_data.get('league')
+    if isinstance(league, dict) and league.get('tier'):
+        return str(league['tier'])
+    tier = match_data.get('league_tier')
+    return str(tier) if tier else None
+
+
 def upsert_match(match_data: dict, dataset: str, conn: sqlite3.Connection = None):
     """
     Upsert a match into the matches table.
@@ -21,9 +30,12 @@ def upsert_match(match_data: dict, dataset: str, conn: sqlite3.Connection = None
     INSERT INTO matches (
         match_id, dataset, start_time, duration, radiant_win, 
         game_mode, lobby_type, patch_id, radiant_team_id, 
-        dire_team_id, leagueid, parse_version
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        dire_team_id, leagueid, parse_version, series_id, series_type, league_tier
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(match_id) DO UPDATE SET
+        series_id=excluded.series_id,
+        series_type=excluded.series_type,
+        league_tier=COALESCE(excluded.league_tier, matches.league_tier),
         dataset=excluded.dataset,
         start_time=excluded.start_time,
         duration=excluded.duration,
@@ -51,6 +63,9 @@ def upsert_match(match_data: dict, dataset: str, conn: sqlite3.Connection = None
         match_data.get('dire_team_id'),
         match_data.get('leagueid'),
         match_data.get('version'),
+        match_data.get('series_id'),
+        match_data.get('series_type'),
+        _league_tier(match_data),
     )
     
     if conn is not None:
@@ -97,8 +112,8 @@ def insert_players(match_id: int, players: list, conn: sqlite3.Connection = None
     """
     delete_query = 'DELETE FROM match_players WHERE match_id = ?'
     query = '''
-    INSERT INTO match_players (match_id, player_slot, account_id, leaver_status, team_id, rank_tier, computed_mmr)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO match_players (match_id, player_slot, account_id, leaver_status, team_id, rank_tier, computed_mmr, hero_id)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     '''
     
     data = []
@@ -110,7 +125,8 @@ def insert_players(match_id: int, players: list, conn: sqlite3.Connection = None
             p.get('leaver_status'),
             p.get('team_id'),
             p.get('rank_tier'),
-            p.get('computed_mmr')
+            p.get('computed_mmr'),
+            p.get('hero_id'),
         ))
         
     if conn is not None:

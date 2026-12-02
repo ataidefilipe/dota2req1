@@ -32,6 +32,9 @@ class LiveDotaMatch:
     dire_team_id: Optional[int] = None
     radiant_account_ids: List[int] = field(default_factory=list)
     dire_account_ids: List[int] = field(default_factory=list)
+    series_game_number: Optional[int] = None  # 1-based (vitórias Radiant + Dire + 1), quando a fonte informa
+    series_type: Optional[int] = None  # 0=BO1, 1=BO3, 2=BO5 (convenção Valve)
+    series_score_diff: Optional[int] = None  # vitórias na série do time Radiant − do time Dire
 
 
 class StratzLiveProvider:
@@ -205,7 +208,18 @@ class SteamLiveProvider:
             rad_tid = int(rad_team_obj.get("team_id") or 0) or None
             dire_tid = int(dire_team_obj.get("team_id") or 0) or None
 
+            series_game_number = None
+            series_score_diff = None
+            if g.get("radiant_series_wins") is not None or g.get("dire_series_wins") is not None:
+                rsw, dsw = int(g.get("radiant_series_wins") or 0), int(g.get("dire_series_wins") or 0)
+                series_game_number = rsw + dsw + 1
+                series_score_diff = rsw - dsw
+            series_type = int(g["series_type"]) if g.get("series_type") is not None else None
+
             results.append(LiveDotaMatch(
+                series_game_number=series_game_number,
+                series_type=series_type,
+                series_score_diff=series_score_diff,
                 match_id=int(g["match_id"]),
                 source="steam",
                 league_id=int(g.get("league_id") or 0),
