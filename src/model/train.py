@@ -10,6 +10,7 @@ from sklearn.metrics import log_loss, accuracy_score, roc_auc_score, brier_score
 from ..config import Config
 from ..features.composition_features import CompositionScaler, FEATURE_NAMES
 from ..features.elo_features import ELO_FEATURE_NAMES
+from .stacked_lr import StackedDraftEloModel
 
 logger = logging.getLogger(__name__)
 
@@ -176,10 +177,14 @@ def train_model(
         models_to_test['lr_c0.1_elo_only'] = (LogisticRegression(C=0.1, max_iter=1000, solver='lbfgs', random_state=42), elo_train, elo_test)
         models_to_test['lr_c0.1_full'] = (LogisticRegression(C=0.1, max_iter=1000, solver='lbfgs', random_state=42), X_train_elo, X_test_elo)
         models_to_test['lr_c1.0_full'] = (LogisticRegression(C=1.0, max_iter=1000, solver='lbfgs', random_state=42), X_train_elo, X_test_elo)
+        models_to_test['lr_stacked'] = (StackedDraftEloModel(c_draft=0.01, c_elo=0.05, c_meta=1.0), X_train_elo, X_test_elo)
 
     benchmark_results = {}
     for name, (clf, xtr, xte) in models_to_test.items():
-        clf.fit(xtr, y_train, sample_weight=sample_weight_train)
+        if isinstance(clf, StackedDraftEloModel):
+            clf.fit(X_train_full, elo_train, y_train, sample_weight=sample_weight_train)
+        else:
+            clf.fit(xtr, y_train, sample_weight=sample_weight_train)
         probs_tr = clf.predict_proba(xtr)[:, 1]
         probs_te = clf.predict_proba(xte)[:, 1]
 
@@ -198,8 +203,8 @@ def train_model(
         }
         logger.info(f"{name:17} | LogLoss: {te_loss:.4f} | AUC: {te_auc:.4f} | Brier: {te_brier:.4f} | Acc: {te_acc*100:.2f}%")
 
-    # Escolha do modelo de produção: LR C=0.1 full (Draft + Comp + Elo) se disponível
-    prod_key = 'lr_c0.1_full' if elo is not None else 'lr_c0.1_comp'
+    # Escolha do modelo de produção: StackedDraftEloModel se Elo disponível
+    prod_key = 'lr_stacked' if elo is not None else 'lr_c0.1_comp'
     best_clf, X_tr_prod, X_te_prod = models_to_test[prod_key]
     prod_metrics = benchmark_results[prod_key]
     prod_probs_te = best_clf.predict_proba(X_te_prod)[:, 1]
@@ -210,19 +215,33 @@ def train_model(
             f"AUC: {seg_vals['roc_auc']} | Brier: {seg_vals['brier_score']:.4f} | Acc: {seg_vals['accuracy']*100:.2f}%"
         )
 
-    # Log dos coeficientes de composição e Elo
-    if comp is not None:
-        n_elo_tail = len(ELO_FEATURE_NAMES) if elo is not None else 0
-        comp_start = best_clf.coef_[0].shape[0] - len(FEATURE_NAMES) - n_elo_tail
-        comp_coefs = best_clf.coef_[0][comp_start:comp_start + len(FEATURE_NAMES)]
-        logger.info("Pesos das Features de Composição no Modelo:")
-        for fname, val in zip(FEATURE_NAMES, comp_coefs):
-            logger.info(f"  - {fname:<22}: {val:+.4f}")
-    if elo is not None:
-        elo_coefs = best_clf.coef_[0][-len(ELO_FEATURE_NAMES):]
-        logger.info("Pesos das Features de Elo no Modelo:")
+    # Log dos coeficientes de composição, Elo e Meta-modelo
+    stacked_meta_weights = None
+    if isinstance(best_clf, StackedDraftEloModel):
+        stacked_meta_weights = best_clf.meta_weights
+        logger.info(f"Pesos do Meta-Modelo Stacking: {stacked_meta_weights}")
+        if comp is not None:
+            comp_coefs = best_clf.draft_model.coef_[0][-len(FEATURE_NAMES):]
+            logger.info("Pesos das Features de Composição no Draft Model (C=0.01):")
+            for fname, val in zip(FEATURE_NAMES, comp_coefs):
+                logger.info(f"  - {fname:<22}: {val:+.4f}")
+        elo_coefs = best_clf.elo_model.coef_[0]
+        logger.info("Pesos das Features de Elo no Elo Model (C=0.05):")
         for fname, val in zip(ELO_FEATURE_NAMES, elo_coefs):
             logger.info(f"  - {fname:<24}: {val:+.4f}")
+    else:
+        if comp is not None:
+            n_elo_tail = len(ELO_FEATURE_NAMES) if elo is not None else 0
+            comp_start = best_clf.coef_[0].shape[0] - len(FEATURE_NAMES) - n_elo_tail
+            comp_coefs = best_clf.coef_[0][comp_start:comp_start + len(FEATURE_NAMES)]
+            logger.info("Pesos das Features de Composição no Modelo:")
+            for fname, val in zip(FEATURE_NAMES, comp_coefs):
+                logger.info(f"  - {fname:<22}: {val:+.4f}")
+        if elo is not None:
+            elo_coefs = best_clf.coef_[0][-len(ELO_FEATURE_NAMES):]
+            logger.info("Pesos das Features de Elo no Modelo:")
+            for fname, val in zip(ELO_FEATURE_NAMES, elo_coefs):
+                logger.info(f"  - {fname:<24}: {val:+.4f}")
 
     # Salvar modelos
     os.makedirs(model_dir, exist_ok=True)
@@ -329,6 +348,17 @@ def train_model(
                     'accuracy': round(float(accuracy_score(oot_y_te, (probs_oot_full >= 0.5).astype(int))), 4),
                 }
 
+                clf_oot_stacked = StackedDraftEloModel(c_draft=0.01, c_elo=0.05, c_meta=1.0)
+                clf_oot_stacked.fit(X_oot_base_for_full, oot_elo_tr, oot_y_tr, sample_weight=oot_weights)
+                probs_oot_stacked = clf_oot_stacked.predict_proba(X_oot_full_te)[:, 1]
+                pro_oot_benchmark['stacked'] = {
+                    'log_loss': round(float(log_loss(oot_y_te, probs_oot_stacked, labels=[0, 1])), 4),
+                    'roc_auc': round(float(roc_auc_score(oot_y_te, probs_oot_stacked)), 4) if len(np.unique(oot_y_te)) > 1 else None,
+                    'brier_score': round(float(brier_score_loss(oot_y_te, probs_oot_stacked)), 4),
+                    'accuracy': round(float(accuracy_score(oot_y_te, (probs_oot_stacked >= 0.5).astype(int))), 4),
+                    'meta_weights': clf_oot_stacked.meta_weights,
+                }
+
             logger.info(f"Pro OOT Benchmark (n={len(oot_test_idx)}): {pro_oot_benchmark}")
 
     # Salvar relatórios
@@ -350,6 +380,7 @@ def train_model(
         'test_brier_score': prod_metrics['test_brier_score'],
         'test_accuracy': prod_metrics['test_accuracy'],
         'segmented_test': segmented_test,
+        'stacked_meta_weights': stacked_meta_weights,
         'pro_oot_benchmark': pro_oot_benchmark,
     }
     with open(os.path.join(reports_dir, 'metrics.json'), 'w') as f:

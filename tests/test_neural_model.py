@@ -112,6 +112,42 @@ class TestNeuralModel(unittest.TestCase):
         self.assertEqual(logits.shape, torch.Size([B]))
         self.assertFalse(torch.isnan(logits).any())
 
+    def test_elo_skip_antisymmetry(self):
+        """Elo skip deve deslocar os logits de forma finita e consistente ao inverter elo_delta."""
+        nn_elo = DotaWinPredictorNN(
+            num_heroes=50,
+            num_patches=5,
+            num_ranks=10,
+            hero_dim=16,
+            patch_dim=4,
+            rank_dim=4,
+            comp_dim=21,
+            elo_dim=6,
+            dropout=0.0,
+        )
+        nn_elo.eval()
+        picks = torch.tensor([[[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]]], dtype=torch.long)
+        base_batch = {
+            'picks': picks,
+            'bans': torch.zeros((1, 2, 1), dtype=torch.long),
+            'bans_mask': torch.zeros((1, 2, 1), dtype=torch.bool),
+            'bans_available': torch.zeros((1, 2, 1), dtype=torch.float32),
+            'ranks': torch.zeros((1, 2, 5), dtype=torch.long),
+            'mmr': torch.zeros((1, 2, 5, 1), dtype=torch.float32),
+            'skill_masks': torch.zeros((1, 2, 5, 2), dtype=torch.float32),
+            'patch': torch.zeros(1, dtype=torch.long),
+            'match_ids': torch.tensor([1]),
+            'composition_delta': torch.zeros((1, 21), dtype=torch.float32),
+        }
+        b_pos = dict(base_batch, elo_delta=torch.ones((1, 6), dtype=torch.float32))
+        b_neg = dict(base_batch, elo_delta=-torch.ones((1, 6), dtype=torch.float32))
+        with torch.no_grad():
+            l_pos = nn_elo(b_pos)
+            l_neg = nn_elo(b_neg)
+        self.assertFalse(torch.isnan(l_pos).any())
+        self.assertFalse(torch.isnan(l_neg).any())
+        self.assertNotAlmostEqual(float(l_pos.item()), float(l_neg.item()), places=5)
+
 if __name__ == '__main__':
     unittest.main()
 

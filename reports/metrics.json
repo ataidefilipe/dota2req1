@@ -10,33 +10,38 @@
     "community": 0.5,
     "public_cm": 0.2
   },
-  "train_log_loss": 0.6497,
-  "test_log_loss": 0.7197,
-  "test_roc_auc": 0.5244,
-  "test_brier_score": 0.2617,
-  "test_accuracy": 0.5093,
+  "train_log_loss": 0.6771,
+  "test_log_loss": 0.6945,
+  "test_roc_auc": 0.5248,
+  "test_brier_score": 0.2505,
+  "test_accuracy": 0.5258,
   "segmented_test": {
     "pro": {
       "n": 47,
-      "log_loss": 0.7392,
-      "roc_auc": 0.5421,
-      "brier_score": 0.2682,
+      "log_loss": 0.7659,
+      "roc_auc": 0.5018,
+      "brier_score": 0.2802,
       "accuracy": 0.5106
     },
     "public_cm": {
       "n": 1349,
-      "log_loss": 0.719,
-      "roc_auc": 0.5237,
-      "brier_score": 0.2615,
-      "accuracy": 0.5093
+      "log_loss": 0.692,
+      "roc_auc": 0.5244,
+      "brier_score": 0.2494,
+      "accuracy": 0.5263
     },
     "cm": {
       "n": 1396,
-      "log_loss": 0.7197,
-      "roc_auc": 0.5244,
-      "brier_score": 0.2617,
-      "accuracy": 0.5093
+      "log_loss": 0.6945,
+      "roc_auc": 0.5248,
+      "brier_score": 0.2505,
+      "accuracy": 0.5258
     }
+  },
+  "stacked_meta_weights": {
+    "draft": 0.2816,
+    "elo": 1.0821,
+    "intercept": -0.1051
   },
   "pro_oot_benchmark": {
     "n_train": 6050,
@@ -65,6 +70,17 @@
       "roc_auc": 0.6036,
       "brier_score": 0.2469,
       "accuracy": 0.582
+    },
+    "stacked": {
+      "log_loss": 0.6685,
+      "roc_auc": 0.6256,
+      "brier_score": 0.2375,
+      "accuracy": 0.596,
+      "meta_weights": {
+        "draft": 0.4005,
+        "elo": 1.0996,
+        "intercept": -0.1378
+      }
     }
   }
 }

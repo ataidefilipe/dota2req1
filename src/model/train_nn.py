@@ -39,12 +39,12 @@ def _parse_dataset_weights(spec: str) -> dict:
         weights[key.strip()] = float(val.strip())
     return weights
 
-def evaluate_model(model: nn.Module, data_loader, criterion, device) -> dict:
+def evaluate_model(model: nn.Module, data_loader, criterion, device, ds_weight_lut: torch.Tensor = None) -> dict:
     model.eval()
     total_loss = 0.0
+    total_weight = 0.0
     all_logits = []
     all_targets = []
-    total_samples = 0
 
     with torch.no_grad():
         for batch in data_loader:
@@ -53,9 +53,15 @@ def evaluate_model(model: nn.Module, data_loader, criterion, device) -> dict:
             logits = model(batch_dev)
             targets = batch_dev['target']
 
-            loss = criterion(logits, targets)
-            total_loss += loss.item() * len(targets)
-            total_samples += len(targets)
+            if ds_weight_lut is not None and 'dataset_ids' in batch_dev:
+                loss_vec = nn.functional.binary_cross_entropy_with_logits(logits, targets, reduction='none')
+                w = ds_weight_lut[batch_dev['dataset_ids']]
+                total_loss += float((loss_vec * w).sum().item())
+                total_weight += float(w.sum().item())
+            else:
+                loss = criterion(logits, targets)
+                total_loss += loss.item() * len(targets)
+                total_weight += len(targets)
 
             all_logits.append(logits.cpu())
             all_targets.append(targets.cpu())
@@ -66,7 +72,7 @@ def evaluate_model(model: nn.Module, data_loader, criterion, device) -> dict:
     targets_np = all_targets.numpy()
 
     # Métricas
-    avg_loss = total_loss / max(total_samples, 1)
+    avg_loss = total_loss / max(total_weight, 1e-6)
     acc = accuracy_score(targets_np, (all_probs >= 0.5).astype(int))
 
     try:
@@ -220,8 +226,8 @@ def train_neural_network(
 
         train_loss = train_loss_accum / max(train_samples, 1)
 
-        # Avaliar na Validação (com targets reais e sem alteração)
-        val_eval = evaluate_model(model, val_loader, criterion, device)
+        # Avaliar na Validação (ponderada por dataset para priorizar pro sobre public_cm no early stopping)
+        val_eval = evaluate_model(model, val_loader, criterion, device, ds_weight_lut=ds_weight_lut)
         val_loss = val_eval['loss']
         val_acc = val_eval['accuracy']
         val_auc = val_eval['roc_auc']

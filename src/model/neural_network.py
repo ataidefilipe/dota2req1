@@ -219,6 +219,13 @@ class DotaWinPredictorNN(nn.Module):
             nn.Linear(16, 1)
         )
 
+        # Skip residual linear sem viés para sinais lineares de Elo (preserva antissimetria)
+        if elo_dim > 0:
+            self.elo_skip = nn.Linear(elo_dim, 1, bias=False)
+            nn.init.normal_(self.elo_skip.weight, mean=0.0, std=0.05)
+        else:
+            self.elo_skip = None
+
     def encode_team(
         self,
         picks: torch.Tensor,
@@ -321,13 +328,18 @@ class DotaWinPredictorNN(nn.Module):
                 fusion_parts.append(torch.zeros((B, self.comp_dim), device=z_rad.device, dtype=z_rad.dtype))
         if self.elo_dim > 0:
             if 'elo_delta' in batch and batch['elo_delta'] is not None:
-                fusion_parts.append(batch['elo_delta'])
+                elo_tensor = batch['elo_delta']
             else:
                 B = z_rad.shape[0]
-                fusion_parts.append(torch.zeros((B, self.elo_dim), device=z_rad.device, dtype=z_rad.dtype))
+                elo_tensor = torch.zeros((B, self.elo_dim), device=z_rad.device, dtype=z_rad.dtype)
+            fusion_parts.append(elo_tensor)
+        else:
+            elo_tensor = None
 
         u = torch.cat(fusion_parts, dim=-1)
 
         # Logit final [B]
         logits = self.head(u).squeeze(-1)
+        if self.elo_skip is not None and elo_tensor is not None:
+            logits = logits + self.elo_skip(elo_tensor).squeeze(-1)
         return logits

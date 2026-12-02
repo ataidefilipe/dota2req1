@@ -47,5 +47,12 @@
     "test_roc_auc": 0.5237,
     "test_brier_score": 0.2718,
     "test_accuracy": 0.5201
+  },
+  "lr_stacked": {
+    "train_log_loss": 0.6771,
+    "test_log_loss": 0.6945,
+    "test_roc_auc": 0.5248,
+    "test_brier_score": 0.2505,
+    "test_accuracy": 0.5258
   }
 }
