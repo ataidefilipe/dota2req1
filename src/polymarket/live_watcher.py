@@ -28,6 +28,10 @@ class LiveDotaMatch:
     dire_score: int = 0
     delay: int = 0
     series_id: Optional[int] = None
+    radiant_team_id: Optional[int] = None
+    dire_team_id: Optional[int] = None
+    radiant_account_ids: List[int] = field(default_factory=list)
+    dire_account_ids: List[int] = field(default_factory=list)
 
 
 class StratzLiveProvider:
@@ -45,9 +49,9 @@ class StratzLiveProvider:
           radiantScore
           direScore
           radiantLead
-          radiantTeam { name }
-          direTeam { name }
-          players { heroId isRadiant }
+          radiantTeam { id name }
+          direTeam { id name }
+          players { heroId isRadiant steamAccountId }
           playbackData {
             pickBans { heroId bannedHeroId isPick isRadiant }
           }
@@ -71,14 +75,21 @@ class StratzLiveProvider:
         for m in raw_matches:
             rad_heroes: List[int] = []
             dire_heroes: List[int] = []
+            rad_accs: List[int] = []
+            dire_accs: List[int] = []
             for p in m.get("players") or []:
                 hid = int(p.get("heroId") or 0)
                 if hid <= 0:
                     continue
+                acc = int(p.get("steamAccountId") or 0)
                 if p.get("isRadiant"):
                     rad_heroes.append(hid)
+                    if acc > 0:
+                        rad_accs.append(acc)
                 else:
                     dire_heroes.append(hid)
+                    if acc > 0:
+                        dire_accs.append(acc)
 
             rad_bans: List[int] = []
             dire_bans: List[int] = []
@@ -97,12 +108,17 @@ class StratzLiveProvider:
             if len(rad_heroes) != 5 or len(dire_heroes) != 5:
                 continue
 
+            rad_team_obj = m.get("radiantTeam") or {}
+            dire_team_obj = m.get("direTeam") or {}
+            rad_tid = int(rad_team_obj.get("id") or 0) or None
+            dire_tid = int(dire_team_obj.get("id") or 0) or None
+
             results.append(LiveDotaMatch(
                 match_id=int(m["matchId"]),
                 source="stratz",
                 league_id=int(m.get("leagueId") or 0),
-                radiant_team=str(((m.get("radiantTeam") or {}).get("name")) or ""),
-                dire_team=str(((m.get("direTeam") or {}).get("name")) or ""),
+                radiant_team=str(rad_team_obj.get("name") or ""),
+                dire_team=str(dire_team_obj.get("name") or ""),
                 radiant_heroes=rad_heroes,
                 dire_heroes=dire_heroes,
                 radiant_bans=rad_bans,
@@ -112,6 +128,10 @@ class StratzLiveProvider:
                 radiant_score=int(m.get("radiantScore") or 0),
                 dire_score=int(m.get("direScore") or 0),
                 delay=int(m.get("delay") or 0),
+                radiant_team_id=rad_tid,
+                dire_team_id=dire_tid,
+                radiant_account_ids=rad_accs,
+                dire_account_ids=dire_accs,
             ))
         return results
 
@@ -174,12 +194,23 @@ class SteamLiveProvider:
             rad_nw = sum(int(p.get("net_worth") or 0) for p in (rad_sb.get("players") or []))
             dire_nw = sum(int(p.get("net_worth") or 0) for p in (dire_sb.get("players") or []))
 
+            rad_accs = [int(p.get("account_id") or 0) for p in (rad_sb.get("players") or []) if int(p.get("account_id") or 0) > 0]
+            dire_accs = [int(p.get("account_id") or 0) for p in (dire_sb.get("players") or []) if int(p.get("account_id") or 0) > 0]
+            if not rad_accs or not dire_accs:
+                rad_accs = [int(p.get("account_id") or 0) for p in (g.get("players") or []) if p.get("team") == 0 and int(p.get("account_id") or 0) > 0]
+                dire_accs = [int(p.get("account_id") or 0) for p in (g.get("players") or []) if p.get("team") == 1 and int(p.get("account_id") or 0) > 0]
+
+            rad_team_obj = g.get("radiant_team") or {}
+            dire_team_obj = g.get("dire_team") or {}
+            rad_tid = int(rad_team_obj.get("team_id") or 0) or None
+            dire_tid = int(dire_team_obj.get("team_id") or 0) or None
+
             results.append(LiveDotaMatch(
                 match_id=int(g["match_id"]),
                 source="steam",
                 league_id=int(g.get("league_id") or 0),
-                radiant_team=str(((g.get("radiant_team") or {}).get("team_name")) or ""),
-                dire_team=str(((g.get("dire_team") or {}).get("team_name")) or ""),
+                radiant_team=str(rad_team_obj.get("team_name") or ""),
+                dire_team=str(dire_team_obj.get("team_name") or ""),
                 radiant_heroes=rad_heroes,
                 dire_heroes=dire_heroes,
                 radiant_bans=rad_bans,
@@ -190,6 +221,10 @@ class SteamLiveProvider:
                 dire_score=int(dire_sb.get("score") or 0),
                 delay=int(g.get("stream_delay_s") or 0),
                 series_id=g.get("series_id"),
+                radiant_team_id=rad_tid,
+                dire_team_id=dire_tid,
+                radiant_account_ids=rad_accs,
+                dire_account_ids=dire_accs,
             ))
         return results
 
@@ -234,6 +269,19 @@ class OpenDotaLiveProvider:
             if len(rad_heroes) != 5 or len(dire_heroes) != 5:
                 continue
 
+            rad_accs = [
+                int(p.get("account_id") or 0)
+                for p in (g.get("players") or [])
+                if p.get("team") == 0 and int(p.get("account_id") or 0) > 0
+            ]
+            dire_accs = [
+                int(p.get("account_id") or 0)
+                for p in (g.get("players") or [])
+                if p.get("team") == 1 and int(p.get("account_id") or 0) > 0
+            ]
+            rad_tid = int(g.get("team_id_radiant") or 0) or None
+            dire_tid = int(g.get("team_id_dire") or 0) or None
+
             results.append(LiveDotaMatch(
                 match_id=int(g["match_id"]),
                 source="opendota",
@@ -248,6 +296,10 @@ class OpenDotaLiveProvider:
                 dire_score=int(g.get("dire_score") or 0),
                 delay=int(g.get("delay") or 0),
                 series_id=g.get("series_id"),
+                radiant_team_id=rad_tid,
+                dire_team_id=dire_tid,
+                radiant_account_ids=rad_accs,
+                dire_account_ids=dire_accs,
             ))
         return results
 

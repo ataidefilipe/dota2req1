@@ -190,6 +190,10 @@ class PaperTradingWorker:
                     radiant_bans=live.radiant_bans or None,
                     dire_bans=live.dire_bans or None,
                     patch_id=self.patch_id,
+                    radiant_team_id=live.radiant_team_id,
+                    dire_team_id=live.dire_team_id,
+                    rad_account_ids=live.radiant_account_ids or None,
+                    dire_account_ids=live.dire_account_ids or None,
                 ))
                 p_nn = float(self.nn_predictor.predict(
                     radiant_heroes=live.radiant_heroes,
@@ -197,6 +201,10 @@ class PaperTradingWorker:
                     radiant_bans=live.radiant_bans or None,
                     dire_bans=live.dire_bans or None,
                     patch_id=self.patch_id,
+                    radiant_team_id=live.radiant_team_id,
+                    dire_team_id=live.dire_team_id,
+                    rad_account_ids=live.radiant_account_ids or None,
+                    dire_account_ids=live.dire_account_ids or None,
                 ))
                 p_ens = 0.5 * (p_lr + p_nn)
 

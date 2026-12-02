@@ -104,7 +104,11 @@ class NeuralWinPredictor:
         dire_bans: Optional[List[Union[str, int]]] = None,
         rad_players: Optional[List[Dict[str, Any]]] = None,
         dire_players: Optional[List[Dict[str, Any]]] = None,
-        patch_id: Optional[int] = None
+        patch_id: Optional[int] = None,
+        radiant_team_id: Optional[int] = None,
+        dire_team_id: Optional[int] = None,
+        rad_account_ids: Optional[List[int]] = None,
+        dire_account_ids: Optional[List[int]] = None,
     ) -> float:
         if self.model is None:
             self.load()
@@ -125,6 +129,10 @@ class NeuralWinPredictor:
             'rad_players': rad_players or [],
             'dire_players': dire_players or [],
             'patch_id': patch_id,
+            'radiant_team_id': radiant_team_id,
+            'dire_team_id': dire_team_id,
+            'rad_account_ids': rad_account_ids or [],
+            'dire_account_ids': dire_account_ids or [],
             'radiant_win': None
         }
 

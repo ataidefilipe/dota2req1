@@ -181,6 +181,7 @@ class DotaWinPredictorNN(nn.Module):
         patch_dim: int = 8,
         rank_dim: int = 8,
         comp_dim: int = 21,
+        elo_dim: int = 0,
         dropout: float = 0.10
     ):
         super().__init__()
@@ -189,6 +190,7 @@ class DotaWinPredictorNN(nn.Module):
         self.num_ranks = num_ranks
         self.hero_dim = hero_dim
         self.comp_dim = comp_dim
+        self.elo_dim = elo_dim
 
         # 1. Embeddings
         self.hero_embed = nn.Embedding(num_heroes, hero_dim, padding_idx=0)
@@ -202,8 +204,8 @@ class DotaWinPredictorNN(nn.Module):
 
         # Dimensão por equipe z_T: 32 (self) + 32 (cross) + 32 (bans) + 16 (skill) = 112
         team_dim = hero_dim * 3 + 16
-        # Fusão: [z_R; z_D; z_R - z_D; z_R * z_D; E_patch; comp_delta] = 112 * 4 + 8 + comp_dim
-        fusion_dim = team_dim * 4 + patch_dim + comp_dim
+        # Fusão: [z_R; z_D; z_R - z_D; z_R * z_D; E_patch; comp_delta; elo_delta]
+        fusion_dim = team_dim * 4 + patch_dim + comp_dim + elo_dim
 
         # 3. Cabeça de Classificação
         self.head = nn.Sequential(
@@ -317,6 +319,12 @@ class DotaWinPredictorNN(nn.Module):
             else:
                 B = z_rad.shape[0]
                 fusion_parts.append(torch.zeros((B, self.comp_dim), device=z_rad.device, dtype=z_rad.dtype))
+        if self.elo_dim > 0:
+            if 'elo_delta' in batch and batch['elo_delta'] is not None:
+                fusion_parts.append(batch['elo_delta'])
+            else:
+                B = z_rad.shape[0]
+                fusion_parts.append(torch.zeros((B, self.elo_dim), device=z_rad.device, dtype=z_rad.dtype))
 
         u = torch.cat(fusion_parts, dim=-1)
 

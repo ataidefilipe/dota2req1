@@ -16,6 +16,7 @@ from .neural_network import DotaWinPredictorNN
 from .calibration import TemperatureScaler
 from ..config import Config
 from ..features.composition_features import FEATURE_NAMES
+from ..features.elo_features import ELO_FEATURE_NAMES
 
 logger = logging.getLogger(__name__)
 
@@ -138,6 +139,7 @@ def train_neural_network(
         'patch_dim': 8,
         'rank_dim': 8,
         'comp_dim': len(FEATURE_NAMES),
+        'elo_dim': len(ELO_FEATURE_NAMES),
         'dropout': dropout
     }
 
@@ -180,7 +182,8 @@ def train_neural_network(
                     'target': 1.0 - batch_dev['target'],
                     'match_ids': batch_dev['match_ids'],
                     'dataset_ids': batch_dev['dataset_ids'],
-                    'composition_delta': -batch_dev['composition_delta'] if 'composition_delta' in batch_dev else None
+                    'composition_delta': -batch_dev['composition_delta'] if 'composition_delta' in batch_dev else None,
+                    'elo_delta': -batch_dev['elo_delta'] if 'elo_delta' in batch_dev else None,
                 }
                 train_batch = {
                     k: torch.cat([batch_dev[k], swapped[k]], dim=0) if isinstance(batch_dev[k], torch.Tensor) else batch_dev[k]

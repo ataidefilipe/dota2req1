@@ -4,6 +4,7 @@ from torch.utils.data import Dataset, DataLoader
 import joblib
 from typing import List, Dict, Any, Optional, Tuple
 from ..features.neural_features import NeuralFeatureEncoder
+from ..features.elo_features import ELO_FEATURE_NAMES
 
 DATASET_TO_ID = {
     'unknown': 0,
@@ -125,6 +126,13 @@ def collate_dota_batch(batch: List[Dict[str, Any]]) -> Dict[str, torch.Tensor]:
     else:
         composition_delta = torch.zeros((B, 11), dtype=torch.float32)
 
+    # 10. Elo Delta: [B, 6]
+    has_elo = 'elo_delta' in batch[0] and batch[0]['elo_delta'] is not None
+    if has_elo:
+        elo_delta = torch.tensor([s['elo_delta'] for s in batch], dtype=torch.float32)
+    else:
+        elo_delta = torch.zeros((B, len(ELO_FEATURE_NAMES)), dtype=torch.float32)
+
     return {
         'picks': picks,
         'bans': bans,
@@ -138,7 +146,8 @@ def collate_dota_batch(batch: List[Dict[str, Any]]) -> Dict[str, torch.Tensor]:
         'target': target,
         'match_ids': match_ids,
         'dataset_ids': dataset_ids,
-        'composition_delta': composition_delta
+        'composition_delta': composition_delta,
+        'elo_delta': elo_delta,
     }
 
 

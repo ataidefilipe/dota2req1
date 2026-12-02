@@ -9,6 +9,7 @@ from collections import defaultdict
 from ..db.repo import get_db_connection
 from ..config import Config
 from .composition_features import CompositionFeatureExtractor, FEATURE_NAMES, TEAM_FEATURE_NAMES
+from .elo_features import EloTracker, ELO_FEATURE_NAMES
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +58,7 @@ class DatasetBuilder:
             params.extend(datasets)
 
         query_matches = f"""
-            SELECT match_id, radiant_win, patch_id, start_time, game_mode, dataset
+            SELECT match_id, radiant_win, patch_id, start_time, game_mode, dataset, radiant_team_id, dire_team_id
             FROM matches
             WHERE {patch_clause} AND duration >= 1800 AND game_mode IN ({gm_placeholders}) AND radiant_win IS NOT NULL{ds_clause}
             ORDER BY start_time ASC, match_id ASC
@@ -68,10 +69,26 @@ class DatasetBuilder:
             cursor = conn.execute(query_matches, params)
             matches = cursor.fetchall()
             
-            # matches structure: [(match_id, win, patch, start, game_mode, dataset), ...]
+            # matches structure: [(match_id, win, patch, start, game_mode, dataset, rad_tid, dire_tid), ...]
             if not matches:
                 logger.warning(f"No matches found in DB for patch(es) {patch_label} (game_modes={game_modes}).")
                 return [], [], [], {}
+
+            logger.info(f"Loaded {len(matches)} matches for patch(es) {patch_label} (game_modes={game_modes}). Fetching draft events & players...")
+            
+            cursor = conn.execute("SELECT match_id, team, hero_id, is_pick FROM draft_events")
+            match_events = defaultdict(list)
+            for row in cursor:
+                match_events[row[0]].append(row)
+
+            players_by_match = defaultdict(lambda: {'rad': [], 'dire': []})
+            for mid, slot, acc_id in conn.execute("SELECT match_id, player_slot, account_id FROM match_players ORDER BY player_slot ASC"):
+                if acc_id is None:
+                    continue
+                if slot < 128:
+                    players_by_match[mid]['rad'].append(int(acc_id))
+                else:
+                    players_by_match[mid]['dire'].append(int(acc_id))
 
             match_ids = [m[0] for m in matches]
             y_list = [1 if m[1] else 0 for m in matches]
@@ -82,16 +99,13 @@ class DatasetBuilder:
                     'patch_id': m[2],
                     'game_mode': m[4],
                     'dataset': m[5],
+                    'radiant_team_id': m[6],
+                    'dire_team_id': m[7],
+                    'rad_account_ids': players_by_match[m[0]]['rad'],
+                    'dire_account_ids': players_by_match[m[0]]['dire'],
                 }
                 for m in matches
             ]
-            
-            logger.info(f"Loaded {len(matches)} matches for patch(es) {patch_label} (game_modes={game_modes}). Fetching draft events...")
-            
-            cursor = conn.execute("SELECT match_id, team, hero_id, is_pick FROM draft_events")
-            match_events = defaultdict(list)
-            for row in cursor:
-                match_events[row[0]].append(row)
                 
             return match_ids, y_list, meta_list, match_events
 
@@ -187,6 +201,23 @@ class DatasetBuilder:
         )
         comp_deltas = np.hstack([team_deltas_arr, matchup_advs[:, None]]).astype(np.float32)
 
+        # Compute Dynamic Team + Roster Elo Features (6 features, strictly past-only)
+        elo_records = [
+            {
+                'match_id': meta_final[idx_pos]['match_id'],
+                'start_time': meta_final[idx_pos]['start_time'],
+                'dataset': meta_final[idx_pos].get('dataset'),
+                'radiant_team_id': meta_final[idx_pos].get('radiant_team_id'),
+                'dire_team_id': meta_final[idx_pos].get('dire_team_id'),
+                'rad_account_ids': meta_final[idx_pos].get('rad_account_ids'),
+                'dire_account_ids': meta_final[idx_pos].get('dire_account_ids'),
+                'radiant_win': bool(y_final[idx_pos]),
+            }
+            for idx_pos in range(len(valid_indices))
+        ]
+        elo_tracker = EloTracker()
+        elo_deltas = elo_tracker.compute_expanding_features(elo_records)
+
         # Build Sparse Matrix
         n_samples = len(valid_indices)
         n_features = len(self.feature_names)
@@ -199,10 +230,15 @@ class DatasetBuilder:
         sparse.save_npz(self._path(output_dir, 'X.npz'), X_csr)
         np.save(self._path(output_dir, 'y.npy'), y_final)
         np.save(self._path(output_dir, 'composition_delta.npy'), comp_deltas)
+        np.save(self._path(output_dir, 'elo_delta.npy'), elo_deltas)
         self.comp_extractor.save_matchups(self._path(output_dir, 'matchup_matrix.json'))
+        elo_tracker.save(self._path(output_dir, 'elo_state.json'))
         
         with open(self._path(output_dir, 'composition_feature_names.json'), 'w', encoding='utf-8') as f:
             json.dump(list(FEATURE_NAMES), f, indent=2)
+
+        with open(self._path(output_dir, 'elo_feature_names.json'), 'w', encoding='utf-8') as f:
+            json.dump(list(ELO_FEATURE_NAMES), f, indent=2)
 
         with open(self._path(output_dir, 'feature_map.json'), 'w') as f:
             json.dump({'feature_map': self.feature_map, 'feature_names': self.feature_names}, f)
@@ -210,7 +246,7 @@ class DatasetBuilder:
         # Also save meta for temporal split
         joblib.dump(meta_final, self._path(output_dir, 'meta.joblib'))
         
-        logger.info(f"Dataset built. Sparse Shape: {X_csr.shape} | Comp Shape: {comp_deltas.shape}. Saved to {output_dir}")
+        logger.info(f"Dataset built. Sparse Shape: {X_csr.shape} | Comp Shape: {comp_deltas.shape} | Elo Shape: {elo_deltas.shape}. Saved to {output_dir}")
 
     def _path(self, dir, fname):
         return os.path.join(dir, fname)

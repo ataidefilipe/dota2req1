@@ -9,6 +9,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import log_loss, accuracy_score, roc_auc_score, brier_score_loss
 from ..config import Config
 from ..features.composition_features import CompositionScaler, FEATURE_NAMES
+from ..features.elo_features import ELO_FEATURE_NAMES
 
 logger = logging.getLogger(__name__)
 
@@ -70,6 +71,7 @@ def train_model(
     y_path = os.path.join(data_dir, 'y.npy')
     meta_path = os.path.join(data_dir, 'meta.joblib')
     comp_path = os.path.join(data_dir, 'composition_delta.npy')
+    elo_path = os.path.join(data_dir, 'elo_delta.npy')
 
     if not os.path.exists(x_path):
         logger.error(f"Dataset not found at {x_path}. Run build_features first.")
@@ -84,6 +86,7 @@ def train_model(
     y = np.load(y_path)
     meta = joblib.load(meta_path) # list of dicts with start_time
     comp = np.load(comp_path) if os.path.exists(comp_path) else None
+    elo = np.load(elo_path) if os.path.exists(elo_path) else None
 
     # Check consistency
     if X.shape[0] != len(y) or len(y) != len(meta):
@@ -146,7 +149,22 @@ def train_model(
         X_train_full = X_train_base
         X_test_full = X_test_base
 
-    # Benchmark: Baseline vs Composição
+    elo_scaler = None
+    if elo is not None:
+        logger.info(f"Carregando features de Elo: shape={elo.shape}")
+        elo_scaler = CompositionScaler()
+        elo_train = elo_scaler.fit_transform(elo[train_idx])
+        elo_test = elo_scaler.transform(elo[test_idx])
+
+        X_train_elo = sparse.hstack([X_train_full, sparse.csr_matrix(elo_train)], format='csr')
+        X_test_elo = sparse.hstack([X_test_full, sparse.csr_matrix(elo_test)], format='csr')
+    else:
+        elo_train = None
+        elo_test = None
+        X_train_elo = X_train_full
+        X_test_elo = X_test_full
+
+    # Benchmark: Baseline vs Composição vs Elo
     logger.info("Executando benchmark comparativo...")
     models_to_test = {
         'lr_c0.1_base': (LogisticRegression(C=0.1, max_iter=1000, solver='lbfgs', random_state=42), X_train_base, X_test_base),
@@ -154,6 +172,10 @@ def train_model(
         'lr_c1.0_base': (LogisticRegression(C=1.0, max_iter=1000, solver='lbfgs', random_state=42), X_train_base, X_test_base),
         'lr_c1.0_comp': (LogisticRegression(C=1.0, max_iter=1000, solver='lbfgs', random_state=42), X_train_full, X_test_full),
     }
+    if elo is not None:
+        models_to_test['lr_c0.1_elo_only'] = (LogisticRegression(C=0.1, max_iter=1000, solver='lbfgs', random_state=42), elo_train, elo_test)
+        models_to_test['lr_c0.1_full'] = (LogisticRegression(C=0.1, max_iter=1000, solver='lbfgs', random_state=42), X_train_elo, X_test_elo)
+        models_to_test['lr_c1.0_full'] = (LogisticRegression(C=1.0, max_iter=1000, solver='lbfgs', random_state=42), X_train_elo, X_test_elo)
 
     benchmark_results = {}
     for name, (clf, xtr, xte) in models_to_test.items():
@@ -174,11 +196,12 @@ def train_model(
             'test_brier_score': round(float(te_brier), 4),
             'test_accuracy': round(float(te_acc), 4)
         }
-        logger.info(f"{name:15} | LogLoss: {te_loss:.4f} | AUC: {te_auc:.4f} | Brier: {te_brier:.4f} | Acc: {te_acc*100:.2f}%")
+        logger.info(f"{name:17} | LogLoss: {te_loss:.4f} | AUC: {te_auc:.4f} | Brier: {te_brier:.4f} | Acc: {te_acc*100:.2f}%")
 
-    # Escolha do modelo de produção: LR C=0.1 com features de composição
-    best_clf, X_tr_prod, X_te_prod = models_to_test['lr_c0.1_comp']
-    prod_metrics = benchmark_results['lr_c0.1_comp']
+    # Escolha do modelo de produção: LR C=0.1 full (Draft + Comp + Elo) se disponível
+    prod_key = 'lr_c0.1_full' if elo is not None else 'lr_c0.1_comp'
+    best_clf, X_tr_prod, X_te_prod = models_to_test[prod_key]
+    prod_metrics = benchmark_results[prod_key]
     prod_probs_te = best_clf.predict_proba(X_te_prod)[:, 1]
     segmented_test = _compute_segmented_metrics(y_test, prod_probs_te, meta_test)
     for seg_name, seg_vals in segmented_test.items():
@@ -187,12 +210,19 @@ def train_model(
             f"AUC: {seg_vals['roc_auc']} | Brier: {seg_vals['brier_score']:.4f} | Acc: {seg_vals['accuracy']*100:.2f}%"
         )
 
-    # Log dos coeficientes de composição
+    # Log dos coeficientes de composição e Elo
     if comp is not None:
-        comp_coefs = best_clf.coef_[0][-len(FEATURE_NAMES):]
+        n_elo_tail = len(ELO_FEATURE_NAMES) if elo is not None else 0
+        comp_start = best_clf.coef_[0].shape[0] - len(FEATURE_NAMES) - n_elo_tail
+        comp_coefs = best_clf.coef_[0][comp_start:comp_start + len(FEATURE_NAMES)]
         logger.info("Pesos das Features de Composição no Modelo:")
         for fname, val in zip(FEATURE_NAMES, comp_coefs):
             logger.info(f"  - {fname:<22}: {val:+.4f}")
+    if elo is not None:
+        elo_coefs = best_clf.coef_[0][-len(ELO_FEATURE_NAMES):]
+        logger.info("Pesos das Features de Elo no Modelo:")
+        for fname, val in zip(ELO_FEATURE_NAMES, elo_coefs):
+            logger.info(f"  - {fname:<24}: {val:+.4f}")
 
     # Salvar modelos
     os.makedirs(model_dir, exist_ok=True)
@@ -205,11 +235,22 @@ def train_model(
         joblib.dump(comp_scaler, scaler_path)
         logger.info(f"Scaler de composição salvo em {scaler_path}")
 
+    if elo_scaler is not None:
+        elo_scaler_path = os.path.join(model_dir, 'draft_win_elo_scaler.joblib')
+        joblib.dump(elo_scaler, elo_scaler_path)
+        logger.info(f"Scaler de Elo salvo em {elo_scaler_path}")
+
     src_matchups_path = os.path.join(data_dir, 'matchup_matrix.json')
     if os.path.exists(src_matchups_path):
         dst_matchups_path = os.path.join(model_dir, 'draft_win_matchups.json')
         shutil.copy2(src_matchups_path, dst_matchups_path)
         logger.info(f"Matriz de matchups copiada para {dst_matchups_path}")
+
+    src_elo_path = os.path.join(data_dir, 'elo_state.json')
+    if os.path.exists(src_elo_path):
+        dst_elo_path = os.path.join(model_dir, 'draft_win_elo.json')
+        shutil.copy2(src_elo_path, dst_elo_path)
+        logger.info(f"Estado de Elo copiado para {dst_elo_path}")
 
     # Benchmark Out-of-Time estrito em partidas Pro (ultimos min(500, 20%) jogos Pro)
     pro_oot_benchmark = None
@@ -257,6 +298,35 @@ def train_model(
                     'roc_auc': round(float(roc_auc_score(oot_y_te, probs_oot_comp)), 4) if len(np.unique(oot_y_te)) > 1 else None,
                     'brier_score': round(float(brier_score_loss(oot_y_te, probs_oot_comp)), 4),
                     'accuracy': round(float(accuracy_score(oot_y_te, (probs_oot_comp >= 0.5).astype(int))), 4),
+                }
+
+            if elo is not None:
+                oot_elo_scaler = CompositionScaler()
+                oot_elo_tr = oot_elo_scaler.fit_transform(elo[oot_train_idx])
+                oot_elo_te = oot_elo_scaler.transform(elo[oot_test_idx])
+
+                clf_oot_elo = LogisticRegression(C=0.1, max_iter=1000, solver='lbfgs', random_state=42)
+                clf_oot_elo.fit(oot_elo_tr, oot_y_tr, sample_weight=oot_weights)
+                probs_oot_elo = clf_oot_elo.predict_proba(oot_elo_te)[:, 1]
+                pro_oot_benchmark['elo_only'] = {
+                    'log_loss': round(float(log_loss(oot_y_te, probs_oot_elo, labels=[0, 1])), 4),
+                    'roc_auc': round(float(roc_auc_score(oot_y_te, probs_oot_elo)), 4) if len(np.unique(oot_y_te)) > 1 else None,
+                    'brier_score': round(float(brier_score_loss(oot_y_te, probs_oot_elo)), 4),
+                    'accuracy': round(float(accuracy_score(oot_y_te, (probs_oot_elo >= 0.5).astype(int))), 4),
+                }
+
+                X_oot_base_for_full = X_oot_tr if comp is not None else X[oot_train_idx]
+                X_oot_te_for_full = X_oot_te if comp is not None else X[oot_test_idx]
+                X_oot_full_tr = sparse.hstack([X_oot_base_for_full, sparse.csr_matrix(oot_elo_tr)], format='csr')
+                X_oot_full_te = sparse.hstack([X_oot_te_for_full, sparse.csr_matrix(oot_elo_te)], format='csr')
+                clf_oot_full = LogisticRegression(C=0.1, max_iter=1000, solver='lbfgs', random_state=42)
+                clf_oot_full.fit(X_oot_full_tr, oot_y_tr, sample_weight=oot_weights)
+                probs_oot_full = clf_oot_full.predict_proba(X_oot_full_te)[:, 1]
+                pro_oot_benchmark['full'] = {
+                    'log_loss': round(float(log_loss(oot_y_te, probs_oot_full, labels=[0, 1])), 4),
+                    'roc_auc': round(float(roc_auc_score(oot_y_te, probs_oot_full)), 4) if len(np.unique(oot_y_te)) > 1 else None,
+                    'brier_score': round(float(brier_score_loss(oot_y_te, probs_oot_full)), 4),
+                    'accuracy': round(float(accuracy_score(oot_y_te, (probs_oot_full >= 0.5).astype(int))), 4),
                 }
 
             logger.info(f"Pro OOT Benchmark (n={len(oot_test_idx)}): {pro_oot_benchmark}")

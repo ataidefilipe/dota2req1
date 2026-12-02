@@ -8,6 +8,7 @@ from typing import List, Dict, Any, Optional, Tuple
 from ..config import Config
 from ..db.repo import get_db_connection
 from .composition_features import CompositionFeatureExtractor, CompositionScaler, FEATURE_NAMES
+from .elo_features import EloTracker, ELO_FEATURE_NAMES
 
 logger = logging.getLogger(__name__)
 
@@ -41,6 +42,9 @@ class NeuralFeatureEncoder:
         )
         self.comp_scaler = CompositionScaler()
         self._train_matchup_overrides: Dict[int, float] = {}
+        self.elo_tracker = EloTracker()
+        self.elo_scaler = CompositionScaler()
+        self._train_elo_overrides: Dict[int, np.ndarray] = {}
 
         self.fitted: bool = False
 
@@ -145,11 +149,22 @@ class NeuralFeatureEncoder:
         if train_deltas:
             self.comp_scaler.fit(np.array(train_deltas, dtype=np.float32))
 
+        # Elo dinâmico estritamente no passado + scaler RMS
+        train_elo = self.elo_tracker.compute_expanding_features(train_matches)
+        self._train_elo_overrides = {
+            m['match_id']: train_elo[i]
+            for i, m in enumerate(train_matches)
+            if m.get('match_id') is not None
+        }
+        if len(train_elo) > 0:
+            self.elo_scaler.fit(train_elo)
+
         self.fitted = True
         logger.info(
             f"Encoder ajustado: {len(self.hero_to_idx)} tokens de heróis, "
             f"{len(self.patch_to_idx)} tokens de patches, {len(self.rank_to_idx)} tokens de ranks. "
-            f"MMR: média={self.mmr_mean:.1f}, std={self.mmr_std:.1f} | Comp Scaler: {len(FEATURE_NAMES)} features."
+            f"MMR: média={self.mmr_mean:.1f}, std={self.mmr_std:.1f} | "
+            f"Comp Scaler: {len(FEATURE_NAMES)} features | Elo Scaler: {len(ELO_FEATURE_NAMES)} features."
         )
         return self
 
@@ -176,7 +191,12 @@ class NeuralFeatureEncoder:
         norm = (clipped - self.mmr_mean) / max(self.mmr_std, 1e-4)
         return float(norm), True
 
-    def transform_match(self, match: Dict[str, Any], matchup_override: Optional[float] = None) -> Dict[str, Any]:
+    def transform_match(
+        self,
+        match: Dict[str, Any],
+        matchup_override: Optional[float] = None,
+        elo_override: Optional[np.ndarray] = None,
+    ) -> Dict[str, Any]:
         """
         Converte uma partida estruturada em arrays/listas codificados.
         """
@@ -279,6 +299,23 @@ class NeuralFeatureEncoder:
         else:
             res['composition_delta'] = [0.0] * len(FEATURE_NAMES)
 
+        # 7. Elo Features Delta
+        if elo_override is not None:
+            raw_elo = np.asarray(elo_override, dtype=np.float32)
+        else:
+            raw_elo = self.elo_tracker.transform(
+                radiant_team_id=match.get('radiant_team_id'),
+                dire_team_id=match.get('dire_team_id'),
+                rad_account_ids=match.get('rad_account_ids'),
+                dire_account_ids=match.get('dire_account_ids'),
+                current_ts=match.get('start_time'),
+            )
+        if self.elo_scaler.fitted:
+            scaled_elo = self.elo_scaler.transform(raw_elo.reshape(1, -1))[0]
+        else:
+            scaled_elo = raw_elo
+        res['elo_delta'] = scaled_elo.tolist()
+
         return res
 
     def save(self, filepath: str):
@@ -296,10 +333,12 @@ class NeuralFeatureEncoder:
             'num_ranks': len(self.rank_to_idx),
             'comp_scale': self.comp_scaler.scale_.tolist() if self.comp_scaler.fitted else None,
             'matchup_matrix': self.comp_extractor.export_matchup_matrix(),
+            'elo_scale': self.elo_scaler.scale_.tolist() if self.elo_scaler.fitted else None,
+            'elo_state': self.elo_tracker.to_dict(),
         }
         os.makedirs(os.path.dirname(filepath), exist_ok=True)
         with open(filepath, 'w', encoding='utf-8') as f:
-            json.dump(data, f, indent=2)
+            json.dump(data, f, separators=(',', ':'))
         logger.info(f"NeuralFeatureEncoder salvo em {filepath}")
 
     @classmethod
@@ -327,6 +366,11 @@ class NeuralFeatureEncoder:
             encoder.comp_scaler.fitted = True
         if data.get('matchup_matrix') is not None:
             encoder.comp_extractor.load_matchup_matrix(data['matchup_matrix'])
+        if data.get('elo_scale'):
+            encoder.elo_scaler.scale_ = np.array(data['elo_scale'], dtype=np.float32)
+            encoder.elo_scaler.fitted = True
+        if data.get('elo_state') is not None:
+            encoder.elo_tracker = EloTracker.from_dict(data['elo_state'])
         encoder.fitted = True
         return encoder
 
@@ -350,7 +394,7 @@ def extract_raw_matches_from_db(
         # 1. Partidas
         gm_placeholders = ','.join('?' for _ in game_modes)
         query_matches = f"""
-            SELECT match_id, radiant_win, patch_id, start_time, duration, dataset, game_mode
+            SELECT match_id, radiant_win, patch_id, start_time, duration, dataset, game_mode, radiant_team_id, dire_team_id
             FROM matches
             WHERE duration >= 1800 AND game_mode IN ({gm_placeholders}) AND radiant_win IS NOT NULL
         """
@@ -396,26 +440,40 @@ def extract_raw_matches_from_db(
 
         # 3. Match Players
         players_rows = conn.execute("""
-            SELECT match_id, player_slot, rank_tier, computed_mmr
+            SELECT match_id, player_slot, rank_tier, computed_mmr, account_id
             FROM match_players
             ORDER BY player_slot ASC
         """).fetchall()
 
         players_by_match = {}
-        for mid, slot, rank_tier, computed_mmr in players_rows:
+        for mid, slot, rank_tier, computed_mmr, account_id in players_rows:
             if mid not in players_by_match:
-                players_by_match[mid] = {'rad_players': [], 'dire_players': []}
+                players_by_match[mid] = {
+                    'rad_players': [],
+                    'dire_players': [],
+                    'rad_account_ids': [],
+                    'dire_account_ids': [],
+                }
             p_dict = {'player_slot': slot, 'rank_tier': rank_tier, 'computed_mmr': computed_mmr}
             if slot < 128:
                 players_by_match[mid]['rad_players'].append(p_dict)
+                if account_id is not None:
+                    players_by_match[mid]['rad_account_ids'].append(int(account_id))
             else:
                 players_by_match[mid]['dire_players'].append(p_dict)
+                if account_id is not None:
+                    players_by_match[mid]['dire_account_ids'].append(int(account_id))
 
     # 4. Consolidar lista de dicionários
     results = []
-    for mid, radiant_win, patch_id, start_time, duration, dataset, game_mode in matches_rows:
+    for mid, radiant_win, patch_id, start_time, duration, dataset, game_mode, rad_tid, dire_tid in matches_rows:
         draft = events_by_match.get(mid, {'rad_picks': [], 'dire_picks': [], 'rad_bans': [], 'dire_bans': []})
-        players = players_by_match.get(mid, {'rad_players': [], 'dire_players': []})
+        players = players_by_match.get(mid, {
+            'rad_players': [],
+            'dire_players': [],
+            'rad_account_ids': [],
+            'dire_account_ids': [],
+        })
 
         # Apenas partidas com 5 picks de cada lado
         if len(draft['rad_picks']) == 5 and len(draft['dire_picks']) == 5:
@@ -427,12 +485,16 @@ def extract_raw_matches_from_db(
                 'duration': duration,
                 'dataset': dataset,
                 'game_mode': game_mode,
+                'radiant_team_id': rad_tid,
+                'dire_team_id': dire_tid,
                 'rad_picks': draft['rad_picks'],
                 'dire_picks': draft['dire_picks'],
                 'rad_bans': draft['rad_bans'],
                 'dire_bans': draft['dire_bans'],
                 'rad_players': players['rad_players'],
-                'dire_players': players['dire_players']
+                'dire_players': players['dire_players'],
+                'rad_account_ids': players['rad_account_ids'],
+                'dire_account_ids': players['dire_account_ids'],
             })
 
     logger.info(f"Total de {len(results)} partidas completas e válidas extraídas com sucesso.")
@@ -506,7 +568,11 @@ def prepare_neural_dataset(
 
     # Transformar cada partição (treino usa expanding past-only; val/test usam matriz congelada do treino)
     train_encoded = [
-        encoder.transform_match(m, matchup_override=encoder._train_matchup_overrides.get(m.get('match_id')))
+        encoder.transform_match(
+            m,
+            matchup_override=encoder._train_matchup_overrides.get(m.get('match_id')),
+            elo_override=encoder._train_elo_overrides.get(m.get('match_id')),
+        )
         for m in train_raw
     ]
     val_encoded = [encoder.transform_match(m) for m in val_raw]

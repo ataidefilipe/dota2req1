@@ -13,12 +13,15 @@ class WinPredictor:
     def __init__(self, model_dir='models', data_dir='data/processed', constants_file='data/heroes.json'):
         self.model_path = os.path.join(model_dir, 'draft_win_lr.joblib')
         self.scaler_path = os.path.join(model_dir, 'draft_win_scaler.joblib')
+        self.elo_scaler_path = os.path.join(model_dir, 'draft_win_elo_scaler.joblib')
         self.feature_map_path = os.path.join(data_dir, 'feature_map.json')
         self.heroes_path = constants_file
         
         self.model = None
         self.scaler = None
         self.comp_extractor = None
+        self.elo_scaler = None
+        self.elo_tracker = None
         self.feature_map = None
         self.heroes_name_to_id = {}
         self.heroes_id_to_name = {}
@@ -41,6 +44,19 @@ class WinPredictor:
                 self.comp_extractor = CompositionFeatureExtractor(use_static_matchups=False).load_matchups(data_matchups)
             else:
                 self.comp_extractor = CompositionFeatureExtractor()
+
+        # Load Elo Scaler & Tracker if present
+        if os.path.exists(self.elo_scaler_path):
+            self.elo_scaler = joblib.load(self.elo_scaler_path)
+            from ..features.elo_features import EloTracker
+            model_elo = os.path.join(os.path.dirname(self.model_path), 'draft_win_elo.json')
+            data_elo = os.path.join(os.path.dirname(self.feature_map_path), 'elo_state.json')
+            if os.path.exists(model_elo):
+                self.elo_tracker = EloTracker.load(model_elo)
+            elif os.path.exists(data_elo):
+                self.elo_tracker = EloTracker.load(data_elo)
+            else:
+                self.elo_tracker = EloTracker()
 
         # Load Feature Map
         if not os.path.exists(self.feature_map_path):
@@ -82,7 +98,18 @@ class WinPredictor:
         logger.warning(f"Hero '{identifier}' not found.")
         return None
 
-    def predict(self, radiant_heroes, dire_heroes, radiant_bans=None, dire_bans=None, patch_id=None):
+    def predict(
+        self,
+        radiant_heroes,
+        dire_heroes,
+        radiant_bans=None,
+        dire_bans=None,
+        patch_id=None,
+        radiant_team_id=None,
+        dire_team_id=None,
+        rad_account_ids=None,
+        dire_account_ids=None,
+    ):
         """
         Predicts radiant win probability.
         Args:
@@ -141,17 +168,46 @@ class WinPredictor:
         # Create Sparse Matrix
         X = sparse.coo_matrix((data, (rows, cols)), shape=(1, n_features)).tocsr()
         
-        # Se o modelo requer as features de composição
+        # Se o modelo requer as features de composição e/ou Elo
         if hasattr(self.model, 'n_features_in_') and self.model.n_features_in_ > n_features:
+            expected_extra = self.model.n_features_in_ - n_features
             rad_ids = [self.resolve_hero(h) for h in radiant_heroes if self.resolve_hero(h)]
             dire_ids = [self.resolve_hero(h) for h in dire_heroes if self.resolve_hero(h)]
-            if len(rad_ids) == 5 and len(dire_ids) == 5 and self.comp_extractor and self.scaler:
-                raw_delta = self.comp_extractor.transform(rad_ids, dire_ids)
-                scaled_delta = self.scaler.transform(raw_delta.reshape(1, -1))
-                X = sparse.hstack([X, sparse.csr_matrix(scaled_delta)], format='csr')
+
+            from ..features.composition_features import FEATURE_NAMES
+            from ..features.elo_features import ELO_FEATURE_NAMES
+            comp_len = len(FEATURE_NAMES)
+            elo_len = len(ELO_FEATURE_NAMES)
+
+            if expected_extra >= comp_len:
+                if len(rad_ids) == 5 and len(dire_ids) == 5 and self.comp_extractor and self.scaler:
+                    raw_delta = self.comp_extractor.transform(rad_ids, dire_ids)
+                    scaled_delta = self.scaler.transform(raw_delta.reshape(1, -1))
+                    X = sparse.hstack([X, sparse.csr_matrix(scaled_delta)], format='csr')
+                else:
+                    X = sparse.hstack([X, sparse.csr_matrix((1, comp_len))], format='csr')
+
+                rem = expected_extra - comp_len
+                if rem >= elo_len:
+                    if self.elo_tracker and self.elo_scaler and (
+                        (radiant_team_id and dire_team_id) or (rad_account_ids and dire_account_ids)
+                    ):
+                        raw_elo = self.elo_tracker.transform(
+                            radiant_team_id=radiant_team_id,
+                            dire_team_id=dire_team_id,
+                            rad_account_ids=rad_account_ids,
+                            dire_account_ids=dire_account_ids,
+                        )
+                        scaled_elo = self.elo_scaler.transform(raw_elo.reshape(1, -1))
+                        X = sparse.hstack([X, sparse.csr_matrix(scaled_elo)], format='csr')
+                    else:
+                        X = sparse.hstack([X, sparse.csr_matrix((1, elo_len))], format='csr')
+                    rem -= elo_len
+
+                if rem > 0:
+                    X = sparse.hstack([X, sparse.csr_matrix((1, rem))], format='csr')
             else:
-                extra_dim = self.model.n_features_in_ - n_features
-                X = sparse.hstack([X, sparse.csr_matrix((1, extra_dim))], format='csr')
+                X = sparse.hstack([X, sparse.csr_matrix((1, expected_extra))], format='csr')
 
         # Predict
         prob = self.model.predict_proba(X)[0, 1]

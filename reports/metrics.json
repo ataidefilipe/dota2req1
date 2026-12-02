@@ -10,32 +10,32 @@
     "community": 0.5,
     "public_cm": 0.2
   },
-  "train_log_loss": 0.6574,
-  "test_log_loss": 0.7201,
-  "test_roc_auc": 0.5232,
-  "test_brier_score": 0.2619,
-  "test_accuracy": 0.5179,
+  "train_log_loss": 0.6497,
+  "test_log_loss": 0.7197,
+  "test_roc_auc": 0.5244,
+  "test_brier_score": 0.2617,
+  "test_accuracy": 0.5093,
   "segmented_test": {
     "pro": {
       "n": 47,
-      "log_loss": 0.7021,
-      "roc_auc": 0.5623,
-      "brier_score": 0.2539,
-      "accuracy": 0.4894
+      "log_loss": 0.7392,
+      "roc_auc": 0.5421,
+      "brier_score": 0.2682,
+      "accuracy": 0.5106
     },
     "public_cm": {
       "n": 1349,
-      "log_loss": 0.7207,
-      "roc_auc": 0.5223,
-      "brier_score": 0.2622,
-      "accuracy": 0.5189
+      "log_loss": 0.719,
+      "roc_auc": 0.5237,
+      "brier_score": 0.2615,
+      "accuracy": 0.5093
     },
     "cm": {
       "n": 1396,
-      "log_loss": 0.7201,
-      "roc_auc": 0.5232,
-      "brier_score": 0.2619,
-      "accuracy": 0.5179
+      "log_loss": 0.7197,
+      "roc_auc": 0.5244,
+      "brier_score": 0.2617,
+      "accuracy": 0.5093
     }
   },
   "pro_oot_benchmark": {
@@ -53,6 +53,18 @@
       "roc_auc": 0.5283,
       "brier_score": 0.2597,
       "accuracy": 0.508
+    },
+    "elo_only": {
+      "log_loss": 0.6691,
+      "roc_auc": 0.6213,
+      "brier_score": 0.2383,
+      "accuracy": 0.59
+    },
+    "full": {
+      "log_loss": 0.6903,
+      "roc_auc": 0.6036,
+      "brier_score": 0.2469,
+      "accuracy": 0.582
     }
   }
 }
