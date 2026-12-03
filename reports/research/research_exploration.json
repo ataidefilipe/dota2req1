@@ -1,0 +1,792 @@
+{
+  "generated_at": "2026-12-03T13:47:18Z",
+  "phase": "exploration",
+  "synthetic": false,
+  "holdout_start": "2026-12-03T00:00:00Z",
+  "n_maps": 1920,
+  "n_series": 807,
+  "primary": {
+    "H1": {
+      "estimate": -0.00129,
+      "ci95": [
+        -0.01287,
+        0.00997
+      ],
+      "p_value": 0.4013,
+      "alternative": "less",
+      "n_boot": 2000,
+      "n": 829,
+      "ll_price": 0.64916,
+      "ll_model": 0.64787,
+      "price_std": 0.1606,
+      "horizon": "h6",
+      "hid": "H1",
+      "experiment": "E1",
+      "statement": "Em G1, o modelo pré-draft tem log-loss menor que o preço em T−6h",
+      "statistic": "média de LL_modelo − LL_preço_h6",
+      "p_holm": 1.0,
+      "survives": false,
+      "status": "não significativa"
+    },
+    "H1b": {
+      "entry": "h6",
+      "close": "t0",
+      "edge_min": 0.03,
+      "n": 316,
+      "raw_clv": {
+        "estimate": 0.0254,
+        "ci95": [
+          0.01368,
+          0.03706
+        ],
+        "p_value": 0.0005,
+        "alternative": "greater",
+        "n_boot": 2000,
+        "n": 316,
+        "clv_positive_share": 0.5791,
+        "mean_entry_price": 0.5384,
+        "roi_at_entry": 0.0725,
+        "roi_ci95": [
+          -0.0325,
+          0.1793
+        ]
+      },
+      "estimate": 0.02194,
+      "ci95": [
+        0.01022,
+        0.0336
+      ],
+      "p_value": 0.002,
+      "alternative": "greater",
+      "placebo_mean_clv": 0.00346,
+      "placebo_p95": 0.00967,
+      "n_perm": 500,
+      "hid": "H1b",
+      "experiment": "E1",
+      "statement": "Entradas em T−6h (edge ≥ 3 pp, modelo favorece o lado) têm CLV até T0 maior que o de modelos placebo (previsões embaralhadas)",
+      "statistic": "CLV médio do modelo − CLV médio do placebo (p de permutação)",
+      "p_holm": 0.014,
+      "survives": true,
+      "status": "candidata"
+    },
+    "H3": {
+      "estimate": -0.04734,
+      "ci95": [
+        -0.12276,
+        0.02367
+      ],
+      "p_value": 0.10245,
+      "alternative": "less",
+      "n_boot": 2000,
+      "price_col": "p_market",
+      "n": 141,
+      "n_total": 1920,
+      "share": 0.0734,
+      "mean_side_price": 0.4871,
+      "side_win_rate": 0.4397,
+      "model_resid_mean": -0.01603,
+      "hid": "H3",
+      "experiment": "E3",
+      "statement": "Para o lado com ≥1 jogador fora do núcleo, resultado − preço em T0 é negativo",
+      "statistic": "resíduo médio orientado ao lado com stand-in",
+      "p_holm": 0.51225,
+      "survives": false,
+      "status": "não significativa"
+    },
+    "H4": {
+      "estimate": 0.64345,
+      "ci95": [
+        0.23659,
+        1.05348
+      ],
+      "p_value": 0.003,
+      "alternative": "greater",
+      "n_boot": 1000,
+      "horn_col": "pr_horn",
+      "n": 1838,
+      "draft_window_median_s": 947.0,
+      "draft_window_share_valid": 0.9594,
+      "beta_market_on_model": 0.1298,
+      "beta_ci95": [
+        0.0365,
+        0.2251
+      ],
+      "d_model_std": 0.2341,
+      "d_market_std": 0.4531,
+      "hid": "H4",
+      "experiment": "E4",
+      "statement": "O efeito de draft do modelo prevê o resultado além do preço no horn",
+      "statistic": "γ em y ~ logit p_horn + γ·Δdraft",
+      "p_holm": 0.018,
+      "survives": true,
+      "status": "candidata"
+    },
+    "H6": {
+      "estimate": -0.085,
+      "ci95": [
+        -0.23,
+        0.0533
+      ],
+      "p_value": 0.88112,
+      "alternative": "greater",
+      "n": 1920,
+      "hid": "H6",
+      "experiment": "E6",
+      "statement": "O coeficiente de logit p_model × confiança no blend é positivo",
+      "statistic": "coeficiente model_x_conf",
+      "p_holm": 1.0,
+      "survives": false,
+      "status": "não significativa"
+    },
+    "H7": {
+      "estimate": -0.05443,
+      "ci95": [
+        -0.23842,
+        0.24948
+      ],
+      "p_value": 0.59141,
+      "alternative": "two-sided",
+      "n_boot": 1000,
+      "horizon": "t0",
+      "n": 807,
+      "ll_series_price": 0.60395,
+      "ll_implied_from_map1": 0.66501,
+      "mean_abs_gap": 0.0316,
+      "mean_gap": -0.0039,
+      "share_gap_over_3pp": 0.2639,
+      "hid": "H7",
+      "experiment": "E7",
+      "statement": "O implícito pelo mapa 1 adiciona informação ao preço da série",
+      "statistic": "coeficiente do logit implícito",
+      "p_holm": 1.0,
+      "survives": false,
+      "status": "não significativa"
+    },
+    "H8": {
+      "estimate": 0.00194,
+      "ci95": [
+        -0.02723,
+        0.0318
+      ],
+      "p_value": 0.54223,
+      "alternative": "less",
+      "n_boot": 2000,
+      "n": 1920,
+      "n_early": 174,
+      "n_late": 1746,
+      "early_days": 14.0,
+      "delta_early": 0.01259,
+      "delta_late": 0.01065,
+      "ll_market_early": 0.66157,
+      "ll_market_late": 0.63347,
+      "hid": "H8",
+      "experiment": "E8",
+      "statement": "ΔLL (modelo − mercado) é menor nos 14 primeiros dias de patch",
+      "statistic": "média(ΔLL cedo) − média(ΔLL tarde)",
+      "p_holm": 1.0,
+      "survives": false,
+      "status": "não significativa"
+    }
+  },
+  "secondary": {
+    "diagnostics": {
+      "overall": {
+        "n": 1920,
+        "n_events": 942,
+        "market": {
+          "log_loss": 0.63602,
+          "brier": 0.2235,
+          "std": 0.1686,
+          "auc": 0.6855
+        },
+        "model": {
+          "log_loss": 0.64684,
+          "brier": 0.22788,
+          "std": 0.1505,
+          "auc": 0.6683
+        },
+        "delta_ll_model_minus_market": {
+          "estimate": 0.01083,
+          "ci95": [
+            0.00193,
+            0.01999
+          ],
+          "p_value": 0.02198,
+          "alternative": "two-sided",
+          "n_boot": 1000
+        },
+        "corr_logit": 0.6082
+      },
+      "by_game": {
+        "1": {
+          "n": 928,
+          "ll_market": 0.63346,
+          "ll_model": 0.64892
+        },
+        "2": {
+          "n": 923,
+          "ll_market": 0.6383,
+          "ll_model": 0.64583
+        },
+        "3": {
+          "n": 69,
+          "ll_market": 0.63977,
+          "ll_model": 0.63239
+        }
+      },
+      "by_quarter": {
+        "2025Q4": {
+          "n": 205,
+          "ll_market": 0.64293,
+          "ll_model": 0.67272
+        },
+        "2026Q1": {
+          "n": 498,
+          "ll_market": 0.62423,
+          "ll_model": 0.63351
+        },
+        "2026Q2": {
+          "n": 486,
+          "ll_market": 0.663,
+          "ll_model": 0.66176
+        },
+        "2026Q3": {
+          "n": 368,
+          "ll_market": 0.61215,
+          "ll_model": 0.62794
+        },
+        "2026Q4": {
+          "n": 363,
+          "ll_market": 0.63636,
+          "ll_model": 0.64971
+        }
+      },
+      "calibration": {
+        "0.00-0.20": {
+          "n": 72,
+          "p_market": 0.1492,
+          "observed": 0.1667,
+          "p_model": 0.2673
+        },
+        "0.20-0.35": {
+          "n": 337,
+          "p_market": 0.2847,
+          "observed": 0.3145,
+          "p_model": 0.3452
+        },
+        "0.35-0.45": {
+          "n": 391,
+          "p_market": 0.4028,
+          "observed": 0.4194,
+          "p_model": 0.442
+        },
+        "0.45-0.55": {
+          "n": 434,
+          "p_market": 0.498,
+          "observed": 0.5115,
+          "p_model": 0.5108
+        },
+        "0.55-0.65": {
+          "n": 345,
+          "p_market": 0.5966,
+          "observed": 0.629,
+          "p_model": 0.5807
+        },
+        "0.65-0.80": {
+          "n": 281,
+          "p_market": 0.7119,
+          "observed": 0.7117,
+          "p_model": 0.6745
+        },
+        "0.80-1.00": {
+          "n": 60,
+          "p_market": 0.8736,
+          "observed": 0.8667,
+          "p_model": 0.7357
+        }
+      },
+      "disagreement": {
+        "-1.00..-0.10": {
+          "n": 177,
+          "p_market": 0.6317,
+          "p_model": 0.4594,
+          "observed": 0.548
+        },
+        "-0.10..-0.04": {
+          "n": 354,
+          "p_market": 0.5385,
+          "p_model": 0.4716,
+          "observed": 0.5367
+        },
+        "-0.04..+0.04": {
+          "n": 648,
+          "p_market": 0.5058,
+          "p_model": 0.507,
+          "observed": 0.5231
+        },
+        "+0.04..+0.10": {
+          "n": 426,
+          "p_market": 0.4448,
+          "p_model": 0.5119,
+          "observed": 0.4977
+        },
+        "+0.10..+1.00": {
+          "n": 315,
+          "p_market": 0.3774,
+          "p_model": 0.5374,
+          "observed": 0.4286
+        },
+        "big_disagreements": {
+          "n": 492,
+          "share_model_backs_underdog": 0.8089,
+          "ll_market_when_backs_dog": 0.62193,
+          "ll_model_when_backs_dog": 0.67409,
+          "ll_market_when_backs_fav": 0.64099,
+          "ll_model_when_backs_fav": 0.62238
+        }
+      },
+      "g1_reaction": {
+        "n": 909,
+        "coef_logit_price_g2": 1.004,
+        "coef_won_g1": -0.0015,
+        "resid_if_won_g1": -0.0041,
+        "resid_if_lost_g1": -0.004
+      },
+      "price_band_roi": {
+        "0.00-0.25": {
+          "n": 263,
+          "roi": -0.0081
+        },
+        "0.25-0.40": {
+          "n": 820,
+          "roi": 0.0247
+        },
+        "0.40-0.50": {
+          "n": 803,
+          "roi": -0.0288
+        },
+        "0.50-0.60": {
+          "n": 854,
+          "roi": 0.0182
+        },
+        "0.60-0.75": {
+          "n": 830,
+          "roi": -0.0035
+        },
+        "0.75-1.00": {
+          "n": 270,
+          "roi": -0.0207
+        }
+      },
+      "tournament_tier": {
+        "outros": {
+          "n": 627,
+          "ll_market": 0.63861,
+          "ll_model": 0.6496
+        },
+        "tier1": {
+          "n": 1293,
+          "ll_market": 0.63476,
+          "ll_model": 0.6455
+        }
+      },
+      "side_bias": {
+        "estimate": 0.01792,
+        "ci95": [
+          -0.0017,
+          0.03671
+        ],
+        "p_value": 0.07792,
+        "alternative": "two-sided",
+        "n_boot": 1000,
+        "radiant_observed": 0.5068,
+        "radiant_market": 0.4888
+      }
+    },
+    "e1_horizons": {
+      "model_col": "p_model_predraft",
+      "g1_only": true,
+      "horizons": {
+        "open": {
+          "estimate": -0.0301,
+          "ci95": [
+            -0.04689,
+            -0.01069
+          ],
+          "p_value": 0.001,
+          "alternative": "less",
+          "n_boot": 1000,
+          "n": 928,
+          "ll_price": 0.68163,
+          "ll_model": 0.65153,
+          "price_std": 0.0942
+        },
+        "h24": {
+          "estimate": -0.03737,
+          "ci95": [
+            -0.06593,
+            -0.00899
+          ],
+          "p_value": 0.002,
+          "alternative": "less",
+          "n_boot": 1000,
+          "n": 260,
+          "ll_price": 0.65981,
+          "ll_model": 0.62244,
+          "price_std": 0.144
+        },
+        "h6": {
+          "estimate": -0.00129,
+          "ci95": [
+            -0.01313,
+            0.0097
+          ],
+          "p_value": 0.3966,
+          "alternative": "less",
+          "n_boot": 1000,
+          "n": 829,
+          "ll_price": 0.64916,
+          "ll_model": 0.64787,
+          "price_std": 0.1606
+        },
+        "h1": {
+          "estimate": 0.01185,
+          "ci95": [
+            -0.00091,
+            0.02405
+          ],
+          "p_value": 0.96304,
+          "alternative": "less",
+          "n_boot": 1000,
+          "n": 883,
+          "ll_price": 0.63852,
+          "ll_model": 0.65037,
+          "price_std": 0.1693
+        },
+        "m10": {
+          "estimate": 0.01432,
+          "ci95": [
+            0.00239,
+            0.02686
+          ],
+          "p_value": 0.99001,
+          "alternative": "less",
+          "n_boot": 1000,
+          "n": 919,
+          "ll_price": 0.63725,
+          "ll_model": 0.65157,
+          "price_std": 0.1746
+        },
+        "t0": {
+          "estimate": 0.01807,
+          "ci95": [
+            0.00638,
+            0.03005
+          ],
+          "p_value": 0.999,
+          "alternative": "less",
+          "n_boot": 1000,
+          "n": 928,
+          "ll_price": 0.63346,
+          "ll_model": 0.65153,
+          "price_std": 0.1756
+        }
+      }
+    },
+    "e1_clv_grid": {
+      "open_edge3": {
+        "n": 638,
+        "estimate": 0.11496,
+        "ci95": [
+          0.10412,
+          0.12375
+        ],
+        "p_value": 0.00332,
+        "roi_at_entry": 0.2201
+      },
+      "open_edge5": {
+        "n": 534,
+        "estimate": 0.13178,
+        "ci95": [
+          0.11882,
+          0.14263
+        ],
+        "p_value": 0.00332,
+        "roi_at_entry": 0.2574
+      },
+      "open_edge8": {
+        "n": 427,
+        "estimate": 0.15294,
+        "ci95": [
+          0.13936,
+          0.16498
+        ],
+        "p_value": 0.00332,
+        "roi_at_entry": 0.2973
+      },
+      "h24_edge3": {
+        "n": 136,
+        "estimate": 0.10795,
+        "ci95": [
+          0.0811,
+          0.12709
+        ],
+        "p_value": 0.00332,
+        "roi_at_entry": 0.2361
+      },
+      "h24_edge5": {
+        "n": 118,
+        "estimate": 0.12192,
+        "ci95": [
+          0.0981,
+          0.15092
+        ],
+        "p_value": 0.00332,
+        "roi_at_entry": 0.3591
+      },
+      "h24_edge8": {
+        "n": 88,
+        "estimate": 0.14865,
+        "ci95": [
+          0.11682,
+          0.18021
+        ],
+        "p_value": 0.00332,
+        "roi_at_entry": 0.4133
+      },
+      "h6_edge3": {
+        "n": 316,
+        "estimate": 0.0254,
+        "ci95": [
+          0.01428,
+          0.03759
+        ],
+        "p_value": 0.00332,
+        "roi_at_entry": 0.0725
+      },
+      "h6_edge5": {
+        "n": 215,
+        "estimate": 0.03406,
+        "ci95": [
+          0.01877,
+          0.05162
+        ],
+        "p_value": 0.00332,
+        "roi_at_entry": 0.0868
+      },
+      "h6_edge8": {
+        "n": 132,
+        "estimate": 0.05481,
+        "ci95": [
+          0.03317,
+          0.07671
+        ],
+        "p_value": 0.00332,
+        "roi_at_entry": 0.1752
+      },
+      "h1_edge3": {
+        "n": 301,
+        "estimate": 0.00932,
+        "ci95": [
+          0.00264,
+          0.0158
+        ],
+        "p_value": 0.00997,
+        "roi_at_entry": 0.039
+      },
+      "h1_edge5": {
+        "n": 206,
+        "estimate": 0.01255,
+        "ci95": [
+          0.00429,
+          0.0205
+        ],
+        "p_value": 0.00332,
+        "roi_at_entry": 0.092
+      },
+      "h1_edge8": {
+        "n": 125,
+        "estimate": 0.01708,
+        "ci95": [
+          0.00577,
+          0.02922
+        ],
+        "p_value": 0.00664,
+        "roi_at_entry": 0.153
+      }
+    },
+    "e3_recent_core_change": {
+      "n": 818,
+      "mean_resid": 0.01519,
+      "max_days": 30.0
+    },
+    "e3_standin_at_h6": {
+      "estimate": -0.04034,
+      "ci95": [
+        -0.12842,
+        0.04553
+      ],
+      "p_value": 0.17166,
+      "alternative": "less",
+      "n_boot": 500,
+      "price_col": "pr_h6",
+      "n": 133,
+      "n_total": 1920,
+      "share": 0.0693,
+      "mean_side_price": 0.4839,
+      "side_win_rate": 0.4436,
+      "model_resid_mean": -0.0127
+    },
+    "e4_sensitivity": {
+      "pr_horn_m0": {
+        "n": 1838,
+        "estimate": 0.61087,
+        "ci95": [
+          0.23967,
+          1.00125
+        ],
+        "p_value": 0.00332
+      },
+      "pr_horn_m120": {
+        "n": 1838,
+        "estimate": 0.57988,
+        "ci95": [
+          0.19652,
+          0.98978
+        ],
+        "p_value": 0.00332
+      },
+      "pr_horn_m600": {
+        "n": 1838,
+        "estimate": 0.70171,
+        "ci95": [
+          0.28824,
+          1.1653
+        ],
+        "p_value": 0.00332
+      }
+    },
+    "blend_base": {
+      "fitted_at": "2026-12-03T13:47:33Z",
+      "n": 1920,
+      "bootstrap": "cluster",
+      "use_for_trading": false,
+      "market_coef": 0.6729,
+      "model_coef": 0.397,
+      "intercept": 0.0588,
+      "market_coef_ci95": [
+        0.5005,
+        0.8944
+      ],
+      "model_coef_ci95": [
+        0.154,
+        0.6114
+      ],
+      "intercept_ci95": [
+        -0.0317,
+        0.1536
+      ],
+      "log_loss_market": 0.63602,
+      "log_loss_model": 0.64684,
+      "oos_n": 1536,
+      "oos_delta_log_loss_vs_market": -0.00139,
+      "oos_delta_ci95": [
+        -0.00616,
+        0.00355
+      ],
+      "reason": "blend não melhora o log-loss do mercado fora da amostra com 95% de confiança"
+    },
+    "e9_blend_pairs": {
+      "fitted_at": "2026-12-03T13:47:36Z",
+      "n": 1920,
+      "bootstrap": "cluster",
+      "use_for_trading": false,
+      "market_coef": 0.6633,
+      "model_coef": 0.4123,
+      "intercept": 0.0586,
+      "market_coef_ci95": [
+        0.4914,
+        0.8858
+      ],
+      "model_coef_ci95": [
+        0.1771,
+        0.6177
+      ],
+      "intercept_ci95": [
+        -0.0321,
+        0.1535
+      ],
+      "log_loss_market": 0.63602,
+      "log_loss_model": 0.64648,
+      "oos_n": 1536,
+      "oos_delta_log_loss_vs_market": -0.00186,
+      "oos_delta_ci95": [
+        -0.00671,
+        0.00303
+      ],
+      "reason": "blend não melhora o log-loss do mercado fora da amostra com 95% de confiança"
+    }
+  },
+  "extras": {
+    "blend_extended": {
+      "fitted_at": "2026-12-03T13:47:22Z",
+      "n": 1920,
+      "bootstrap": "cluster",
+      "use_for_trading": false,
+      "market_coef": 0.6815,
+      "model_coef": 0.3719,
+      "intercept": 0.0588,
+      "market_coef_ci95": [
+        0.504,
+        0.9044
+      ],
+      "model_coef_ci95": [
+        0.1285,
+        0.5924
+      ],
+      "intercept_ci95": [
+        -0.0322,
+        0.154
+      ],
+      "log_loss_market": 0.63602,
+      "log_loss_model": 0.64684,
+      "oos_n": 1536,
+      "oos_delta_log_loss_vs_market": -0.00132,
+      "oos_delta_ci95": [
+        -0.00652,
+        0.00405
+      ],
+      "extra_coefs": {
+        "model_x_conf": {
+          "coef": -0.085,
+          "ci95": [
+            -0.23,
+            0.0533
+          ],
+          "p_greater": 0.88112,
+          "p_less": 0.11988,
+          "estimate_boot": [
+            -0.22998,
+            -0.08715,
+            0.05333
+          ]
+        },
+        "standin": {
+          "coef": 0.1509,
+          "ci95": [
+            -0.2043,
+            0.5009
+          ],
+          "p_greater": 0.22178,
+          "p_less": 0.77922,
+          "estimate_boot": [
+            -0.2043,
+            0.14432,
+            0.50095
+          ]
+        }
+      },
+      "reason": "blend estendido (pesquisa E6): não é usado pela política de produção"
+    }
+  }
+}

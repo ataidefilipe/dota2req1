@@ -69,7 +69,25 @@ def parse_iso(ts: Optional[str]) -> Optional[int]:
 # ---------------------------------------------------------------------- coleta
 
 def list_closed_events(client: PolymarketClient, pages: int = 10, page_size: int = 100) -> List[Dict[str, Any]]:
-    out: List[Dict[str, Any]] = []
+    if pages > 20:
+        out: List[Dict[str, Any]] = []
+        cursor: Optional[str] = None
+        for _ in range(pages):
+            params: Dict[str, Any] = {"tag_id": DOTA2_TAG_ID, "closed": "true", "limit": page_size}
+            if cursor:
+                params["after_cursor"] = cursor
+            resp = client.session.get(f"{client.gamma_url}/events/keyset", params=params, timeout=client.timeout)
+            resp.raise_for_status()
+            payload = resp.json() or {}
+            batch = payload.get("events") or []
+            out.extend(batch)
+            cursor = payload.get("next_cursor")
+            if not cursor or not batch:
+                break
+        out.sort(key=lambda e: str(e.get("startTime") or ""), reverse=True)
+        return out
+
+    out = []
     for page in range(pages):
         resp = client.session.get(
             f"{client.gamma_url}/events",

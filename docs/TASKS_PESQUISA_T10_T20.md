@@ -11,9 +11,7 @@ Validação: [`RUNBOOK_VALIDACAO_PESQUISA.md`](RUNBOOK_VALIDACAO_PESQUISA.md)
 
 Toda task é implementada sem rede e sem o banco real; a validação com dados reais fica no runbook.
 
-**Situação em 2026-12-03:** T10–T20 implementadas. Suíte completa: 130 testes passando (101 anteriores
-+ 29 de `tests/test_research.py`). Smoke test sintético do orquestrador ok. Nenhuma task foi validada
-com dados reais ainda.
+**Situação em 2026-12-03:** T10–T20 implementadas e validadas na fase de exploração com dados reais (`1.920` mapas / `807` séries até `2026-12-02`, `130` testes passando). Aguardando acúmulo do holdout (`≥ 2026-12-03`, meta ≥ 300 mapas) para confirmação de `H1b` e `H4`.
 
 **Ajustes de método feitos durante a implementação** (antes de qualquer dado real; ver seção 3.3 do
 plano): H1b passou a comparar com placebo (o CLV bruto é positivo até para modelo aleatório quando o
@@ -24,7 +22,7 @@ preço cedo reverte à média); H6 usa confiança padronizada; E4 usa preço do 
 
 ## T10 — Infra de pesquisa: holdout, pré-registro, estatística (E2)
 
-**Status:** implementada — testes sintéticos/mocks passando; validação com dados reais pendente (runbook)
+**Status:** validada (fase exploração em 2026-12-03) — aguardando confirmação (`≥ 2026-12-03`) para `H1b` e `H4`
 
 **Arquivos:** `src/research/__init__.py`, `src/research/stats.py`, `src/research/preregistration.py`
 
@@ -40,7 +38,7 @@ amostral bate com a fórmula fechada.
 
 ## T11 — Coleta ampliada no backtest (E1, E2, E4, E7)
 
-**Status:** implementada — testes sintéticos/mocks passando; validação com dados reais pendente (runbook)
+**Status:** validada (fase exploração em 2026-12-03) — aguardando confirmação (`≥ 2026-12-03`) para `H1b` e `H4`
 
 **Arquivo:** `scripts/backtest_polymarket_history.py`
 
@@ -65,7 +63,7 @@ orientação Radiant e linhas de série.
 
 ## T12 — Modelo pré-draft, OOS multi-modelo e máscara de avaliação (E1, E4, E5)
 
-**Status:** implementada — testes sintéticos/mocks passando; validação com dados reais pendente (runbook)
+**Status:** validada (fase exploração em 2026-12-03) — aguardando confirmação (`≥ 2026-12-03`) para `H1b` e `H4`
 
 **Arquivos:** `src/features/pro_features.py`, `src/model/walk_forward.py`
 
@@ -81,7 +79,7 @@ multi-modelo idênticas às individuais.
 
 ## T13 — E1: trajetória de preço e CLV
 
-**Status:** implementada — testes sintéticos/mocks passando; validação com dados reais pendente (runbook)
+**Status:** validada (fase exploração em 2026-12-03) — aguardando confirmação (`≥ 2026-12-03`) para `H1b` e `H4`
 
 **Arquivo:** `src/research/clv.py`
 
@@ -99,7 +97,7 @@ significativos; modelo = ruído → CLV bruto positivo (reversão à média), ma
 
 ## T14 — E3 + E8: contexto de partida (roster, patch, cobertura) e Glicko com salto de patch
 
-**Status:** implementada — testes sintéticos/mocks passando; validação com dados reais pendente (runbook)
+**Status:** validada (fase exploração em 2026-12-03) — aguardando confirmação (`≥ 2026-12-03`) para `H1b` e `H4`
 
 **Arquivos:** `src/research/match_context.py`, `src/features/ratings.py`
 
@@ -119,7 +117,7 @@ com `bump > 0`; `pro_state.json` antigo continua carregando.
 
 ## T15 — E5: walk-forward no subconjunto Polymarket
 
-**Status:** implementada — testes sintéticos/mocks passando; validação com dados reais pendente (runbook)
+**Status:** validada (fase exploração em 2026-12-03) — aguardando confirmação (`≥ 2026-12-03`) para `H1b` e `H4`
 
 **Arquivo:** `src/model/walk_forward.py` (CLI)
 
@@ -135,7 +133,7 @@ com `bump > 0`; `pro_state.json` antigo continua carregando.
 
 ## T16 — E6: blend estendido com termos de incerteza
 
-**Status:** implementada — testes sintéticos/mocks passando; validação com dados reais pendente (runbook)
+**Status:** validada (fase exploração em 2026-12-03) — aguardando confirmação (`≥ 2026-12-03`) para `H1b` e `H4`
 
 **Arquivo:** `src/model/market_residual.py`
 
@@ -151,7 +149,7 @@ continuam idênticas.
 
 ## T17 — E4: velocidade de reação ao draft
 
-**Status:** implementada — testes sintéticos/mocks passando; validação com dados reais pendente (runbook)
+**Status:** validada (fase exploração em 2026-12-03) — aguardando confirmação (`≥ 2026-12-03`) para `H1b` e `H4`
 
 **Arquivo:** `src/research/draft_reaction.py`
 
@@ -166,7 +164,7 @@ continuam idênticas.
 
 ## T18 — E7: coerência série × mapa
 
-**Status:** implementada — testes sintéticos/mocks passando; validação com dados reais pendente (runbook)
+**Status:** validada (fase exploração em 2026-12-03) — aguardando confirmação (`≥ 2026-12-03`) para `H1b` e `H4`
 
 **Arquivo:** `src/research/series_coherence.py`
 
@@ -179,7 +177,7 @@ continuam idênticas.
 
 ## T19 — E9: sinergias e counters de heróis past-only (condicionado ao E4)
 
-**Status:** implementada — testes sintéticos/mocks passando; validação com dados reais pendente (runbook)
+**Status:** validada (fase exploração em 2026-12-03) — aguardando confirmação (`≥ 2026-12-03`) para `H1b` e `H4`
 
 **Arquivos:** `src/features/hero_pairs.py`, `src/features/pro_features.py`
 
@@ -195,7 +193,7 @@ sintético com par forte.
 
 ## T20 — Orquestrador, diagnósticos e runbook
 
-**Status:** implementada — testes sintéticos/mocks passando; validação com dados reais pendente (runbook)
+**Status:** validada (fase exploração em 2026-12-03) — aguardando confirmação (`≥ 2026-12-03`) para `H1b` e `H4`
 
 **Arquivos:** `src/research/diagnostics.py`, `scripts/run_research.py`,
 `docs/RUNBOOK_VALIDACAO_PESQUISA.md`

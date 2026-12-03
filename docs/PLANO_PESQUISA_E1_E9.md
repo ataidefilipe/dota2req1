@@ -197,14 +197,21 @@ torneio/volume, ROI por faixa, E9 no log-loss global.
 
 ## 6. Resultados
 
-*(preencher após executar o runbook — exploração e, depois, confirmação)*
+*(Exploração executada em 2026-12-03 sobre `1.920` mapas / `942` eventos / `807` séries de out/2025 a 2026-12-02, antes do holdout `≥ 2026-12-03`; ver [`reports/research/RESUMO_exploration.md`](../reports/research/RESUMO_exploration.md) e [`reports/research/research_exploration.json`](../reports/research/research_exploration.json).)*
 
 | ID | Exploração (estatística, IC, p, p Holm) | Confirmação | Decisão |
 |---|---|---|---|
-| H1 | | | |
-| H1b | | | |
-| H3 | | | |
-| H4 | | | |
-| H6 | | | |
-| H7 | | | |
-| H8 | | | |
+| H1 | `−0.0013`, IC95 `[−0.0129; +0.0100]`, p `0.4013`, p Holm `1.0000` (`n=829`) *(em `open`: −0.0301; `h24`: −0.0374)* | — | não significativa |
+| H1b | **`+0.0219`** (`raw +2.54 pp`, placebo `+0.35 pp`), IC95 `[+0.0102; +0.0336]`, p `0.0020`, **p Holm `0.0140`** (`n=316`) | *(pendente holdout ≥ 300 mapas)* | **candidata** |
+| H3 | `−0.0473`, IC95 `[−0.1228; +0.0237]`, p `0.1024`, p Holm `0.5122` (`n=141`) | — | não significativa |
+| H4 | **`+0.6434`**, IC95 `[+0.2366; +1.0535]`, p `0.0030`, **p Holm `0.0180`** (`n=1838`; estável em `m0/m120/m600`) | *(pendente holdout ≥ 300 mapas)* | **candidata** |
+| H6 | `−0.0850`, IC95 `[−0.2300; +0.0533]`, p `0.8811`, p Holm `1.0000` (`n=1920`) | — | não significativa |
+| H7 | `−0.0544`, IC95 `[−0.2384; +0.2495]`, p `0.5914`, p Holm `1.0000` (`n=807`) | — | não significativa |
+| H8 | `+0.0019`, IC95 `[−0.0272; +0.0318]`, p `0.5422`, p Holm `1.0000` (`n=1920`) | — | não significativa |
+
+**Notas da exploração (análises secundárias):**
+* **E1 (horizontes G1):** o modelo pré-draft superou o preço de abertura (`open`, `n=928`, `ΔLL = −0.0301`, IC95 `[−0.0469; −0.0107]`) e `h24` (`n=260`, `ΔLL = −0.0374`, IC95 `[−0.0659; −0.0090]`); em `h6` empata e em `m10`/`t0` o preço supera o modelo.
+* **E4 (sensibilidade do horn):** `γ` manteve-se positivo e significativo em `m0` (`0.6109`), `m120` (`0.5799`) e `m600` (`0.7017`), indicando que não é artefato de timing.
+* **E5 (subconjunto Polymarket, `4.416` jogos):** `pro_lr_full` caiu de `0.674 / 0.6413` globais para `0.6455` AUC / `0.6589` log-loss (`--premium-weight 2`: `0.6588`), confirmando inflação do AUC global por ligas menores.
+* **E8 (Glicko estendido):** melhor combinação `rd_growth_per_day=8.0`, `init_rd=250.0`, `patch_rd_bump=0.0` (`0.65236`).
+* **E9 (pares de heróis):** `pro_lr_pairs` deu `0.6423` vs `0.6426` no walk-forward global (`49.348` jogos) e `oos_delta = −0.00186` vs `−0.00139` no blend, ainda sem significância OOS (`IC95 [−0.00671; +0.00303]`).

@@ -1,0 +1,808 @@
+event_id,title,event_start,best_of,team_a,team_b,series_a_won,series_volume_usd,p_series_t0,p_map1_t0,p_series_h6,p_map1_h6
+1489736,Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage,1796239200,3,Aurora,PlayTime,0,1307857.0534080006,0.875,0.79,0.885,0.795
+1489734,Dota 2: PARIVISION vs Team Lynx (BO3) - DreamLeague Group Stage,1796236200,3,PARIVISION,Team Lynx,1,38421.452473,0.97,0.905,0.955,0.905
+1489703,Dota 2: Natus Vincere vs Yellow Submarine (BO3) - DreamLeague Group Stage,1796234400,3,Natus Vincere,Yellow Submarine,1,41864.021271,0.785,0.72,0.735,0.67
+1489735,Dota 2: Team Liquid vs CyberHero (BO3) - DreamLeague Group Stage,1796234400,3,Team Liquid,CyberHero,1,16579.680849,0.925,0.855,0.905,0.83
+1489699,Dota 2: OG vs Team Tidebound (BO3) - DreamLeague Group Stage,1796224200,3,OG,Team Tidebound,1,60507.92465,0.695,0.615,0.705,0.645
+1489701,Dota 2: Team Spirit vs Inner Circle (BO3) - DreamLeague Group Stage,1796222400,3,Team Spirit,Inner Circle,1,21243.701832000002,0.925,0.675,0.895,0.84
+1489702,Dota 2: 1win vs Froglings (BO3) - DreamLeague Group Stage,1796221800,3,1win,Froglings,1,953617.0404680001,0.855,0.785,0.845,0.785
+1489695,Dota 2: Xtreme Gaming vs Team Nemesis (BO3) - DreamLeague Group Stage,1796209200,3,Xtreme Gaming,Team Nemesis,0,1190756.080549,0.685,0.615,0.675,0.645
+1489696,Dota 2: DO KONCA vs LEGION (BO3) - DreamLeague Group Stage,1796209200,3,DO KONCA,LEGION,1,42001.398034000005,0.595,0.575,0.605,0.565
+1489697,Dota 2: LGD Gaming vs Team Resilience (BO3) - DreamLeague Group Stage,1796209200,3,LGD Gaming,Team Resilience,1,667092.7452180001,0.735,0.68,0.76,0.705
+1489698,Dota 2: Team Yandex vs HULIGANI (BO3) - DreamLeague Group Stage,1796209200,3,Team Yandex,HULIGANI,1,76514.51979500001,0.955,0.895,0.935,0.875
+1478887,Dota 2: Team Liquid vs Team Yandex (BO5) - BLAST Slam Playoffs,1795965600,5,Team Liquid,Team Yandex,1,6844160.504691999,0.455,0.465,,
+1473802,Dota 2: Team Yandex vs 1win (BO3) - BLAST Slam Playoffs,1795946400,3,Team Yandex,1win,1,5300430.578565001,0.615,0.585,0.625,0.595
+1469652,Dota 2: 1win vs PARIVISION (BO3) - BLAST Slam Playoffs,1795876500,3,1win,PARIVISION,1,1142663.4348410002,0.265,0.345,0.235,0.295
+1468296,Dota 2: Team Yandex vs Team Liquid (BO3) - BLAST Slam Playoffs,1795865400,3,Team Yandex,Team Liquid,0,442581.437904,0.655,0.595,0.695,0.635
+1468242,Dota 2: Aurora vs PARIVISION (BO3) - BLAST Slam Playoffs,1795795200,3,Aurora,PARIVISION,0,1084927.847552,0.205,0.285,,
+1464678,Dota 2: GamerLegion vs 1win (BO3) - BLAST Slam Playoffs,1795786200,3,GamerLegion,1win,0,287678.939283,0.425,0.46,0.425,0.455
+1464261,Dota 2: PARIVISION vs Team Liquid (BO3) - BLAST Slam Playoffs,1795773600,3,PARIVISION,Team Liquid,0,3097992.3206460006,0.745,0.685,0.755,0.685
+1463503,Dota 2: Team Yandex vs GamerLegion (BO3) - BLAST Slam Playoffs,1795707000,3,Team Yandex,GamerLegion,1,201195.18536000003,0.835,0.72,,
+1454992,Dota 2: 1win vs Team Liquid (BO3) - BLAST Slam Playoffs,1795697100,3,1win,Team Liquid,0,352967.1284519999,0.485,0.485,0.475,0.465
+1455195,Dota 2: GamerLegion vs Aurora (BO3) - BLAST Slam Playoffs,1795687200,3,GamerLegion,Aurora,1,362482.383791,0.385,0.415,0.375,0.415
+1449128,Dota 2: OG vs Aurora (BO3) - BLAST Slam Last Chance Qualifier,1795541400,3,OG,Aurora,0,1135379.1776800002,0.355,0.395,0.365,0.415
+1449129,Dota 2: Xtreme Gaming vs Team Liquid (BO3) - BLAST Slam Last Chance Qualifier,1795537200,3,Xtreme Gaming,Team Liquid,0,853130.1503070001,0.315,0.375,0.315,0.375
+1446636,Dota 2: Team Yandex vs 1win (BO3) - BLAST Slam Seeding Matches,1795528800,3,Team Yandex,1win,1,1550090.9770489999,0.705,0.65,0.745,0.695
+1446637,Dota 2: GamerLegion vs PARIVISION (BO3) - BLAST Slam Seeding Matches,1795528800,3,GamerLegion,PARIVISION,0,90282.810772,0.185,0.255,0.17,0.255
+1444824,Dota 2: Aurora vs LGD Gaming (BO3) - BLAST Slam Group D,1795452600,3,Aurora,LGD Gaming,1,125857.23967100002,0.59,0.565,0.595,0.555
+1443510,Dota 2: Team Liquid vs DO KONCA (BO3) - BLAST Slam Group C,1795451520,3,Team Liquid,DO KONCA,1,364827.65474100003,0.725,0.675,0.745,0.67
+1438890,Dota 2: Natus Vincere vs OG (BO3) - BLAST Slam Group A,1795442400,3,Natus Vincere,OG,0,235947.61784900003,0.705,0.645,0.715,0.655
+1439983,Dota 2: Team Nemesis vs Xtreme Gaming (BO3) - BLAST Slam Group B,1795442400,3,Team Nemesis,Xtreme Gaming,0,134005.96343699997,0.375,0.425,0.37,0.425
+1437308,Dota 2: 1win vs Aurora (BO3) - BLAST Slam Group D,1795370400,3,1win,Aurora,1,282368.316927,0.435,0.46,0.415,0.435
+1437363,Dota 2: LGD Gaming vs Astra Invicta (BO3) - BLAST Slam Group D,1795370400,3,LGD Gaming,Astra Invicta,1,1599785.3031270003,0.555,0.55,0.565,0.535
+1433181,Dota 2: LEGION vs DO KONCA (BO3) - BLAST Slam Group C,1795356000,3,LEGION,DO KONCA,0,592564.8650290001,0.485,0.49,0.455,0.47
+1433227,Dota 2: PARIVISION vs Team Liquid (BO3) - BLAST Slam Group C,1795356000,3,PARIVISION,Team Liquid,1,1599241.975885,0.745,0.685,0.805,0.715
+1432281,Dota 2: Team Spirit vs Xtreme Gaming (BO3) - BLAST Slam Group B,1795284900,3,Team Spirit,Xtreme Gaming,0,1302339.313915,0.815,0.73,0.835,0.745
+1432508,Dota 2: PlayTime vs OG (BO3) - BLAST Slam Group A,1795277700,3,PlayTime,OG,0,365204.08117599995,0.275,0.345,0.275,0.345
+1432507,Dota 2: Team Yandex vs Natus Vincere (BO3) - BLAST Slam Group A,1795272600,3,Team Yandex,Natus Vincere,1,289124.17637700005,0.755,0.71,0.745,0.675
+1432280,Dota 2: Team Nemesis vs GamerLegion (BO3) - BLAST Slam Group B,1795268700,3,Team Nemesis,GamerLegion,0,81024.124008,0.345,0.385,0.345,0.39
+1416183,Dota 2: Aurora vs Astra Invicta (BO3) - BLAST Slam Group D,1795258800,3,Aurora,Astra Invicta,1,1129407.5897080002,0.725,0.66,0.685,0.625
+1416184,Dota 2: LGD Gaming vs 1win (BO3) - BLAST Slam Group D,1795258800,3,LGD Gaming,1win,0,211165.963075,0.515,0.5,0.545,0.545
+1410720,Dota 2: Team Liquid vs DO KONCA (BO3) - BLAST Slam Group C,1795193400,3,Team Liquid,DO KONCA,1,124427.74121200002,0.665,0.63,0.695,0.635
+1410719,Dota 2: PARIVISION vs LEGION (BO3) - BLAST Slam Group C,1795190400,3,PARIVISION,LEGION,1,62390.399021000005,0.935,0.84,0.93,0.855
+1427545,Dota 2: Inner Circle vs CyberHero (BO5) - DreamLeague Division 2 Playoffs,1795186800,5,Inner Circle,CyberHero,0,281152.200051,0.395,0.435,0.395,0.435
+1409791,Dota 2: GamerLegion vs Xtreme Gaming (BO3) - BLAST Slam Group B,1795182300,3,GamerLegion,Xtreme Gaming,1,118191.50585399999,0.525,0.525,0.525,0.525
+1409790,Dota 2: Natus Vincere vs OG (BO3) - BLAST Slam Group A,1795180500,3,Natus Vincere,OG,1,1150938.2578849997,0.725,0.665,0.725,0.66
+1408895,Dota 2: Team Yandex vs PlayTime (BO3) - BLAST Slam Group A,1795172400,3,Team Yandex,PlayTime,1,32890.848173,0.945,0.885,0.955,0.875
+1408896,Dota 2: Team Spirit vs Team Nemesis (BO3) - BLAST Slam Group B,1795172400,3,Team Spirit,Team Nemesis,0,309369.100957,0.925,0.85,0.92,0.855
+1418434,Dota 2: Froglings vs HULIGANI (BO3) - DreamLeague Division 2 Playoffs,1795095000,3,Froglings,HULIGANI,1,188345.5197260001,0.61,0.56,0.605,0.56
+1404378,Dota 2: CyberHero vs Inner Circle (BO3) - DreamLeague Division 2 Playoffs,1795021800,3,CyberHero,Inner Circle,0,98966.23244899999,0.635,0.6,0.615,0.55
+1417289,Dota 2: Team Spirit vs PARIVISION (BO5) - 1win Essence Playoffs,1795017600,5,Team Spirit,PARIVISION,0,669207.96981,0.585,0.535,,
+1410565,Dota 2: HULIGANI vs Nemiga Gaming (BO3) - DreamLeague Division 2 Playoffs,1795008600,3,HULIGANI,Nemiga Gaming,1,6596.641828999999,0.675,0.645,0.655,0.635
+1412140,Dota 2: Aurora vs PARIVISION (BO3) - 1win Essence Playoffs,1795003200,3,Aurora,PARIVISION,0,864444.8265910001,0.175,0.245,0.155,0.245
+1410525,Dota 2: LGD Gaming vs PARIVISION (BO3) - 1win Essence Playoffs,1794942000,3,LGD Gaming,PARIVISION,0,104199.38876299997,0.165,0.24,,
+1404376,Dota 2: Froglings vs PlayTime (BO3) - DreamLeague Division 2 Playoffs,1794934800,3,Froglings,PlayTime,1,33621.247834999995,0.575,0.55,0.57,0.545
+1405583,Dota 2: Team Spirit vs Aurora (BO3) - 1win Essence Playoffs,1794933000,3,Team Spirit,Aurora,1,282737.327593,0.765,0.705,0.745,0.675
+1405523,Dota 2: LGD Gaming vs LEGION (BO3) - 1win Essence Playoffs,1794920400,3,LGD Gaming,LEGION,1,1141361.7312290003,0.685,0.625,0.635,0.585
+1405126,Dota 2: PARIVISION vs Froglings (BO3) - 1win Essence Playoffs,1794909600,3,PARIVISION,Froglings,1,113794.929099,0.895,0.825,0.89,0.805
+1397524,Dota 2: LEGION vs Aurora (BO3) - 1win Essence Playoffs,1794859800,3,LEGION,Aurora,0,1068224.474411,0.215,0.295,0.195,0.275
+1397898,Dota 2: PARIVISION vs Team Spirit (BO3) - 1win Essence Playoffs,1794852000,3,PARIVISION,Team Spirit,0,220208.84029099997,0.545,0.535,0.555,0.535
+1397897,Dota 2: GamerLegion vs LGD Gaming (BO3) - 1win Essence Playoffs,1794837300,3,GamerLegion,LGD Gaming,0,1084437.2201610003,0.455,0.46,0.465,0.465
+1390601,Dota 2: Froglings vs Inner Circle (BO3) - DreamLeague Division 2 Playoffs,1794836700,3,Froglings,Inner Circle,0,334931.81491799996,0.725,0.54,0.705,0.67
+1397523,Dota 2: Froglings vs DO KONCA (BO3) - 1win Essence Playoffs,1794823200,3,Froglings,DO KONCA,1,758366.467081,0.345,0.44,0.365,0.405
+1391375,Dota 2: LGD Gaming vs Team Spirit (BO3) - 1win Essence Playoffs,1794774600,3,LGD Gaming,Team Spirit,0,123673.844027,0.245,0.305,0.235,0.33
+1382950,Dota 2: HULIGANI vs CyberHero (BO3) - DreamLeague Division 2 Playoffs,1794765600,3,HULIGANI,CyberHero,0,20355.300317999998,0.45,0.465,0.475,0.485
+1390558,Dota 2: Aurora vs DO KONCA (BO3) - 1win Essence Playoffs,1794762900,3,Aurora,DO KONCA,1,120171.201624,0.695,0.645,0.66,0.635
+1391374,Dota 2: Froglings vs LEGION (BO3) - 1win Essence Playoffs,1794752700,3,Froglings,LEGION,0,102669.47142399999,0.545,0.52,0.535,0.525
+1390556,Dota 2: PARIVISION vs GamerLegion (BO3) - 1win Essence Playoffs,1794736800,3,PARIVISION,GamerLegion,1,1227497.813468,0.855,0.79,0.875,0.795
+1366940,Dota 2: 1win vs Froglings (BO3) - 1win Essence Group D,1794694500,3,1win,Froglings,1,543331.336432,0.525,0.545,0.555,0.56
+1365322,Dota 2: Aurora vs CyberHero (BO3) - 1win Essence Group B,1794686700,3,Aurora,CyberHero,1,39847.099781,0.865,0.78,0.86,0.78
+1365320,Dota 2: Team Liquid vs LEGION (BO3) - 1win Essence Group C,1794672000,3,Team Liquid,LEGION,0,598395.259449,0.855,0.745,0.805,0.725
+1367234,Dota 2: DO KONCA vs Yellow Submarine (BO3) - 1win Essence Group A,1794657600,3,DO KONCA,Yellow Submarine,1,813758.3714989997,0.705,0.64,0.665,0.615
+1373393,Dota 2: Inner Circle vs Nemiga Gaming (BO3) - DreamLeague Division 2 Playoffs,1794650400,3,Inner Circle,Nemiga Gaming,1,191667.236184,0.605,0.585,0.575,0.525
+1365318,Dota 2: LGD Gaming vs LEGION (BO3) - 1win Essence Group C,1794646800,3,LGD Gaming,LEGION,1,64272.407154,0.795,0.69,0.725,0.665
+1366939,Dota 2: Team Spirit vs Froglings (BO3) - 1win Essence Group D,1794600600,3,Team Spirit,Froglings,0,253551.485877,0.955,0.885,0.935,0.855
+1365489,Dota 2: Team Liquid vs LGD Gaming (BO3) - 1win Essence Group C,1794586200,3,Team Liquid,LGD Gaming,0,1081576.7534710001,0.655,0.625,0.665,0.605
+1367233,Dota 2: PARIVISION vs Yellow Submarine (BO3) - 1win Essence Group A,1794578100,3,PARIVISION,Yellow Submarine,1,41866.358238,0.955,0.89,0.92,0.875
+1365319,Dota 2: GamerLegion vs CyberHero (BO3) - 1win Essence Group B,1794564000,3,GamerLegion,CyberHero,1,356889.9642370001,0.765,0.685,0.735,0.66
+1367529,Dota 2: PlayTime vs HULIGANI (BO3) - DreamLeague Division 2 Playoffs,1794564000,3,PlayTime,HULIGANI,0,70622.10083099999,0.555,0.545,0.555,0.53
+1365323,Dota 2: Team Spirit vs 1win (BO3) - 1win Essence Group D,1794510000,3,Team Spirit,1win,1,52430.372510999994,0.875,0.81,0.875,0.775
+1365317,Dota 2: PARIVISION vs DO KONCA (BO3) - 1win Essence Group A,1794501300,3,PARIVISION,DO KONCA,1,72926.33585699998,0.885,0.795,0.885,0.795
+1365316,Dota 2: Aurora vs GamerLegion (BO3) - 1win Essence Group B,1794488400,3,Aurora,GamerLegion,1,552672.658412,0.72,0.645,0.715,0.665
+1316501,Dota 2: Froglings vs Nemiga Gaming (BO3) - DreamLeague Division 2 Group A,1794428100,3,Froglings,Nemiga Gaming,1,28500.384165999996,0.699,0.65,0.781,0.7
+1359761,Dota 2: PlayTime vs Yellow Submarine (BO3) - 1win Essence Play-in Group B,1794427800,3,PlayTime,Yellow Submarine,0,37608.500955999996,0.38,0.415,0.41,0.44
+1359864,Dota 2: Froglings vs CyberHero (BO3) - 1win Essence Play-in Group A,1794403800,3,Froglings,CyberHero,0,279090.954286,0.495,0.51,0.42,0.445
+1316505,Dota 2: CyberHero vs Inner Circle (BO3) - DreamLeague Division 2 Group B,1794391200,3,CyberHero,Inner Circle,0,171271.89853,0.65,0.575,0.67,0.535
+1344652,Dota 2: HULIGANI vs Inner Circle (BO3) - DreamLeague Division 2 Group B,1794332700,3,HULIGANI,Inner Circle,0,105051.26139600002,0.73,0.71,0.715,0.445
+1352071,Dota 2: PlayTime vs Nemiga Gaming (BO3) - DreamLeague Division 2 Group A,1794304800,3,PlayTime,Nemiga Gaming,1,26021.393446,0.755,0.685,0.795,0.715
+1352413,Dota 2: Yellow Submarine vs LEGION (BO3) - 1win Essence Play-in Group B,1794304800,3,Yellow Submarine,LEGION,0,455230.65137800004,0.465,0.455,0.515,0.48
+1344656,Dota 2: HULIGANI vs CyberHero (BO3) - DreamLeague Division 2 Group B,1794254700,3,HULIGANI,CyberHero,0,39273.318051999995,0.575,0.61,0.645,0.605
+1344270,Dota 2: Froglings vs PlayTime (BO3) - DreamLeague Division 2 Group A,1794231900,3,Froglings,PlayTime,0,782308.426149,0.575,0.555,0.505,0.49
+1323729,Dota 2: PlayTime vs LEGION (BO3) - 1win Essence Play-in Group B,1794153600,3,PlayTime,LEGION,0,35629.666116,0.5,0.495,0.46,0.47
+1320463,Dota 2: HULIGANI vs Yellow Submarine (BO3) - 1win Essence Play-in Group B,1794143700,3,HULIGANI,Yellow Submarine,1,39359.74001800001,0.35,0.41,0.385,0.405
+1327491,Dota 2: HULIGANI vs LEGION (BO3) - 1win Essence Play-in Group B,1794045600,3,HULIGANI,LEGION,0,384791.838327,0.535,0.53,0.54,0.5
+1320920,Dota 2: Natus Vincere vs GamerLegion (BO5) - EPL Masters Playoffs,1793904000,5,Natus Vincere,GamerLegion,1,131141.509586,0.77,0.665,,
+1316369,Dota 2: Yellow Submarine vs GamerLegion (BO3) - EPL Masters Playoffs,1793887200,3,Yellow Submarine,GamerLegion,0,653528.8682629999,0.3,0.345,0.29,0.325
+1310679,Dota 2: OG vs GamerLegion (BO3) - EPL Masters Playoffs,1793799000,3,OG,GamerLegion,0,98300.00004799997,0.475,0.44,0.5,0.515
+1310678,Dota 2: Yellow Submarine vs Natus Vincere (BO3) - EPL Masters Playoffs,1793790600,3,Yellow Submarine,Natus Vincere,0,47697.503073999986,0.22,0.29,0.25,0.315
+1303864,Dota 2: Natus Vincere vs GamerLegion (BO3) - EPL Masters Playoffs,1793741400,3,Natus Vincere,GamerLegion,1,63432.583911999995,0.605,0.605,0.57,0.51
+1302483,Dota 2: HULIGANI vs Yellow Submarine (BO3) - EPL Masters Playoffs,1793727900,3,HULIGANI,Yellow Submarine,0,346769.21531900007,0.375,0.41,0.385,0.415
+1303863,Dota 2: Nemiga Gaming vs CyberHero (BO3) - EPL Masters Playoffs,1793712600,3,Nemiga Gaming,CyberHero,0,254286.979419,0.34,0.385,0.335,0.385
+1302482,Dota 2: LEGION vs OG (BO3) - EPL Masters Playoffs,1793700000,3,LEGION,OG,0,219342.08726400003,0.275,0.305,0.27,0.335
+1278182,Dota 2: GamerLegion vs CyberHero (BO3) - EPL Masters Playoffs,1793646000,3,GamerLegion,CyberHero,1,54675.523776,0.875,0.78,0.86,0.455
+1278181,Dota 2: Natus Vincere vs Nemiga Gaming (BO3) - EPL Masters Playoffs,1793635200,3,Natus Vincere,Nemiga Gaming,1,32426.929739999992,0.925,0.865,0.935,0.88
+1278180,Dota 2: OG vs Yellow Submarine (BO3) - EPL Masters Playoffs,1793624400,3,OG,Yellow Submarine,0,154750.903754,0.775,0.695,0.72,0.665
+1278179,Dota 2: LEGION vs HULIGANI (BO3) - EPL Masters Playoffs,1793613600,3,LEGION,HULIGANI,0,67292.07863999999,0.605,0.585,0.625,0.59
+1290696,Dota 2: Team Yandex vs Team Spirit (BO5) - PARI Universe Playoffs,1793538000,5,Team Yandex,Team Spirit,0,549748.9421760001,0.655,0.59,0.665,0.605
+1289110,Dota 2: Team Spirit vs GamerLegion (BO3) - PARI Universe Playoffs,1793467500,3,Team Spirit,GamerLegion,1,135356.26410600002,0.805,0.73,,
+1279915,Dota 2: Team Yandex vs GamerLegion (BO3) - PARI Universe Playoffs,1793451600,3,Team Yandex,GamerLegion,1,130520.68083299999,0.855,0.765,0.865,0.805
+1283930,Dota 2: Team Spirit vs Team Liquid (BO3) - PARI Universe Playoffs,1793380800,3,Team Spirit,Team Liquid,1,924869.5673509999,0.72,0.635,,
+1279914,Dota 2: Team Liquid vs OG (BO3) - PARI Universe Playoffs,1793368200,3,Team Liquid,OG,1,118310.35167199999,0.655,0.615,0.625,0.575
+1279112,Dota 2: Team Spirit vs PARIVISION (BO3) - PARI Universe Playoffs,1793354400,3,Team Spirit,PARIVISION,1,1401737.0800670004,0.435,0.455,0.465,0.465
+1274764,Dota 2: OG vs GamerLegion (BO3) - PARI Universe Playoffs,1793300400,3,OG,GamerLegion,0,91621.644241,0.5,0.5,0.535,0.525
+1272819,Dota 2: PARIVISION vs Team Yandex (BO3) - PARI Universe Playoffs,1793286600,3,PARIVISION,Team Yandex,0,905500.4128310003,0.435,0.475,0.425,0.445
+1274763,Dota 2: Team Spirit vs LEGION (BO3) - PARI Universe Playoffs,1793275200,3,Team Spirit,LEGION,1,104662.78882,0.915,0.835,0.895,0.81
+1272817,Dota 2: Team Liquid vs Astra Invicta (BO3) - PARI Universe Playoffs,1793264400,3,Team Liquid,Astra Invicta,1,99081.59779000001,0.665,0.625,0.635,0.595
+1267198,Dota 2: GamerLegion vs LEGION (BO3) - PARI Universe Playoffs,1793220000,3,GamerLegion,LEGION,1,618183.440677,0.685,0.64,0.695,0.635
+1267197,Dota 2: Team Spirit vs OG (BO3) - PARI Universe Playoffs,1793206800,3,Team Spirit,OG,0,1334568.4486500002,0.845,0.745,0.835,0.75
+1267196,Dota 2: Team Yandex vs Astra Invicta (BO3) - PARI Universe Playoffs,1793193900,3,Team Yandex,Astra Invicta,1,730241.1074089999,0.905,0.825,0.915,0.815
+1267195,Dota 2: PARIVISION vs Team Liquid (BO3) - PARI Universe Playoffs,1793178600,3,PARIVISION,Team Liquid,1,1700163.0444180002,0.825,0.735,0.815,0.735
+1249445,Dota 2: BetBoom Team vs LEGION (BO3) - PARI Universe Group B,1793046000,3,BetBoom Team,LEGION,1,255697.52241100004,0.53,0.335,0.685,0.65
+1249444,Dota 2: Team Spirit vs PARIVISION (BO3) - PARI Universe Group B,1793032500,3,Team Spirit,PARIVISION,1,1307340.1940790007,0.385,0.425,0.385,0.415
+1249443,Dota 2: Team Yandex vs Team Liquid (BO3) - PARI Universe Group A,1793019600,3,Team Yandex,Team Liquid,1,849171.4455680001,0.825,0.745,0.845,0.715
+1249442,Dota 2: OG vs GamerLegion (BO3) - PARI Universe Group A,1793005200,3,OG,GamerLegion,0,1074245.251081,0.565,0.545,0.575,0.535
+1241325,Dota 2: PARIVISION vs BetBoom Team (BO3) - PARI Universe Group B,1792951200,3,PARIVISION,BetBoom Team,1,69430.22316500002,0.925,0.835,0.885,0.83
+1241324,Dota 2: Team Spirit vs Astra Invicta (BO3) - PARI Universe Group B,1792942200,3,Team Spirit,Astra Invicta,1,149818.60626,0.845,0.745,0.805,0.735
+1241323,Dota 2: Team Yandex vs 1win (BO3) - PARI Universe Group A,1792933800,3,Team Yandex,1win,1,75162.45074599999,0.915,0.845,0.895,0.81
+1247543,Dota 2: Nemiga Gaming vs Inner Circle (BO3) - EPL Masters Group A,1792933200,3,Nemiga Gaming,Inner Circle,1,12086.827561,0.295,0.45,0.33,0.495
+1241322,Dota 2: Team Liquid vs OG (BO3) - PARI Universe Group A,1792918800,3,Team Liquid,OG,0,1920238.160749,0.595,0.555,0.555,0.545
+1236928,Dota 2: Astra Invicta vs LEGION (BO3) - PARI Universe Group B,1792862100,3,Astra Invicta,LEGION,0,663847.446817,0.905,0.825,0.86,0.775
+1236927,Dota 2: Team Spirit vs BetBoom Team (BO3) - PARI Universe Group B,1792852500,3,Team Spirit,BetBoom Team,1,173610.340635,0.855,0.785,0.825,0.755
+1236926,Dota 2: Team Yandex vs OG (BO3) - PARI Universe Group A,1792840200,3,Team Yandex,OG,1,172318.31747100005,0.845,0.765,0.785,0.715
+1242966,Dota 2: Team Lynx vs Nemiga Gaming (BO3) - EPL Masters Group A,1792832400,3,Team Lynx,Nemiga Gaming,0,25245.296143999996,0.615,0.555,0.57,0.545
+1236925,Dota 2: 1win vs GamerLegion (BO3) - PARI Universe Group A,1792828800,3,1win,GamerLegion,0,166018.352396,0.595,0.555,0.595,0.545
+1236792,Dota 2: Inner Circle vs HULIGANI (BO3) - EPL Masters Group A,1792778400,3,Inner Circle,HULIGANI,0,419049.149238,0.2,0.295,0.215,0.255
+1203872,Dota 2: PARIVISION vs LEGION (BO3) - PARI Universe Group B,1792776000,3,PARIVISION,LEGION,1,31430.985391,0.955,0.925,0.935,0.885
+1236791,Dota 2: Team Lynx vs Inner Circle (BO3) - EPL Masters Group A,1792770300,3,Team Lynx,Inner Circle,0,15914.164348000002,0.72,0.655,0.71,0.625
+1203871,Dota 2: BetBoom Team vs Astra Invicta (BO3) - PARI Universe Group B,1792765200,3,BetBoom Team,Astra Invicta,0,148945.42587200002,0.525,0.525,0.525,0.525
+1203870,Dota 2: Team Liquid vs GamerLegion (BO3) - PARI Universe Group A,1792753800,3,Team Liquid,GamerLegion,0,256979.803584,0.805,0.725,0.785,0.705
+1203869,Dota 2: 1win vs OG (BO3) - PARI Universe Group A,1792744200,3,1win,OG,0,245188.706282,0.625,0.585,0.615,0.555
+1203868,Dota 2: PARIVISION vs Astra Invicta (BO3) - PARI Universe Group B,1792689300,3,PARIVISION,Astra Invicta,1,144866.66104999997,0.835,0.775,0.825,0.775
+1232142,Dota 2: CyberHero vs Yellow Submarine (BO3) - EPL Masters Group B,1792681200,3,CyberHero,Yellow Submarine,1,36459.265163000004,0.195,0.27,0.205,0.28
+1203867,Dota 2: Team Liquid vs 1win (BO3) - PARI Universe Group A,1792678500,3,Team Liquid,1win,1,186775.83348099998,0.525,0.525,0.535,0.515
+1232141,Dota 2: HULIGANI vs Team Lynx (BO3) - EPL Masters Group A,1792670400,3,HULIGANI,Team Lynx,1,24906.257385999997,0.55,0.55,0.545,0.535
+1203866,Dota 2: Team Spirit vs LEGION (BO3) - PARI Universe Group B,1792666800,3,Team Spirit,LEGION,1,110112.632852,0.925,0.825,0.915,0.825
+1203865,Dota 2: Team Yandex vs GamerLegion (BO3) - PARI Universe Group A,1792656000,3,Team Yandex,GamerLegion,1,323070.995066,0.875,0.795,0.895,0.825
+1213761,Dota 2: HULIGANI vs Nemiga Gaming (BO3) - EPL Masters Group A,1792411200,3,HULIGANI,Nemiga Gaming,1,24818.719911000004,0.72,0.71,0.68,0.615
+1201297,Dota 2: CyberHero vs Inner Circle (BO3) - EPL Masters Play-In Group A,1792266300,3,CyberHero,Inner Circle,0,145093.318903,0.735,0.645,0.77,0.48
+1205420,Dota 2: LEGION vs Team Lynx (BO3) - DreamLeague Western Europe Closed Qualifier Playoffs,1792247400,3,LEGION,Team Lynx,0,23080.794238000002,0.72,0.655,,
+1196696,Dota 2: OG vs LEGION (BO3) - DreamLeague Western Europe Closed Qualifier Playoffs,1792173600,3,OG,LEGION,1,45049.335230000004,0.685,0.655,0.67,0.615
+1194557,Dota 2: Team Lynx vs LEGION (BO3) - DreamLeague Western Europe Closed Qualifier Playoffs,1792087800,3,Team Lynx,LEGION,0,26861.196115,0.315,0.335,,
+1183145,Dota 2: Inner Circle vs Team Lynx (BO3) - EPL Masters Play-In Group A,1791959400,3,Inner Circle,Team Lynx,0,133197.32178699996,0.25,0.275,0.18,0.285
+1182606,Dota 2: HULIGANI vs Yellow Submarine (BO3) - DreamLeague Eastern Europe Closed Qualifier Playoffs,1791910800,3,HULIGANI,Yellow Submarine,0,11157.653295999997,0.305,0.39,,
+1179050,Dota 2: HULIGANI vs Nemiga Gaming (BO3) - DreamLeague Eastern Europe Closed Qualifier Playoffs,1791882000,3,HULIGANI,Nemiga Gaming,1,26997.04974799999,0.555,0.535,0.62,0.55
+1173357,Dota 2: Team Lynx vs CyberHero (BO3) - EPL Masters Play-In Group A,1791810000,3,Team Lynx,CyberHero,1,198480.79696700012,0.4,0.43,0.44,0.455
+1173355,Dota 2: Yellow Submarine vs Nemiga Gaming (BO3) - EPL Masters Play-In Group B,1791788400,3,Yellow Submarine,Nemiga Gaming,1,13327.186633999998,0.835,0.77,0.845,0.75
+1170805,Dota 2: Team Yandex vs Team Spirit (BO5) - BLAST Slam Playoffs,1791727200,5,Team Yandex,Team Spirit,1,1846593.865255,0.695,0.625,,
+1165309,Dota 2: Team Spirit vs PARIVISION (BO3) - BLAST Slam Playoffs,1791709200,3,Team Spirit,PARIVISION,1,2101267.8759960025,0.265,0.335,0.305,0.375
+1161335,Dota 2: PARIVISION vs Aurora (BO3) - BLAST Slam Playoffs,1791638400,3,PARIVISION,Aurora,1,328432.1925100001,0.755,0.685,0.765,0.675
+1159413,Dota 2: Team Yandex vs Team Spirit (BO3) - BLAST Slam Playoffs,1791628200,3,Team Yandex,Team Spirit,1,825189.3871969999,0.635,0.575,0.605,0.585
+1159306,Dota 2: LGD Gaming vs Aurora (BO3) - BLAST Slam Playoffs,1791570600,3,LGD Gaming,Aurora,0,323807.46527300007,0.385,0.415,,
+1155917,Dota 2: 1win vs PARIVISION (BO3) - BLAST Slam Playoffs,1791554400,3,1win,PARIVISION,0,1568998.8975629967,0.145,0.235,0.145,0.215
+1154390,Dota 2: Team Spirit vs Aurora (BO3) - BLAST Slam Playoffs,1791536400,3,Team Spirit,Aurora,1,1511089.1012710005,0.675,0.625,0.695,0.615
+1153591,Dota 2: PARIVISION vs Team Yandex (BO3) - BLAST Slam Playoffs,1791478200,3,PARIVISION,Team Yandex,0,1814570.7394659999,0.655,0.595,,
+1126179,Dota 2: Aurora vs 1win (BO3) - BLAST Slam Playoffs,1791465000,3,Aurora,1win,1,471130.089078,0.495,0.495,0.515,0.515
+1126763,Dota 2: Team Yandex vs LGD Gaming (BO3) - BLAST Slam Playoffs,1791450000,3,Team Yandex,LGD Gaming,1,925331.409030001,0.885,0.805,0.865,0.775
+1138902,Dota 2: HULIGANI vs CyberHero (BO3) - PARI Universe Closed Qualifier Playoffs,1791274200,3,HULIGANI,CyberHero,0,321073.85193700035,0.515,0.535,0.515,0.515
+1129228,Dota 2: Yellow Submarine vs CyberHero (BO3) - PARI Universe Closed Qualifier Playoffs,1791198600,3,Yellow Submarine,CyberHero,1,64580.232471,0.745,0.7,0.675,0.625
+1114488,Dota 2: Team Spirit vs Team Yandex (BO3) - BLAST Slam Seeding Matches,1791047100,3,Team Spirit,Team Yandex,1,1840170.2004629977,0.285,0.285,0.305,0.365
+1121253,Dota 2: 1win vs OG (BO3) - BLAST Slam Last Chance Qualifier,1791040200,3,1win,OG,1,769405.9731030002,0.635,0.595,0.635,0.595
+1115989,Dota 2: PARIVISION vs Aurora (BO3) - BLAST Slam Seeding Matches,1791032400,3,PARIVISION,Aurora,1,260609.90986699995,0.825,0.755,0.815,0.735
+1121252,Dota 2: LGD Gaming vs GamerLegion (BO3) - BLAST Slam Last Chance Qualifier,1791032400,3,LGD Gaming,GamerLegion,1,1470281.4143910005,0.595,0.575,0.645,0.585
+1114487,Dota 2: OG vs BetBoom Team (BO3) - BLAST Slam Group C,1790959500,3,OG,BetBoom Team,1,1288482.5709700019,0.365,0.405,0.345,0.395
+1115702,Dota 2: GamerLegion vs Team Liquid (BO3) - BLAST Slam Group D,1790955000,3,GamerLegion,Team Liquid,1,397057.5289920002,0.305,0.345,0.275,0.335
+1110389,Dota 2: LGD Gaming vs Xtreme Gaming (BO3) - BLAST Slam Group A,1790946000,3,LGD Gaming,Xtreme Gaming,1,1603786.8295909998,0.665,0.635,0.665,0.615
+1110390,Dota 2: 1win vs Team Nemesis (BO3) - BLAST Slam Group B,1790946000,3,1win,Team Nemesis,1,178228.5924140001,0.725,0.675,0.735,0.645
+1105224,Dota 2: Aurora vs Team Liquid (BO3) - BLAST Slam Group D,1790868600,3,Aurora,Team Liquid,1,1757769.416702998,0.605,0.615,0.575,0.545
+1108905,Dota 2: Team Yandex vs BetBoom Team (BO3) - BLAST Slam Group C,1790859600,3,Team Yandex,BetBoom Team,1,252361.32753699992,0.855,0.745,0.825,0.725
+1104414,Dota 2: Level UP vs Xtreme Gaming (BO3) - BLAST Slam Group A,1790787600,3,Level UP,Xtreme Gaming,0,262642.066834,0.185,0.26,0.155,0.235
+1104412,Dota 2: PARIVISION vs LGD Gaming (BO3) - BLAST Slam Group A,1790778600,3,PARIVISION,LGD Gaming,1,212535.4643239999,0.875,0.775,0.855,0.765
+1104415,Dota 2: Team Nemesis vs Natus Vincere (BO3) - BLAST Slam Group B,1790778000,3,Team Nemesis,Natus Vincere,1,1346009.0291249994,0.225,0.295,0.225,0.315
+1104413,Dota 2: Team Spirit vs 1win (BO3) - BLAST Slam Group B,1790770800,3,Team Spirit,1win,1,264360.412566,0.605,0.57,0.675,0.615
+1073512,Dota 2: BetBoom Team vs OG (BO3) - BLAST Slam Group C,1790762400,3,BetBoom Team,OG,1,2052892.656661001,0.715,0.64,0.755,0.705
+1073510,Dota 2: Aurora vs GamerLegion (BO3) - BLAST Slam Group D,1790700000,3,Aurora,GamerLegion,1,250877.97638699992,0.76,0.685,0.765,0.695
+1073507,Dota 2: LGD Gaming vs Xtreme Gaming (BO3) - BLAST Slam Group A,1790688600,3,LGD Gaming,Xtreme Gaming,1,1165847.0366759996,0.675,0.615,0.655,0.625
+1073508,Dota 2: 1win vs Natus Vincere (BO3) - BLAST Slam Group B,1790684100,3,1win,Natus Vincere,1,1448960.3434809982,0.495,0.505,0.485,0.485
+1073505,Dota 2: PARIVISION vs Level UP (BO3) - BLAST Slam Group A,1790676600,3,PARIVISION,Level UP,1,47856.353388,0.975,0.905,0.95,0.895
+1073506,Dota 2: Team Spirit vs Team Nemesis (BO3) - BLAST Slam Group B,1790676000,3,Team Spirit,Team Nemesis,1,436290.98689400026,0.865,0.785,0.885,0.805
+1091446,Dota 2: Team Yandex vs Natus Vincere (BO5) - PGL Wallachia Playoffs,1790513700,5,Team Yandex,Natus Vincere,1,259515.09826199996,0.875,0.735,,
+1086714,Dota 2: LGD Gaming vs Natus Vincere (BO3) - PGL Wallachia Playoffs,1790496000,3,LGD Gaming,Natus Vincere,0,1511357.9707589997,0.385,0.415,0.395,0.415
+1085238,Dota 2: Natus Vincere vs Xtreme Gaming (BO3) - PGL Wallachia Playoffs,1790434200,3,Natus Vincere,Xtreme Gaming,1,363703.97891000006,0.605,0.555,,
+1082012,Dota 2: LGD Gaming vs Team Yandex (BO3) - PGL Wallachia Playoffs,1790424600,3,LGD Gaming,Team Yandex,0,288131.5203600001,0.21,0.265,0.185,0.265
+1082011,Dota 2: Aurora vs Natus Vincere (BO3) - PGL Wallachia Playoffs,1790415600,3,Aurora,Natus Vincere,0,426709.82393599994,0.545,0.515,0.545,0.525
+1081132,Dota 2: Xtreme Gaming vs GamerLegion (BO3) - PGL Wallachia Playoffs,1790406000,3,Xtreme Gaming,GamerLegion,1,316255.978765,0.645,0.605,0.695,0.615
+1074992,Dota 2: Aurora vs Team Yandex (BO3) - PGL Wallachia Playoffs,1790357400,3,Aurora,Team Yandex,0,671066.7773850001,0.225,0.275,0.225,0.295
+1074090,Dota 2: Xtreme Gaming vs LGD Gaming (BO3) - PGL Wallachia Playoffs,1790347500,3,Xtreme Gaming,LGD Gaming,0,614019.189335,0.595,0.545,0.555,0.555
+1074991,Dota 2: GamerLegion vs 1win (BO3) - PGL Wallachia Playoffs,1790332800,3,GamerLegion,1win,1,1318215.4549160004,0.285,0.335,0.265,0.335
+1074132,Dota 2: Team Nemesis vs Natus Vincere (BO3) - PGL Wallachia Playoffs,1790319600,3,Team Nemesis,Natus Vincere,0,1229730.8341909999,0.175,0.265,0.175,0.245
+1069790,Dota 2: Team Yandex vs 1win (BO3) - PGL Wallachia Playoffs,1790263800,3,Team Yandex,1win,1,297292.511825,0.805,0.745,0.825,0.725
+1069789,Dota 2: Aurora vs GamerLegion (BO3) - PGL Wallachia Playoffs,1790254800,3,Aurora,GamerLegion,1,309759.755672,0.775,0.715,0.775,0.715
+1069788,Dota 2: Natus Vincere vs LGD Gaming (BO3) - PGL Wallachia Playoffs,1790241600,3,Natus Vincere,LGD Gaming,0,1782231.2535639997,0.675,0.615,0.675,0.625
+1069751,Dota 2: Xtreme Gaming vs Team Nemesis (BO3) - PGL Wallachia Playoffs,1790233200,3,Xtreme Gaming,Team Nemesis,1,237188.85007399993,0.735,0.685,0.715,0.655
+1065153,Dota 2: Team Nemesis vs Conventus Stellarum (BO3) - PGL Wallachia Group Stage,1790156700,3,Team Nemesis,Conventus Stellarum,1,1390744.295876999,0.305,0.355,0.285,0.335
+1065152,Dota 2: 1win vs  Pipsqueak+4 (BO3) - PGL Wallachia Group Stage,1790146800,3,1win, Pipsqueak+4,1,165063.98295699997,0.785,0.715,0.795,0.725
+1060663,Dota 2: LGD Gaming vs Aurora (BO3) - PGL Wallachia Group Stage,1790084700,3,LGD Gaming,Aurora,0,281599.88842299994,0.445,0.455,0.415,0.445
+1060661,Dota 2: Natus Vincere vs 1win (BO3) - PGL Wallachia Group Stage,1790073000,3,Natus Vincere,1win,1,1302274.5969830002,0.52,0.505,0.555,0.535
+1060657,Dota 2: Team Nemesis vs GamerLegion (BO3) - PGL Wallachia Group Stage,1790060400,3,Team Nemesis,GamerLegion,0,601542.646554,0.445,0.455,0.395,0.435
+1055583,Dota 2: Team Yandex vs Natus Vincere (BO3) - PGL Wallachia Group Stage,1790007000,3,Team Yandex,Natus Vincere,1,326708.067044,0.655,0.625,0.625,0.575
+1055540,Dota 2: LGD Gaming vs Xtreme Gaming (BO3) - PGL Wallachia Group Stage,1789998000,3,LGD Gaming,Xtreme Gaming,0,331015.66264899995,0.625,0.605,0.615,0.595
+1055537,Dota 2: Conventus Stellarum vs 1win (BO3) - PGL Wallachia Group Stage,1789982400,3,Conventus Stellarum,1win,0,1564898.215655,0.525,0.505,0.575,0.545
+1055535,Dota 2: GamerLegion vs  Pipsqueak+4 (BO3) - PGL Wallachia Group Stage,1789974000,3,GamerLegion, Pipsqueak+4,1,693947.7472569998,0.435,0.455,0.465,0.475
+1050515,Dota 2: Team Yandex vs Team Nemesis (BO3) - PGL Wallachia Group Stage,1789920000,3,Team Yandex,Team Nemesis,1,49893.56402,0.825,0.79,0.845,0.775
+1050514,Dota 2: Aurora vs Natus Vincere (BO3) - PGL Wallachia Group Stage,1789911600,3,Aurora,Natus Vincere,0,81038.37257400001,0.415,0.435,0.425,0.455
+1050512,Dota 2: GamerLegion vs LGD Gaming (BO3) - PGL Wallachia Group Stage,1789902900,3,GamerLegion,LGD Gaming,0,161562.896404,0.335,0.385,0.365,0.405
+1050510,Dota 2: Conventus Stellarum vs Xtreme Gaming (BO3) - PGL Wallachia Group Stage,1789887600,3,Conventus Stellarum,Xtreme Gaming,0,1101757.1976780004,0.475,0.455,0.445,0.465
+1033511,Dota 2: Aurora vs  Pipsqueak+4 (BO3) - PGL Wallachia Group Stage,1789830900,3,Aurora, Pipsqueak+4,1,161951.98822300002,0.77,0.735,0.785,0.72
+1033509,Dota 2: Conventus Stellarum vs PlayTime (BO3) - PGL Wallachia Group Stage,1789815600,3,Conventus Stellarum,PlayTime,1,914427.3519469997,0.775,0.73,0.815,0.745
+1033507,Dota 2: 1win vs Team Nemesis (BO3) - PGL Wallachia Group Stage,1789801200,3,1win,Team Nemesis,0,528946.1785779998,0.855,0.79,0.845,0.75
+1010851,Dota 2: Natus Vincere vs  Pipsqueak+4 (BO3) - BLAST Slam Europe Closed Qualifier Playoffs,1789286400,3,Natus Vincere, Pipsqueak+4,1,16319.697098,0.805,0.745,0.835,0.735
+1002867,Dota 2: HULIGANI vs Klim Sani4 (BO3) - BLAST Slam Europe Closed Qualifier Playoffs,1789232400,3,HULIGANI,Klim Sani4,0,26988.05948899999,0.345,0.38,0.345,0.385
+1002866,Dota 2:  Pipsqueak+4 vs GamerLegion (BO3) - BLAST Slam Europe Closed Qualifier Playoffs,1789210800,3, Pipsqueak+4,GamerLegion,1,19075.395624000004,0.35,0.37,0.335,0.49
+999606,Dota 2: Natus Vincere vs Klim Sani4 (BO5) - EPL Masters Playoffs,1789056000,5,Natus Vincere,Klim Sani4,1,48509.25613100001,0.81,0.71,,
+996921,Dota 2: GamerLegion vs Klim Sani4 (BO3) - EPL Masters Playoffs,1789041600,3,GamerLegion,Klim Sani4,0,57665.197290000004,0.67,0.635,0.605,0.56
+983568,Dota 2: Natus Vincere vs Klim Sani4 (BO3) - EPL Masters Playoffs,1788885600,3,Natus Vincere,Klim Sani4,1,112819.70990400006,0.79,0.735,0.795,0.705
+978967,Dota 2: GamerLegion vs  Pipsqueak+4 (BO3) - EPL Masters Playoffs,1788808800,3,GamerLegion, Pipsqueak+4,1,28376.607656,0.625,0.6,0.58,0.555
+978966,Dota 2: HULIGANI vs Klim Sani4 (BO3) - EPL Masters Playoffs,1788782400,3,HULIGANI,Klim Sani4,0,30539.665528,0.43,0.445,0.455,0.465
+948389,Dota 2: Level UP vs Team Lynx (BO3) - EPL Masters Group A,1788717600,3,Level UP,Team Lynx,0,139044.89400800003,0.56,0.545,0.545,0.505
+971928,Dota 2: Klim Sani4 vs  Pipsqueak+4 (BO3) - EPL Masters Group B,1788685200,3,Klim Sani4, Pipsqueak+4,0,161951.94064099994,0.56,0.565,0.605,0.585
+933239,Dota 2: Team Lynx vs Level UP (BO3) - BLAST Slam Europe Closed Qualifier Playoffs,1788076800,3,Team Lynx,Level UP,0,228904.54421699987,0.385,0.42,0.38,0.42
+924837,Dota 2:  Pipsqueak+4 vs Level UP (BO3) - BLAST Slam Europe Closed Qualifier Playoffs,1788026400,3, Pipsqueak+4,Level UP,0,392661.4722319999,0.55,0.55,0.515,0.52
+924836,Dota 2: HULIGANI vs Team Lynx (BO3) - BLAST Slam Europe Closed Qualifier Playoffs,1788012000,3,HULIGANI,Team Lynx,0,293508.045725,0.625,0.615,0.625,0.6
+899760,Dota 2: Klim Sani4 vs Team Lynx (BO3) - EPL Masters 2 Play-In Group B,1787565600,3,Klim Sani4,Team Lynx,1,15067.753711000001,0.59,0.58,,
+893343,Dota 2: TEAM VISION vs Team Spirit (BO5) - The International Playoffs,1787465700,5,TEAM VISION,Team Spirit,0,12939215.049812995,0.575,0.545,,
+890242,Dota 2: Team Yandex vs Team Spirit (BO3) - The International Playoffs,1787451000,3,Team Yandex,Team Spirit,0,2637106.843629997,0.365,0.395,0.315,0.385
+886471,Dota 2: TEAM VISION vs Team Yandex (BO3) - The International Playoffs,1787388300,3,TEAM VISION,Team Yandex,1,6186349.994568004,0.725,0.655,0.765,0.685
+885545,Dota 2: Team Spirit vs Team Liquid (BO3) - The International Playoffs,1787364900,3,Team Spirit,Team Liquid,1,6105555.383100999,0.625,0.595,0.585,0.555
+881560,Dota 2: Team Yandex vs Nigma Galaxy (BO3) - The International Playoffs,1787322000,3,Team Yandex,Nigma Galaxy,1,5695179.126780997,0.635,0.605,0.655,0.605
+880074,Dota 2: Team Spirit vs TEAM VISION (BO3) - The International Playoffs,1787307600,3,Team Spirit,TEAM VISION,0,5465207.28049601,0.355,0.385,0.325,0.365
+881559,Dota 2: Team Liquid vs Team Falcons (BO3) - The International Playoffs,1787292600,3,Team Liquid,Team Falcons,1,5028715.122451012,0.535,0.515,0.525,0.525
+859111,Dota 2: Nigma Galaxy vs Team Falcons (BO3) - The International Playoffs,1787232300,3,Nigma Galaxy,Team Falcons,1,6940036.999812006,0.355,0.395,0.325,0.385
+859110,Dota 2: Team Liquid vs Team Yandex (BO3) - The International Playoffs,1787221800,3,Team Liquid,Team Yandex,0,1696818.8930059993,0.565,0.535,0.555,0.535
+859108,Dota 2: Iron Wing vs Team Spirit (BO3) - The International Playoffs,1787193000,3,Iron Wing,Team Spirit,0,760264.3721640004,0.545,0.525,0.525,0.535
+853999,Dota 2: LGD Gaming vs Team Yandex (BO3) - The International Elimination Round,1786867800,3,LGD Gaming,Team Yandex,0,2442402.152526003,0.305,0.335,0.265,0.33
+853998,Dota 2: Iron Wing vs GamerLegion (BO3) - The International Elimination Round,1786859100,3,Iron Wing,GamerLegion,1,268273.77047000005,0.815,0.725,0.815,0.735
+853997,Dota 2: Team Spirit vs Team Resilience (BO3) - The International Elimination Round,1786854900,3,Team Spirit,Team Resilience,1,2087660.8620399977,0.775,0.705,0.795,0.715
+854025,Dota 2: Team Falcons vs Vici Gaming (BO3) - The International Elimination Round,1786845600,3,Team Falcons,Vici Gaming,1,190261.06764200015,0.805,0.72,0.825,0.73
+852902,Dota 2: Nigma Galaxy vs Team Spirit (BO3) - The International Group Stage,1786798800,3,Nigma Galaxy,Team Spirit,1,639254.897597,0.195,0.27,,
+852903,Dota 2: Team Liquid vs Aurora (BO3) - The International Group Stage,1786795200,3,Team Liquid,Aurora,1,1219249.4319099986,0.475,0.485,,
+852875,Dota 2: Iron Wing vs Team Yandex (BO3) - The International Group Stage,1786794600,3,Iron Wing,Team Yandex,1,1009588.326223,0.445,0.475,,
+852760,Dota 2: LGD Gaming vs Vici Gaming (BO3) - The International Group Stage,1786787100,3,LGD Gaming,Vici Gaming,1,142456.38172900002,0.545,0.525,,
+848135,Dota 2: TEAM VISION vs Team Spirit (BO3) - The International Group Stage,1786775400,3,TEAM VISION,Team Spirit,1,756602.4927200002,0.635,0.615,0.615,0.58
+848690,Dota 2: Iron Wing vs Team Liquid (BO3) - The International Group Stage,1786773600,3,Iron Wing,Team Liquid,0,2458268.921494998,0.465,0.485,0.455,0.47
+848688,Dota 2: Nigma Galaxy vs Vici Gaming (BO3) - The International Group Stage,1786771200,3,Nigma Galaxy,Vici Gaming,1,542953.774726,0.525,0.525,0.555,0.545
+848134,Dota 2: OG vs HULIGANI (BO3) - The International Group Stage,1786759200,3,OG,HULIGANI,1,625885.3509419997,0.675,0.625,0.66,0.605
+848685,Dota 2: Team Falcons vs GamerLegion (BO3) - The International Group Stage,1786759200,3,Team Falcons,GamerLegion,1,471226.6543479996,0.885,0.805,0.875,0.805
+848686,Dota 2: LGD Gaming vs Xtreme Gaming (BO3) - The International Group Stage,1786759200,3,LGD Gaming,Xtreme Gaming,1,1545032.7135039999,0.435,0.435,0.435,0.455
+848687,Dota 2: Team Resilience vs Team Yandex (BO3) - The International Group Stage,1786759200,3,Team Resilience,Team Yandex,0,671514.6287179998,0.155,0.235,0.155,0.2
+847448,Dota 2: Aurora vs Team Yandex (BO3) - The International Group Stage,1786702800,3,Aurora,Team Yandex,1,1766841.1231929995,0.355,0.405,,
+847449,Dota 2: Xtreme Gaming vs HULIGANI (BO3) - The International Group Stage,1786696500,3,Xtreme Gaming,HULIGANI,1,64840.75701400001,0.685,0.655,,
+847447,Dota 2: Team Liquid vs Team Spirit (BO3) - The International Group Stage,1786692600,3,Team Liquid,Team Spirit,0,1529539.6602379996,0.485,0.485,,
+844338,Dota 2: Team Resilience vs OG (BO3) - The International Group Stage,1786687800,3,Team Resilience,OG,1,206720.60992999998,0.505,0.505,0.475,0.475
+844369,Dota 2: Iron Wing vs Team Falcons (BO3) - The International Group Stage,1786686600,3,Iron Wing,Team Falcons,1,1094523.4244630008,0.375,0.415,0.375,0.415
+844335,Dota 2: LGD Gaming vs Nigma Galaxy (BO3) - The International Group Stage,1786680900,3,LGD Gaming,Nigma Galaxy,0,389199.5225069999,0.505,0.495,0.505,0.495
+843579,Dota 2: Team Spirit vs Aurora (BO3) - The International Group Stage,1786673100,3,Team Spirit,Aurora,1,290901.31922000006,0.585,0.565,0.555,0.545
+843348,Dota 2: Team Yandex vs Team Liquid (BO3) - The International Group Stage,1786672800,3,Team Yandex,Team Liquid,0,941713.2504060003,0.675,0.635,0.635,0.595
+843349,Dota 2: Xtreme Gaming vs GamerLegion (BO3) - The International Group Stage,1786672800,3,Xtreme Gaming,GamerLegion,0,144539.48190499996,0.735,0.665,0.735,0.665
+843350,Dota 2: HULIGANI vs Vici Gaming (BO3) - The International Group Stage,1786672800,3,HULIGANI,Vici Gaming,0,898657.5585719999,0.185,0.245,0.215,0.275
+842851,Dota 2: TEAM VISION vs Team Falcons (BO3) - The International Group Stage,1786615500,3,TEAM VISION,Team Falcons,1,2597379.1308730007,0.625,0.575,,
+842854,Dota 2: Nigma Galaxy vs OG (BO3) - The International Group Stage,1786613400,3,Nigma Galaxy,OG,1,145562.69528100005,0.49,0.485,,
+842853,Dota 2: LGD Gaming vs Team Resilience (BO3) - The International Group Stage,1786612500,3,LGD Gaming,Team Resilience,1,1114278.874775,0.595,0.575,,
+826528,Dota 2: Team Spirit vs Xtreme Gaming (BO3) - The International Group Stage,1786605600,3,Team Spirit,Xtreme Gaming,1,1678211.2532100019,0.665,0.6,0.685,0.635
+826547,Dota 2: Team Yandex vs HULIGANI (BO3) - The International Group Stage,1786605600,3,Team Yandex,HULIGANI,1,24732.764526000006,0.925,0.88,0.925,0.875
+826530,Dota 2: Aurora vs GamerLegion (BO3) - The International Group Stage,1786601400,3,Aurora,GamerLegion,1,78321.05217199997,0.815,0.755,0.845,0.755
+826529,Dota 2: Team Liquid vs Vici Gaming (BO3) - The International Group Stage,1786600800,3,Team Liquid,Vici Gaming,1,81769.44008299995,0.755,0.745,0.765,0.705
+826523,Dota 2: Team Falcons vs LGD Gaming (BO3) - The International Group Stage,1786590300,3,Team Falcons,LGD Gaming,1,1407914.8484070012,0.805,0.73,0.825,0.735
+826524,Dota 2: Iron Wing vs Nigma Galaxy (BO3) - The International Group Stage,1786586400,3,Iron Wing,Nigma Galaxy,1,61164.68565699997,0.715,0.645,0.705,0.645
+826526,Dota 2: TEAM VISION vs Team Resilience (BO3) - The International Group Stage,1786586400,3,TEAM VISION,Team Resilience,1,365666.59748700017,0.925,0.855,0.925,0.865
+838494,Dota 2: Natus Vincere vs Level UP (BO5) - EPL Masters Playoffs,1786541400,5,Natus Vincere,Level UP,1,30191.134031999998,0.875,0.745,,
+835891,Dota 2: Level UP vs Rune Eaters (BO3) - EPL Masters Playoffs,1786525500,3,Level UP,Rune Eaters,1,282382.2294699998,0.415,0.435,0.465,0.465
+830194,Dota 2: Level UP vs Natus Vincere (BO3) - EPL Masters Playoffs,1786438800,3,Level UP,Natus Vincere,0,36209.982022,0.225,0.295,0.205,0.3
+824216,Dota 2: Rune Eaters vs Natus Vincere (BO3) - EPL Masters Playoffs,1786388400,3,Rune Eaters,Natus Vincere,0,69162.09582700001,0.33,0.395,0.315,0.36
+822182,Dota 2: Yellow Submarine vs Level UP (BO3) - EPL Masters Playoffs,1786374000,3,Yellow Submarine,Level UP,0,190249.92649699995,0.535,0.525,0.475,0.475
+801542,Dota 2: Team Falcons vs Team Liquid (BO5) - 1win Essence Playoffs,1785949200,5,Team Falcons,Team Liquid,0,2582345.030714999,0.735,0.695,,
+801042,Dota 2: Team Liquid vs 1win (BO3) - 1win Essence Playoffs,1785935700,3,Team Liquid,1win,1,748869.0530869998,0.4,0.42,,
+796512,Dota 2: 1win vs BetBoom Team (BO3) - 1win Essence Playoffs,1785920400,3,1win,BetBoom Team,1,2668577.827290001,0.465,0.455,0.425,0.45
+793472,Dota 2: Team Falcons vs Team Liquid (BO3) - 1win Essence Playoffs,1785857700,3,Team Falcons,Team Liquid,1,158033.226188,0.645,0.625,0.635,0.605
+793456,Dota 2: 1win vs Vici Gaming (BO3) - 1win Essence Playoffs,1785850200,3,1win,Vici Gaming,1,186661.54124299996,0.665,0.665,0.655,0.625
+792339,Dota 2: BetBoom Team vs OG (BO3) - 1win Essence Playoffs,1785834000,3,BetBoom Team,OG,1,920929.4177210003,0.715,0.675,0.695,0.64
+787871,Dota 2: Team Liquid vs Vici Gaming (BO3) - 1win Essence Playoffs,1785781800,3,Team Liquid,Vici Gaming,1,1408303.9421969983,0.745,0.705,0.715,0.655
+787815,Dota 2: Team Falcons vs BetBoom Team (BO3) - 1win Essence Playoffs,1785769200,3,Team Falcons,BetBoom Team,1,309454.60891299986,0.465,0.455,0.475,0.475
+787814,Dota 2: OG vs GamerLegion (BO3) - 1win Essence Playoffs,1785758400,3,OG,GamerLegion,1,334696.02118599985,0.565,0.555,0.605,0.585
+787747,Dota 2: LGD Gaming vs 1win (BO3) - 1win Essence Playoffs,1785748200,3,LGD Gaming,1win,0,78659.47867599998,0.385,0.415,0.385,0.435
+740720,Dota 2: Nemiga Gaming vs Level UP (BO3) - EPL Masters Play-In Group B,1784926200,3,Nemiga Gaming,Level UP,0,26890.758710000006,0.31,0.44,0.295,0.36
+718107,Dota 2: BetBoom Team vs PARIVISION (BO5) - Esports World Cup Playoffs,1784468400,5,BetBoom Team,PARIVISION,0,1322292.246241002,0.355,0.405,0.375,0.435
+718099,Dota 2: Vici Gaming vs Team Yandex (BO3) - Esports World Cup Playoffs,1784455800,3,Vici Gaming,Team Yandex,0,264465.968765,0.185,0.255,0.155,0.245
+710578,Dota 2: Team Yandex vs PARIVISION (BO3) - Esports World Cup Playoffs,1784382600,3,Team Yandex,PARIVISION,0,1655354.9533139986,0.555,0.565,0.545,0.535
+714262,Dota 2: BetBoom Team vs Vici Gaming (BO3) - Esports World Cup Playoffs,1784373000,3,BetBoom Team,Vici Gaming,1,429782.4378770001,0.685,0.66,0.745,0.695
+707256,Dota 2: Nigma Galaxy vs BetBoom Team (BO3) - Esports World Cup Playoffs,1784298000,3,Nigma Galaxy,BetBoom Team,0,419847.21718000004,0.315,0.355,0.315,0.355
+707259,Dota 2: Team Falcons vs Vici Gaming (BO3) - Esports World Cup Playoffs,1784286600,3,Team Falcons,Vici Gaming,0,588409.5355559995,0.845,0.765,0.825,0.755
+706603,Dota 2: PARIVISION vs Rune Eaters (BO3) - Esports World Cup Playoffs,1784211600,3,PARIVISION,Rune Eaters,1,232280.92177799987,0.875,0.815,0.875,0.825
+706789,Dota 2: Team Yandex vs Team Spirit (BO3) - Esports World Cup Playoffs,1784200200,3,Team Yandex,Team Spirit,1,418567.1966520005,0.645,0.635,0.625,0.6
+703868,Dota 2: BetBoom Team vs LGD Gaming (BO3) - Esports World Cup Survival,1784130000,3,BetBoom Team,LGD Gaming,1,165133.4853780001,0.665,0.625,0.635,0.585
+705674,Dota 2: 1win vs Vici Gaming (BO3) - Esports World Cup Survival,1784124300,3,1win,Vici Gaming,0,1523188.0057659992,0.695,0.65,0.665,0.63
+703395,Dota 2: Team Spirit vs Team Liquid (BO3) - Esports World Cup Survival,1784113800,3,Team Spirit,Team Liquid,1,1010039.887006001,0.695,0.675,0.705,0.625
+703156,Dota 2: Aurora vs Rune Eaters (BO3) - Esports World Cup Survival,1784113200,3,Aurora,Rune Eaters,0,312664.015159,0.885,0.815,0.905,0.825
+695773,Dota 2: Team Liquid vs Xtreme Gaming (BO3) - Esports World Cup Survival,1784027400,3,Team Liquid,Xtreme Gaming,1,1821858.7061260028,0.635,0.595,0.635,0.595
+695774,Dota 2: Rune Eaters vs Virtus.pro (BO3) - Esports World Cup Survival,1784026800,3,Rune Eaters,Virtus.pro,1,688197.7872509992,0.335,0.365,0.335,0.375
+641828,Dota 2: Nigma Galaxy vs Yellow Submarine (BO3) - The International Europe Closed Qualifier Playoffs,1782658200,3,Nigma Galaxy,Yellow Submarine,1,1099614.8969770006,0.735,0.665,0.725,0.66
+641196,Dota 2: Virtus.pro vs HULIGANI (BO3) - The International Europe Closed Qualifier Playoffs,1782644400,3,Virtus.pro,HULIGANI,0,768168.892998,0.645,0.605,0.625,0.6
+636867,Dota 2: Natus Vincere vs HULIGANI (BO3) - The International Europe Closed Qualifier Playoffs,1782558000,3,Natus Vincere,HULIGANI,0,741390.321960001,0.765,0.695,0.785,0.685
+629684,Dota 2: Enjoy vs HULIGANI (BO3) - The International Europe Closed Qualifier Playoffs,1782460800,3,Enjoy,HULIGANI,0,166961.22800700017,0.515,0.51,0.475,0.465
+630582,Dota 2: Virtus.pro vs TEAM VISION (BO3) - The International Europe Closed Qualifier Playoffs,1782399600,3,Virtus.pro,TEAM VISION,0,489375.79645800043,0.085,0.155,0.085,0.155
+627109,Dota 2: Team Spirit vs Nigma Galaxy (BO3) - The International Europe Closed Qualifier Playoffs,1782385200,3,Team Spirit,Nigma Galaxy,1,777843.476971,0.695,0.66,0.735,0.655
+622356,Dota 2: Yellow Submarine vs Virtus.pro (BO3) - The International Europe Closed Qualifier Playoffs,1782308700,3,Yellow Submarine,Virtus.pro,0,948001.531982999,0.425,0.425,0.415,0.43
+619699,Dota 2: Nigma Galaxy vs Natus Vincere (BO3) - The International Europe Closed Qualifier Playoffs,1782234000,3,Nigma Galaxy,Natus Vincere,1,349930.1392870004,0.425,0.425,0.435,0.455
+619026,Dota 2: Team Spirit vs Enjoy (BO3) - The International Europe Closed Qualifier Playoffs,1782225600,3,Team Spirit,Enjoy,1,167522.8285729999,0.88,0.79,0.875,0.765
+624853,Dota 2: OG vs Grind Back (BO5) - The International Southeast Asia Closed Qualifier Playoffs,1782199200,5,OG,Grind Back,1,399991.27212900016,0.685,0.645,,
+622804,Dota 2: REKONIX vs Grind Back (BO3) - The International Southeast Asia Closed Qualifier Playoffs,1782187200,3,REKONIX,Grind Back,0,211036.02882600005,0.655,0.61,0.665,0.625
+618711,Dota 2: REKONIX vs OG (BO3) - The International Southeast Asia Closed Qualifier Playoffs,1782119700,3,REKONIX,OG,0,363743.031639,0.4,0.425,0.455,0.475
+618772,Dota 2: GLYPH vs Grind Back (BO3) - The International Southeast Asia Closed Qualifier Playoffs,1782108900,3,GLYPH,Grind Back,0,231145.48139799995,0.58,0.575,0.54,0.53
+595617,Dota 2: Nigma Galaxy vs Rune Eaters (BO3) - The International Europe Closed Qualifier Playoffs,1782045000,3,Nigma Galaxy,Rune Eaters,1,57661.65880099997,0.77,0.705,0.755,0.715
+615346,Dota 2: GLYPH vs OG (BO3) - The International Southeast Asia Closed Qualifier Playoffs,1782036000,3,GLYPH,OG,0,51362.06763999998,0.375,0.415,0.395,0.435
+611353,Dota 2: REKONIX vs Grind Back (BO3) - The International Southeast Asia Closed Qualifier Playoffs,1781942400,3,REKONIX,Grind Back,1,70771.72632900001,0.645,0.58,0.695,0.645
+612594,Dota 2: LGD Gaming vs PlayTime (BO5) - The International South America Closed Qualifier Playoffs,1781895600,5,LGD Gaming,PlayTime,1,71079.57891100002,0.615,0.595,,
+606906,Dota 2: LGD Gaming vs PlayTime (BO3) - The International South America Closed Qualifier Playoffs,1781821200,3,LGD Gaming,PlayTime,1,392988.5191680002,0.655,0.595,0.595,0.575
+603348,Dota 2: Team Nemesis vs PlayTime (BO3) - The International South America Closed Qualifier Playoffs,1781729100,3,Team Nemesis,PlayTime,0,46726.29544600004,0.19,0.23,0.195,0.285
+600738,Dota 2: PlayTime vs Estar Backs (BO3) - The International South America Closed Qualifier Playoffs,1781646300,3,PlayTime,Estar Backs,1,33857.880702,0.875,0.81,0.795,0.73
+569249,Dota 2: Team Yandex vs LGD Gaming (BO5) - BLAST Slam Playoffs,1780840800,5,Team Yandex,LGD Gaming,1,431585.0851000001,0.675,0.615,,
+566866,Dota 2: BetBoom Team vs LGD Gaming (BO3) - BLAST Slam Playoffs,1780822800,3,BetBoom Team,LGD Gaming,0,2363697.6031430047,0.655,0.63,0.675,0.595
+562915,Dota 2: Aurora vs LGD Gaming (BO3) - BLAST Slam Playoffs,1780757100,3,Aurora,LGD Gaming,0,3225020.8551009893,0.555,0.545,0.535,0.515
+561866,Dota 2: Team Yandex vs BetBoom Team (BO3) - BLAST Slam Playoffs,1780741800,3,Team Yandex,BetBoom Team,1,2553139.4826400043,0.465,0.48,0.485,0.48
+561865,Dota 2: Team Falcons vs Aurora (BO3) - BLAST Slam Playoffs,1780669800,3,Team Falcons,Aurora,0,1560073.7431779956,0.395,0.425,,
+560002,Dota 2: LGD Gaming vs Team Liquid (BO3) - BLAST Slam Playoffs,1780660800,3,LGD Gaming,Team Liquid,1,707581.3403820018,0.525,0.545,0.515,0.51
+558948,Dota 2: Team Falcons vs BetBoom Team (BO3) - BLAST Slam Playoffs,1780650000,3,Team Falcons,BetBoom Team,0,426794.1428840002,0.395,0.415,0.405,0.465
+561243,Dota 2: GLYPH vs REKONIX (BO5) - Esports World Cup Southeast Asia Closed Qualifier Playoffs,1780646400,5,GLYPH,REKONIX,0,89600.93474800009,0.46,0.475,,
+558542,Dota 2: LGD Gaming vs Team Yandex (BO3) - BLAST Slam Playoffs,1780586100,3,LGD Gaming,Team Yandex,0,818926.0046719993,0.355,0.37,,
+551690,Dota 2: Team Falcons vs Team Liquid (BO3) - BLAST Slam Playoffs,1780576200,3,Team Falcons,Team Liquid,1,644887.2886300005,0.49,0.485,0.525,0.505
+551689,Dota 2: Aurora vs Team Yandex (BO3) - BLAST Slam Playoffs,1780563600,3,Aurora,Team Yandex,0,554959.9081540004,0.455,0.455,0.445,0.475
+556345,Dota 2: Estar Backs vs Team Nemesis (BO5) - Esports World Cup South America Closed Qualifier Playoffs,1780520400,5,Estar Backs,Team Nemesis,0,19363.396975999996,0.515,0.28,,
+554507,Dota 2: REKONIX vs GLYPH (BO3) - Esports World Cup Southeast Asia Closed Qualifier Playoffs,1780488000,3,REKONIX,GLYPH,0,62634.912358000016,0.575,0.545,,
+551818,Dota 2: REKONIX vs Grind Back (BO3) - Esports World Cup Southeast Asia Closed Qualifier Playoffs,1780459200,3,REKONIX,Grind Back,1,35410.02585700002,0.655,0.585,0.625,0.555
+551601,Dota 2:  Pipsqueak+4 vs Natus Vincere (BO3) - Esports World Cup Western Europe Closed Qualifier Playoffs,1780408800,3, Pipsqueak+4,Natus Vincere,1,160520.445694,0.265,0.375,,
+546195,Dota 2: LGD Gaming vs Natus Vincere (BO3) - Esports World Cup Western Europe Closed Qualifier Playoffs,1780394400,3,LGD Gaming,Natus Vincere,1,246661.750236,0.585,0.59,0.535,0.535
+548778,Dota 2:  Pipsqueak+4 vs Team Lynx (BO3) - Esports World Cup Western Europe Closed Qualifier Playoffs,1780336800,3, Pipsqueak+4,Team Lynx,1,3604.8854960000003,0.635,0.61,,
+547951,Dota 2: Enjoy vs Rune Eaters (BO3) - Esports World Cup Eastern Europe Closed Qualifier Playoffs,1780333200,3,Enjoy,Rune Eaters,1,27871.253048999988,0.775,0.735,,
+547298,Dota 2: Enjoy vs Two Move (BO3) - Esports World Cup Eastern Europe Closed Qualifier Playoffs,1780304400,3,Enjoy,Two Move,0,3235.9877790000005,0.5,0.64,,
+544688,Dota 2: LGD Gaming vs  Pipsqueak+4 (BO3) - Esports World Cup Western Europe Closed Qualifier Playoffs,1780250400,3,LGD Gaming, Pipsqueak+4,1,15627.371754,0.89,0.85,,
+542419,Dota 2: Team Lynx vs ex-Pipsqueak+4 (BO3) - Esports World Cup Western Europe Closed Qualifier Playoffs,1780221600,3,Team Lynx,ex-Pipsqueak+4,0,10734.425364,0.58,0.55,0.55,0.49
+541663,Dota 2: Team Liquid vs Aurora (BO3) - BLAST Slam Last Chance Qualifier,1780156800,3,Team Liquid,Aurora,0,113975.82603199995,0.46,0.46,,
+541413,Dota 2: Team Spirit vs Team Yandex (BO3) - BLAST Slam Last Chance Qualifier,1780150500,3,Team Spirit,Team Yandex,0,148662.097005,0.415,0.425,,
+538949,Dota 2: Team Spirit vs OG (BO3) - BLAST Slam Last Chance Qualifier,1780142400,3,Team Spirit,OG,1,126938.67895699998,0.8,0.725,0.815,0.735
+538180,Dota 2: Yellow Submarine vs Two Move (BO3) - Esports World Cup Eastern Europe Open Qualifier Playoffs,1780131600,3,Yellow Submarine,Two Move,0,27865.434164999995,0.77,0.69,0.735,0.48
+520371,Dota 2: PARIVISION vs Aurora (BO5) - DreamLeague Playoffs,1779631800,5,PARIVISION,Aurora,1,1305607.1290939993,0.625,0.55,,
+517782,Dota 2: Team Spirit vs Aurora (BO3) - DreamLeague Playoffs,1779620400,3,Team Spirit,Aurora,0,518397.7941009991,0.555,0.535,0.535,0.535
+516984,Dota 2: Aurora vs Team Falcons (BO3) - DreamLeague Playoffs,1779555600,3,Aurora,Team Falcons,1,343618.9828480001,0.415,0.425,,
+511071,Dota 2: PARIVISION vs Team Spirit (BO3) - DreamLeague Playoffs,1779543900,3,PARIVISION,Team Spirit,1,1158236.8258689987,0.575,0.57,0.595,0.575
+514289,Dota 2: Team Falcons vs PlayTime (BO3) - DreamLeague Playoffs,1779530400,3,Team Falcons,PlayTime,1,431943.7229150016,0.745,0.7,0.765,0.71
+509993,Dota 2: BetBoom Team vs PlayTime (BO3) - DreamLeague Playoffs,1779462000,3,BetBoom Team,PlayTime,0,1303915.9857099967,0.625,0.585,0.605,0.59
+503436,Dota 2: Team Spirit vs Aurora (BO3) - DreamLeague Playoffs,1779384000,3,Team Spirit,Aurora,1,1799262.8780040017,0.655,0.625,0.625,0.585
+503434,Dota 2: Team Falcons vs PARIVISION (BO3) - DreamLeague Playoffs,1779371100,3,Team Falcons,PARIVISION,0,1672172.8647079987,0.515,0.515,0.525,0.505
+503432,Dota 2: Natus Vincere vs PlayTime (BO3) - DreamLeague Playoffs,1779357600,3,Natus Vincere,PlayTime,0,680410.3138540003,0.63,0.585,0.625,0.595
+502817,Dota 2: Team Liquid vs Xtreme Gaming (BO3) - DreamLeague Playoffs,1779300000,3,Team Liquid,Xtreme Gaming,0,1307390.4473700009,0.71,0.645,0.695,0.655
+502724,Dota 2: BetBoom Team vs Vici Gaming (BO3) - DreamLeague Playoffs,1779284400,3,BetBoom Team,Vici Gaming,1,949344.8500949998,0.675,0.655,0.675,0.61
+495652,Dota 2: Natus Vincere vs Aurora (BO3) - DreamLeague Playoffs,1779212400,3,Natus Vincere,Aurora,0,855352.5866800001,0.475,0.465,0.495,0.49
+495650,Dota 2: Team Spirit vs BetBoom Team (BO3) - DreamLeague Playoffs,1779199800,3,Team Spirit,BetBoom Team,1,480347.4620480003,0.575,0.545,0.555,0.535
+495651,Dota 2: PARIVISION vs Team Liquid (BO3) - DreamLeague Playoffs,1779197100,3,PARIVISION,Team Liquid,1,1202632.7460690027,0.545,0.545,0.575,0.535
+492698,Dota 2: Xtreme Gaming vs Natus Vincere (BO3) - DreamLeague Group B,1779026400,3,Xtreme Gaming,Natus Vincere,0,250674.99429099995,0.515,0.505,0.525,0.53
+492699,Dota 2: BetBoom Team vs Nigma Galaxy (BO3) - DreamLeague Group B,1779026400,3,BetBoom Team,Nigma Galaxy,1,84056.29208100002,0.72,0.635,0.775,0.685
+492700,Dota 2: Tundra Esports vs PlayTime (BO3) - DreamLeague Group B,1779025200,3,Tundra Esports,PlayTime,1,523179.32620499947,0.57,0.565,0.595,0.565
+492701,Dota 2: PARIVISION vs REKONIX (BO3) - DreamLeague Group B,1779024600,3,PARIVISION,REKONIX,1,183623.04691900001,0.915,0.815,0.915,0.815
+492695,Dota 2: Team Falcons vs GamerLegion (BO3) - DreamLeague Group A,1779012000,3,Team Falcons,GamerLegion,1,278812.5185280001,0.845,0.78,0.885,0.785
+492696,Dota 2: Team Liquid vs Vici Gaming (BO3) - DreamLeague Group A,1779012000,3,Team Liquid,Vici Gaming,1,251123.63967899996,0.74,0.675,0.795,0.725
+492697,Dota 2: Aurora vs Virtus.pro (BO3) - DreamLeague Group A,1779012000,3,Aurora,Virtus.pro,1,309505.8979239999,0.83,0.72,0.825,0.755
+489007,Dota 2: BetBoom Team vs Xtreme Gaming (BO3) - DreamLeague Group B,1778955300,3,BetBoom Team,Xtreme Gaming,1,225392.17142600004,0.575,0.535,0.615,0.57
+489009,Dota 2: PARIVISION vs PlayTime (BO3) - DreamLeague Group B,1778953200,3,PARIVISION,PlayTime,0,372704.0582470008,0.85,0.765,0.815,0.735
+489008,Dota 2: Tundra Esports vs Natus Vincere (BO3) - DreamLeague Group B,1778950800,3,Tundra Esports,Natus Vincere,0,501823.2833980008,0.555,0.555,0.565,0.565
+489010,Dota 2: REKONIX vs Nigma Galaxy (BO3) - DreamLeague Group B,1778950800,3,REKONIX,Nigma Galaxy,0,17321.342681999995,0.335,0.39,0.335,0.4
+489003,Dota 2: Team Falcons vs Team Spirit (BO3) - DreamLeague Group A,1778940000,3,Team Falcons,Team Spirit,1,583375.4756240005,0.605,0.58,0.555,0.54
+489005,Dota 2: Aurora vs Vici Gaming (BO3) - DreamLeague Group A,1778938200,3,Aurora,Vici Gaming,1,504800.13544500066,0.65,0.625,0.645,0.595
+489006,Dota 2: Virtus.pro vs GamerLegion (BO3) - DreamLeague Group A,1778938200,3,Virtus.pro,GamerLegion,0,222655.3950759998,0.625,0.58,0.595,0.55
+488999,Dota 2: Tundra Esports vs BetBoom Team (BO3) - DreamLeague Group B,1778925600,3,Tundra Esports,BetBoom Team,1,1029434.052069,0.345,0.39,0.415,0.435
+489000,Dota 2: PARIVISION vs Nigma Galaxy (BO3) - DreamLeague Group B,1778925600,3,PARIVISION,Nigma Galaxy,1,71076.37493,0.855,0.78,0.865,0.775
+489001,Dota 2: PlayTime vs Natus Vincere (BO3) - DreamLeague Group B,1778925600,3,PlayTime,Natus Vincere,0,105051.59055299999,0.415,0.48,0.395,0.425
+489002,Dota 2: REKONIX vs Xtreme Gaming (BO3) - DreamLeague Group B,1778925600,3,REKONIX,Xtreme Gaming,0,100187.23040299997,0.21,0.28,0.155,0.23
+485932,Dota 2: Aurora vs GamerLegion (BO3) - DreamLeague Group A,1778865000,3,Aurora,GamerLegion,1,80632.67298299997,0.805,0.715,0.77,0.695
+485930,Dota 2: Team Liquid vs Team Falcons (BO3) - DreamLeague Group A,1778864400,3,Team Liquid,Team Falcons,0,187644.04751799986,0.485,0.48,0.5,0.5
+485931,Dota 2: Virtus.pro vs Team Spirit (BO3) - DreamLeague Group A,1778864400,3,Virtus.pro,Team Spirit,0,110984.96194499997,0.215,0.305,0.255,0.325
+485926,Dota 2: PARIVISION vs Natus Vincere (BO3) - DreamLeague Group B,1778851800,3,PARIVISION,Natus Vincere,1,78390.37964300002,0.705,0.655,0.735,0.665
+485927,Dota 2: Nigma Galaxy vs Xtreme Gaming (BO3) - DreamLeague Group B,1778851800,3,Nigma Galaxy,Xtreme Gaming,1,165769.394781,0.275,0.345,0.285,0.355
+485928,Dota 2: PlayTime vs BetBoom Team (BO3) - DreamLeague Group B,1778851800,3,PlayTime,BetBoom Team,0,401844.48825199966,0.31,0.36,0.305,0.365
+485929,Dota 2: REKONIX vs Tundra Esports (BO3) - DreamLeague Group B,1778851800,3,REKONIX,Tundra Esports,1,133273.84076799994,0.155,0.205,0.125,0.205
+485922,Dota 2: Virtus.pro vs Team Liquid (BO3) - DreamLeague Group A,1778839200,3,Virtus.pro,Team Liquid,0,136535.93379799998,0.28,0.34,0.265,0.335
+485924,Dota 2: GamerLegion vs Team Spirit (BO3) - DreamLeague Group A,1778839200,3,GamerLegion,Team Spirit,0,134167.334905,0.175,0.26,0.205,0.275
+485925,Dota 2: Vici Gaming vs Team Falcons (BO3) - DreamLeague Group A,1778839200,3,Vici Gaming,Team Falcons,0,111406.96071499996,0.25,0.315,0.225,0.31
+477695,Dota 2: PARIVISION vs Xtreme Gaming (BO3) - DreamLeague Group B,1778778000,3,PARIVISION,Xtreme Gaming,1,652654.8654599995,0.685,0.635,0.655,0.605
+477696,Dota 2: Natus Vincere vs BetBoom Team (BO3) - DreamLeague Group B,1778778000,3,Natus Vincere,BetBoom Team,1,132841.48988900005,0.245,0.305,0.285,0.355
+477697,Dota 2: Nigma Galaxy vs Tundra Esports (BO3) - DreamLeague Group B,1778778000,3,Nigma Galaxy,Tundra Esports,0,179936.35832399997,0.205,0.265,0.185,0.27
+477698,Dota 2: PlayTime vs REKONIX (BO3) - DreamLeague Group B,1778778000,3,PlayTime,REKONIX,1,48800.525287000004,0.71,0.635,0.695,0.64
+477693,Dota 2: GamerLegion vs Team Liquid (BO3) - DreamLeague Group A,1778767200,3,GamerLegion,Team Liquid,0,76374.64553899999,0.205,0.275,0.265,0.325
+477694,Dota 2: Vici Gaming vs Virtus.pro (BO3) - DreamLeague Group A,1778766600,3,Vici Gaming,Virtus.pro,0,193707.39389000006,0.615,0.565,0.625,0.58
+477691,Dota 2: Aurora vs Team Spirit (BO3) - DreamLeague Group A,1778765400,3,Aurora,Team Spirit,0,234582.1184509998,0.475,0.495,0.525,0.535
+477673,Dota 2: Nigma Galaxy vs PlayTime (BO3) - DreamLeague Group B,1778752800,3,Nigma Galaxy,PlayTime,0,91606.50894599997,0.43,0.425,0.405,0.45
+477674,Dota 2: PARIVISION vs BetBoom Team (BO3) - DreamLeague Group B,1778752800,3,PARIVISION,BetBoom Team,1,604858.5256050007,0.525,0.505,0.505,0.485
+477675,Dota 2: Xtreme Gaming vs Tundra Esports (BO3) - DreamLeague Group B,1778752800,3,Xtreme Gaming,Tundra Esports,1,287963.802032,0.405,0.425,0.335,0.385
+477676,Dota 2: Natus Vincere vs REKONIX (BO3) - DreamLeague Group B,1778752800,3,Natus Vincere,REKONIX,1,257190.24166299985,0.835,0.765,0.805,0.725
+483878,Dota 2: Grind Back vs GLYPH (BO5) - EPL World Series Southeast Asia Playoffs,1778743200,5,Grind Back,GLYPH,0,4683.975705999999,0.5,0.5,,
+475445,Dota 2: Team Spirit vs Team Liquid (BO3) - DreamLeague Group A,1778694000,3,Team Spirit,Team Liquid,1,557398.114926001,0.36,0.425,0.365,0.41
+475446,Dota 2: Aurora vs Team Falcons (BO3) - DreamLeague Group A,1778691600,3,Aurora,Team Falcons,0,146688.94320500002,0.53,0.525,0.535,0.525
+475448,Dota 2: GamerLegion vs Vici Gaming (BO3) - DreamLeague Group A,1778691600,3,GamerLegion,Vici Gaming,0,115017.41657499997,0.445,0.475,0.505,0.495
+475429,Dota 2: Xtreme Gaming vs PlayTime (BO3) - DreamLeague Group B,1778685300,3,Xtreme Gaming,PlayTime,1,264470.2087990001,0.525,0.505,0.495,0.485
+475427,Dota 2: PARIVISION vs Tundra Esports (BO3) - DreamLeague Group B,1778680800,3,PARIVISION,Tundra Esports,1,848309.5459450001,0.585,0.565,0.575,0.555
+475428,Dota 2: Natus Vincere vs Nigma Galaxy (BO3) - DreamLeague Group B,1778679600,3,Natus Vincere,Nigma Galaxy,1,179415.72885999986,0.535,0.525,0.525,0.515
+475444,Dota 2: BetBoom Team vs REKONIX (BO3) - DreamLeague Group B,1778679000,3,BetBoom Team,REKONIX,1,52430.73506399998,0.835,0.76,0.835,0.765
+475423,Dota 2: Aurora vs Team Liquid (BO3) - DreamLeague Group A,1778667000,3,Aurora,Team Liquid,0,403077.6776849999,0.525,0.51,0.525,0.525
+475424,Dota 2: Team Spirit vs Vici Gaming (BO3) - DreamLeague Group A,1778666400,3,Team Spirit,Vici Gaming,1,92741.14159800016,0.585,0.555,0.605,0.58
+475425,Dota 2: Team Falcons vs Virtus.pro (BO3) - DreamLeague Group A,1778666400,3,Team Falcons,Virtus.pro,1,209389.52055699975,0.805,0.725,0.785,0.705
+479020,Dota 2: GLYPH vs Grind Back (BO3) - EPL World Series Southeast Asia Playoffs,1778656500,3,GLYPH,Grind Back,0,4834.811775999998,0.595,0.495,0.525,0.5
+471949,Dota 2: Team Lynx vs Two Move (BO3) - European Pro League Playoffs,1778500800,3,Team Lynx,Two Move,0,7126.844408,0.53,0.5,0.51,0.5
+471030,Dota 2: PlayTime vs Nigma Galaxy (BO3) - 1win Essence Playoffs,1778437200,3,PlayTime,Nigma Galaxy,1,270391.06999600015,0.59,0.57,,
+468963,Dota 2: Rune Eaters vs Two Move (BO3) - European Pro League Playoffs,1778415600,3,Rune Eaters,Two Move,0,1484.812231,0.55,0.535,0.605,0.545
+468505,Dota 2: PlayTime vs Yellow Submarine (BO3) - 1win Essence Playoffs,1778414400,3,PlayTime,Yellow Submarine,1,158262.65137599997,0.695,0.655,0.685,0.65
+468259,Dota 2: REKONIX vs Nigma Galaxy (BO3) - 1win Essence Playoffs,1778403600,3,REKONIX,Nigma Galaxy,0,61447.085643999984,0.32,0.345,0.285,0.335
+464328,Dota 2: PlayTime vs PARIVISION (BO3) - 1win Essence Playoffs,1778349600,3,PlayTime,PARIVISION,0,214442.617029,0.275,0.34,0.235,0.305
+464314,Dota 2: Nigma Galaxy vs L1ga Team (BO3) - 1win Essence Playoffs,1778328000,3,Nigma Galaxy,L1ga Team,1,31506.186556999994,0.78,0.72,,
+459819,Dota 2: PARIVISION vs L1ga Team (BO3) - 1win Essence Playoffs,1778268300,3,PARIVISION,L1ga Team,1,55652.92326900002,0.885,0.825,0.895,0.825
+459342,Dota 2: Nigma Galaxy vs PlayTime (BO3) - 1win Essence Playoffs,1778241600,3,Nigma Galaxy,PlayTime,0,96672.33565999995,0.465,0.47,0.51,0.495
+459341,Dota 2: Yellow Submarine vs REKONIX (BO3) - 1win Essence Playoffs,1778230800,3,Yellow Submarine,REKONIX,0,89739.32963899993,0.595,0.575,0.585,0.575
+451333,Dota 2: L1ga Team vs Nigma Galaxy (BO3) - 1win Essence Group B,1778097000,3,L1ga Team,Nigma Galaxy,0,15767.576307000001,0.265,0.305,0.265,0.33
+446002,Dota 2: Team Nemesis vs L1ga Team (BO3) - 1win Essence Group B,1778006400,3,Team Nemesis,L1ga Team,0,260113.00933999967,0.335,0.37,0.335,0.37
+445999,Dota 2: Team Nemesis vs REKONIX (BO3) - 1win Essence Group B,1777985100,3,Team Nemesis,REKONIX,0,215522.89835599996,0.265,0.325,0.25,0.335
+449537,Dota 2: Grind Back vs GLYPH (BO3) - EPL World Series Southeast Asia Group Stage,1777972500,3,Grind Back,GLYPH,1,6380.196701,0.27,0.325,0.285,0.5
+445997,Dota 2: Yellow Submarine vs Nemiga Gaming (BO3) - 1win Essence Group A,1777971600,3,Yellow Submarine,Nemiga Gaming,1,95868.961158,0.82,0.75,0.815,0.725
+442569,Dota 2: Team Nemesis vs Nigma Galaxy (BO3) - 1win Essence Group B,1777921200,3,Team Nemesis,Nigma Galaxy,0,25502.073180000007,0.175,0.235,0.17,0.265
+431001,Dota 2: L1ga Team vs REKONIX (BO3) - 1win Essence Group B,1777809600,3,L1ga Team,REKONIX,0,84758.17529099996,0.395,0.41,0.445,0.455
+444097,Dota 2: Team Resilience vs Vici Gaming (BO5) - ACL X ESL Challenger China Playoffs,1777804800,5,Team Resilience,Vici Gaming,0,73242.569003,0.47,0.47,,
+441552,Dota 2: Xtreme Gaming vs Vici Gaming (BO3) - ACL X ESL Challenger China Playoffs,1777784400,3,Xtreme Gaming,Vici Gaming,0,187767.45263599989,0.565,0.515,0.56,0.56
+430999,Dota 2: Nigma Galaxy vs REKONIX (BO3) - 1win Essence Group B,1777746600,3,Nigma Galaxy,REKONIX,1,57043.34382400002,0.655,0.64,0.725,0.675
+438649,Dota 2: Xtreme Gaming vs Team Resilience (BO3) - ACL X ESL Challenger China Playoffs,1777711200,3,Xtreme Gaming,Team Resilience,0,33752.82445000004,0.755,0.675,0.775,0.665
+435453,Dota 2: Nigma Galaxy vs South America Rejects (BO5) - DreamLeague Division 2 Playoffs,1777644000,5,Nigma Galaxy,South America Rejects,0,72261.54477799995,0.525,0.535,0.545,0.525
+437263,Dota 2: Vici Gaming vs Team Resilience (BO3) - ACL X ESL Challenger China Playoffs,1777637400,3,Vici Gaming,Team Resilience,0,27337.282156000005,0.815,0.7,,
+421129,Dota 2: Team Lynx vs South America Rejects (BO3) - DreamLeague Division 2 Playoffs,1777379400,3,Team Lynx,South America Rejects,0,135352.27457100002,0.5,0.5,0.185,0.255
+419841,Dota 2: BetBoom Team vs Aurora (BO5) - PGL Wallachia Playoffs,1777203300,5,BetBoom Team,Aurora,1,815104.5091180011,0.545,0.545,,
+414372,Dota 2: Rune Eaters vs Team Lynx (BO3) - DreamLeague Division 2 Playoffs,1777194000,3,Rune Eaters,Team Lynx,0,24498.390784000014,0.525,0.525,0.505,0.465
+417730,Dota 2: Aurora vs Team Falcons (BO3) - PGL Wallachia Playoffs,1777191300,3,Aurora,Team Falcons,1,919282.0083919964,0.505,0.475,0.515,0.485
+416772,Dota 2: Nemiga Gaming vs L1ga Team (BO3) - DreamLeague Division 2 Playoffs,1777136400,3,Nemiga Gaming,L1ga Team,0,59177.38485399997,0.42,0.455,,
+416558,Dota 2: Team Liquid vs Team Falcons (BO3) - PGL Wallachia Playoffs,1777133700,3,Team Liquid,Team Falcons,0,1652796.8012339948,0.485,0.475,,
+414423,Dota 2: Aurora vs BetBoom Team (BO3) - PGL Wallachia Playoffs,1777118400,3,Aurora,BetBoom Team,0,1863561.3309169984,0.485,0.495,0.555,0.515
+414421,Dota 2: Team Liquid vs South America Rejects (BO3) - PGL Wallachia Playoffs,1777109700,3,Team Liquid,South America Rejects,1,266007.1311970003,0.74,0.645,0.745,0.67
+413914,Dota 2: PARIVISION vs Team Falcons (BO3) - PGL Wallachia Playoffs,1777100400,3,PARIVISION,Team Falcons,0,636398.4243740009,0.565,0.555,0.525,0.505
+410726,Dota 2: Team Liquid vs BetBoom Team (BO3) - PGL Wallachia Playoffs,1777051200,3,Team Liquid,BetBoom Team,0,1827378.277197003,0.435,0.465,0.455,0.475
+409895,Dota 2: PARIVISION vs Aurora (BO3) - PGL Wallachia Playoffs,1777037700,3,PARIVISION,Aurora,0,1434325.646726001,0.515,0.505,0.515,0.505
+410723,Dota 2: Team Falcons vs Team Spirit (BO3) - PGL Wallachia Playoffs,1777027500,3,Team Falcons,Team Spirit,1,453322.58937600005,0.655,0.605,0.645,0.595
+409892,Dota 2: South America Rejects vs Heroic (BO3) - PGL Wallachia Playoffs,1777014000,3,South America Rejects,Heroic,1,1038245.7201100003,0.435,0.445,0.445,0.465
+407188,Dota 2: BetBoom Team vs Team Spirit (BO3) - PGL Wallachia Playoffs,1776960600,3,BetBoom Team,Team Spirit,1,776673.7736620002,0.615,0.58,0.625,0.59
+407187,Dota 2: Team Liquid vs Team Falcons (BO3) - PGL Wallachia Playoffs,1776950700,3,Team Liquid,Team Falcons,1,1025858.4180760012,0.455,0.47,0.455,0.475
+407186,Dota 2: Aurora vs Heroic (BO3) - PGL Wallachia Playoffs,1776940200,3,Aurora,Heroic,1,286434.93066400004,0.715,0.675,0.745,0.68
+407422,Dota 2: Rune Eaters vs Team Lynx (BO3) - DreamLeague Division 2 Group A,1776934800,3,Rune Eaters,Team Lynx,1,1024.062023,0.41,0.475,0.405,0.43
+407185,Dota 2: PARIVISION vs South America Rejects (BO3) - PGL Wallachia Playoffs,1776927600,3,PARIVISION,South America Rejects,1,1328258.3511319982,0.815,0.745,0.845,0.765
+403607,Dota 2: Xtreme Gaming vs Team Spirit (BO3) - PGL Wallachia Group Stage,1776865200,3,Xtreme Gaming,Team Spirit,0,1306789.469821999,0.545,0.535,0.555,0.54
+403519,Dota 2: Team Lynx vs Nemiga Gaming (BO3) - DreamLeague Division 2 Group A,1776861900,3,Team Lynx,Nemiga Gaming,0,46985.92546699998,0.7,0.63,0.69,0.64
+403605,Dota 2: GamerLegion vs Heroic (BO3) - PGL Wallachia Group Stage,1776841200,3,GamerLegion,Heroic,0,721054.5728949994,0.525,0.525,0.505,0.485
+399579,Dota 2: South America Rejects vs L1ga Team (BO3) - DreamLeague Division 2 Group B,1776794400,3,South America Rejects,L1ga Team,1,294661.0240319997,0.735,0.67,0.635,0.575
+399571,Dota 2: Nigma Galaxy vs Team Lynx (BO3) - DreamLeague Division 2 Group A,1776772800,3,Nigma Galaxy,Team Lynx,1,13075.220977000003,0.78,0.69,0.785,0.69
+399575,Dota 2: Rune Eaters vs Nemiga Gaming (BO3) - DreamLeague Division 2 Group A,1776772800,3,Rune Eaters,Nemiga Gaming,1,17665.983150000007,0.505,0.475,0.555,0.45
+400753,Dota 2: PARIVISION vs South America Rejects (BO3) - PGL Wallachia Group Stage,1776772200,3,PARIVISION,South America Rejects,1,500412.20648200007,0.825,0.735,0.815,0.735
+400752,Dota 2: Xtreme Gaming vs Vici Gaming (BO3) - PGL Wallachia Group Stage,1776766800,3,Xtreme Gaming,Vici Gaming,1,428067.0103389999,0.565,0.555,0.555,0.555
+400751,Dota 2: Team Falcons vs GamerLegion (BO3) - PGL Wallachia Group Stage,1776762600,3,Team Falcons,GamerLegion,1,492692.36146299995,0.635,0.595,0.625,0.605
+400748,Dota 2: Team Liquid vs Heroic (BO3) - PGL Wallachia Group Stage,1776754800,3,Team Liquid,Heroic,1,382177.68222600024,0.585,0.555,0.595,0.545
+400750,Dota 2: Team Spirit vs Natus Vincere (BO3) - PGL Wallachia Group Stage,1776754800,3,Team Spirit,Natus Vincere,1,1284575.367676,0.545,0.54,0.585,0.565
+396408,Dota 2: South America Rejects vs Estar Backs (BO3) - DreamLeague Division 2 Group B,1776708000,3,South America Rejects,Estar Backs,1,3650.8692459999993,0.925,0.645,0.855,0.7
+396842,Dota 2: Aurora vs PARIVISION (BO3) - PGL Wallachia Group Stage,1776699600,3,Aurora,PARIVISION,1,935314.9819070011,0.335,0.375,0.345,0.395
+396841,Dota 2: Team Yandex vs Natus Vincere (BO3) - PGL Wallachia Group Stage,1776692700,3,Team Yandex,Natus Vincere,0,302374.73681699985,0.625,0.59,0.605,0.575
+396404,Dota 2: Rune Eaters vs Nigma Galaxy (BO3) - DreamLeague Division 2 Group A,1776686400,3,Rune Eaters,Nigma Galaxy,0,4718.666319999999,0.18,0.275,0.215,0.3
+396840,Dota 2: BetBoom Team vs Team Falcons (BO3) - PGL Wallachia Group Stage,1776685800,3,BetBoom Team,Team Falcons,1,835244.8252879999,0.445,0.455,0.415,0.405
+396838,Dota 2: Xtreme Gaming vs South America Rejects (BO3) - PGL Wallachia Group Stage,1776681900,3,Xtreme Gaming,South America Rejects,0,677013.6926969991,0.715,0.665,0.715,0.66
+396839,Dota 2: Heroic vs Virtus.pro (BO3) - PGL Wallachia Group Stage,1776677100,3,Heroic,Virtus.pro,1,355945.5447220003,0.595,0.565,0.595,0.575
+396836,Dota 2: Team Liquid vs Vici Gaming (BO3) - PGL Wallachia Group Stage,1776668400,3,Team Liquid,Vici Gaming,1,635660.20966,0.635,0.6,0.595,0.575
+396837,Dota 2: Team Spirit vs GamerLegion (BO3) - PGL Wallachia Group Stage,1776668400,3,Team Spirit,GamerLegion,0,277776.68934900034,0.645,0.61,0.665,0.615
+393348,Dota 2: L1ga Team vs Estar Backs (BO3) - DreamLeague Division 2 Group B,1776622800,3,L1ga Team,Estar Backs,1,34176.151015,0.77,0.5,0.905,0.67
+393345,Dota 2: PARIVISION vs Heroic (BO3) - PGL Wallachia Group Stage,1776615300,3,PARIVISION,Heroic,1,82560.49498099998,0.775,0.715,0.765,0.71
+393346,Dota 2: Tundra Esports vs Virtus.pro (BO3) - PGL Wallachia Group Stage,1776611700,3,Tundra Esports,Virtus.pro,0,636837.3945230008,0.8,0.7,0.785,0.71
+393342,Dota 2: Team Yandex vs South America Rejects (BO3) - PGL Wallachia Group Stage,1776602700,3,Team Yandex,South America Rejects,0,121410.30420000001,0.805,0.735,0.805,0.73
+393341,Dota 2: Team Spirit vs Team Falcons (BO3) - PGL Wallachia Group Stage,1776601200,3,Team Spirit,Team Falcons,0,709557.2094440005,0.365,0.385,0.39,0.395
+393338,Dota 2: Nemiga Gaming vs Nigma Galaxy (BO3) - DreamLeague Division 2 Group A,1776600000,3,Nemiga Gaming,Nigma Galaxy,0,8018.617364000001,0.18,0.28,0.13,0.22
+393336,Dota 2: Team Liquid vs BetBoom Team (BO3) - PGL Wallachia Group Stage,1776593700,3,Team Liquid,BetBoom Team,0,265576.6943059998,0.455,0.465,0.455,0.475
+393331,Dota 2: Xtreme Gaming vs Aurora (BO3) - PGL Wallachia Group Stage,1776582000,3,Xtreme Gaming,Aurora,0,1144619.1375110012,0.505,0.505,0.495,0.485
+393332,Dota 2: Vici Gaming vs Natus Vincere (BO3) - PGL Wallachia Group Stage,1776582000,3,Vici Gaming,Natus Vincere,1,435139.59420799994,0.475,0.475,0.475,0.485
+386255,Dota 2: Tundra Esports vs Heroic (BO3) - PGL Wallachia Group Stage,1776527100,3,Tundra Esports,Heroic,0,426229.9189039998,0.735,0.66,0.765,0.675
+392390,Dota 2: Team Lynx vs Nemiga Gaming (BO5) - European Pro League Playoffs,1776526200,5,Team Lynx,Nemiga Gaming,1,50231.557333000026,0.71,0.67,,
+386253,Dota 2: Team Yandex vs Team Falcons (BO3) - PGL Wallachia Group Stage,1776525600,3,Team Yandex,Team Falcons,0,363871.59391899966,0.565,0.555,0.555,0.525
+386230,Dota 2: BetBoom Team vs Virtus.pro (BO3) - PGL Wallachia Group Stage,1776519600,3,BetBoom Team,Virtus.pro,1,213402.16741299987,0.695,0.64,0.685,0.635
+386228,Dota 2: Aurora vs South America Rejects (BO3) - PGL Wallachia Group Stage,1776509100,3,Aurora,South America Rejects,1,221318.97043399984,0.855,0.76,0.835,0.72
+386183,Dota 2: Team Liquid vs GamerLegion (BO3) - PGL Wallachia Group Stage,1776504000,3,Team Liquid,GamerLegion,1,1229789.1602369985,0.655,0.625,0.645,0.615
+386152,Dota 2: Xtreme Gaming vs Natus Vincere (BO3) - PGL Wallachia Group Stage,1776495600,3,Xtreme Gaming,Natus Vincere,1,2073397.7646649994,0.535,0.525,0.59,0.555
+386180,Dota 2: Team Spirit vs Vici Gaming (BO3) - PGL Wallachia Group Stage,1776495600,3,Team Spirit,Vici Gaming,1,866833.0671659999,0.655,0.615,0.655,0.62
+383145,Dota 2: Team Lynx vs Nemiga Gaming (BO3) - European Pro League Playoffs,1776340800,3,Team Lynx,Nemiga Gaming,1,33267.83676699999,0.61,0.61,0.67,0.62
+379745,Dota 2: Yellow Submarine vs Team Lynx (BO3) - European Pro League Playoffs,1776243600,3,Yellow Submarine,Team Lynx,0,38024.743883999974,0.535,0.53,0.515,0.53
+379591,Dota 2: Heroic vs South America Rejects (BO5) - DreamLeague South America Closed Qualifier Playoffs,1776201300,5,Heroic,South America Rejects,1,154691.32881899996,0.79,0.505,,
+373866,Dota 2: Nemiga Gaming vs Rune Eaters (BO3) - European Pro League Playoffs,1776191400,3,Nemiga Gaming,Rune Eaters,1,6336.959918,0.37,0.435,0.535,0.585
+378401,Dota 2: L1ga Team vs BetBoom Team (BO5) - DreamLeague Eastern Europe Closed Qualifier Playoffs,1776172800,5,L1ga Team,BetBoom Team,0,78545.47347200004,0.22,0.34,,
+375792,Dota 2: Team Liquid vs Team Lynx (BO3) - DreamLeague Western Europe Closed Qualifier Playoffs,1776160800,3,Team Liquid,Team Lynx,1,17814.31939100001,0.875,0.79,0.86,0.79
+376187,Dota 2: Nemiga Gaming vs BetBoom Team (BO3) - DreamLeague Eastern Europe Closed Qualifier Playoffs,1776157200,3,Nemiga Gaming,BetBoom Team,0,146093.1726299999,0.105,0.185,0.195,0.6
+375554,Dota 2: Team Nemesis vs REKONIX (BO3) - DreamLeague Southeast Asia Closed Qualifier Playoffs,1776139200,3,Team Nemesis,REKONIX,0,1753514.4495749986,0.555,0.555,0.565,0.505
+375552,Dota 2: South America Rejects vs Heroic (BO3) - DreamLeague South America Closed Qualifier Playoffs,1776128400,3,South America Rejects,Heroic,0,496413.23202200065,0.3,0.37,0.51,0.515
+372649,Dota 2: L1ga Team vs Nemiga Gaming (BO3) - DreamLeague Eastern Europe Closed Qualifier Playoffs,1776099600,3,L1ga Team,Nemiga Gaming,1,37315.01323600002,0.725,0.68,0.715,0.66
+372483,Dota 2: Vici Gaming vs Team Resilience (BO3) - DreamLeague China Closed Qualifier Playoffs,1776081600,3,Vici Gaming,Team Resilience,1,26884.018598000013,0.795,0.705,0.75,0.69
+371475,Dota 2: Rune Eaters vs BetBoom Team (BO3) - DreamLeague Eastern Europe Closed Qualifier Playoffs,1776070800,3,Rune Eaters,BetBoom Team,0,5608.659936000001,0.08,0.17,0.155,0.37
+374021,Dota 2: OG vs REKONIX (BO3) - DreamLeague Southeast Asia Closed Qualifier Playoffs,1776067200,3,OG,REKONIX,0,70625.79763099998,0.715,0.635,,
+356009,Dota 2: Team Lynx vs Yellow Submarine (BO3) - European Pro League Group A,1776016800,3,Team Lynx,Yellow Submarine,0,12008.335899000005,0.505,0.52,0.475,0.49
+371243,Dota 2: Team Liquid vs Natus Vincere (BO3) - DreamLeague Western Europe Closed Qualifier Playoffs,1776016800,3,Team Liquid,Natus Vincere,0,387937.9329500002,0.59,0.56,,
+368876,Dota 2: Natus Vincere vs Nigma Galaxy (BO3) - DreamLeague Western Europe Closed Qualifier Playoffs,1775988000,3,Natus Vincere,Nigma Galaxy,1,307910.3107470007,0.54,0.54,0.51,0.485
+368914,Dota 2: L1ga Team vs Rune Eaters (BO3) - DreamLeague Eastern Europe Closed Qualifier Playoffs,1775984400,3,L1ga Team,Rune Eaters,1,292990.12497599976,0.745,0.69,0.72,0.515
+369088,Dota 2: REKONIX vs Team Nemesis (BO3) - DreamLeague Southeast Asia Closed Qualifier Playoffs,1775980800,3,REKONIX,Team Nemesis,0,96386.95238299992,0.455,0.475,0.43,0.46
+369085,Dota 2: OG vs GLYPH (BO3) - DreamLeague Southeast Asia Closed Qualifier Playoffs,1775966400,3,OG,GLYPH,1,24983.721627000006,0.73,0.685,,
+351419,Dota 2: Nemiga Gaming vs Yellow Submarine (BO3) - European Pro League Group A,1775913300,3,Nemiga Gaming,Yellow Submarine,0,31612.551041000002,0.195,0.265,0.26,0.335
+367566,Dota 2: PARIVISION vs Nigma Galaxy (BO5) - PREMIER SERIES Playoffs,1775912400,5,PARIVISION,Nigma Galaxy,1,131471.44117099995,0.855,0.725,,
+364325,Dota 2: GLYPH vs PlayTime (BO3) - DreamLeague Southeast Asia Open Qualifier 2 Playoffs,1775895000,3,GLYPH,PlayTime,1,36990.076653000004,0.74,0.71,0.69,0.355
+364769,Dota 2: GamerLegion vs Nigma Galaxy (BO3) - PREMIER SERIES Playoffs,1775844900,3,GamerLegion,Nigma Galaxy,0,676749.1414890004,0.525,0.52,,
+362106,Dota 2: L1ga Team vs GamerLegion (BO3) - PREMIER SERIES Playoffs,1775825100,3,L1ga Team,GamerLegion,0,258327.90664499972,0.385,0.395,0.385,0.435
+361584,Dota 2: Nigma Galaxy vs Team Liquid (BO3) - PREMIER SERIES Playoffs,1775811600,3,Nigma Galaxy,Team Liquid,1,339896.77473000006,0.245,0.305,0.245,0.33
+358859,Dota 2: Team Liquid vs Heroic (BO3) - PREMIER SERIES Playoffs,1775745000,3,Team Liquid,Heroic,1,158657.65603500014,0.6,0.565,0.635,0.59
+357681,Dota 2: PARIVISION vs Nigma Galaxy (BO3) - PREMIER SERIES Playoffs,1775735100,3,PARIVISION,Nigma Galaxy,1,45096.996697999995,0.835,0.725,0.82,0.735
+357704,Dota 2: PlayTime vs Team Nemesis (BO3) - DreamLeague Southeast Asia Open Qualifier 1 Playoffs,1775722800,3,PlayTime,Team Nemesis,0,2837.0124459999997,0.28,0.33,0.425,0.52
+357680,Dota 2: GamerLegion vs Team Spirit (BO3) - PREMIER SERIES Playoffs,1775721600,3,GamerLegion,Team Spirit,1,685247.2537499998,0.325,0.35,0.275,0.355
+355365,Dota 2: Team Liquid vs L1ga Team (BO3) - PREMIER SERIES Playoffs,1775660400,3,Team Liquid,L1ga Team,0,445022.66321300017,0.885,0.805,0.885,0.81
+354676,Dota 2: Team Spirit vs Nigma Galaxy (BO3) - PREMIER SERIES Playoffs,1775646000,3,Team Spirit,Nigma Galaxy,0,200738.10126599987,0.835,0.765,0.84,0.73
+353462,Dota 2: PARIVISION vs GamerLegion (BO3) - PREMIER SERIES Playoffs,1775635200,3,PARIVISION,GamerLegion,1,41378.83122800003,0.795,0.745,0.815,0.725
+351117,Dota 2: Nigma Galaxy vs L1ga Team (BO3) - PREMIER SERIES Group B,1775575800,3,Nigma Galaxy,L1ga Team,1,64259.16691699997,0.585,0.55,0.59,0.545
+347682,Dota 2: GamerLegion vs Yellow Submarine (BO3) - PREMIER SERIES Group A,1775505600,3,GamerLegion,Yellow Submarine,1,59760.75842499998,0.52,0.55,0.585,0.76
+347680,Dota 2: Virtus.pro vs Nigma Galaxy (BO3) - PREMIER SERIES Group B,1775496600,3,Virtus.pro,Nigma Galaxy,0,73065.01094899989,0.575,0.56,0.565,0.53
+347657,Dota 2: L1ga Team vs  Pipsqueak+4 (BO3) - PREMIER SERIES Group B,1775458800,3,L1ga Team, Pipsqueak+4,1,139353.51760399996,0.625,0.595,0.595,0.57
+343383,Dota 2: Virtus.pro vs L1ga Team (BO3) - PREMIER SERIES Group B,1775415000,3,Virtus.pro,L1ga Team,0,69395.22478100001,0.605,0.58,0.65,0.61
+343381,Dota 2: Virtus.pro vs  Pipsqueak+4 (BO3) - PREMIER SERIES Group B,1775389800,3,Virtus.pro, Pipsqueak+4,1,114113.33507999989,0.755,0.705,0.685,0.66
+332810,Dota 2: Nigma Galaxy vs  Pipsqueak+4 (BO3) - PREMIER SERIES Group B,1775299800,3,Nigma Galaxy, Pipsqueak+4,0,72596.89530799996,0.635,0.595,0.625,0.605
+336998,Dota 2: Team Lynx vs Nemiga Gaming (BO3) - European Pro League Group A,1775232000,3,Team Lynx,Nemiga Gaming,1,33935.69961699998,0.69,0.555,0.72,0.67
+337141,Dota 2: PARIVISION vs Natus Vincere (BO3) - BLAST Slam Europe Closed Qualifier Playoffs,1775217600,3,PARIVISION,Natus Vincere,1,42344.82662000001,0.76,0.71,0.735,0.675
+336235,Dota 2: Team Nemesis vs GLYPH (BO3) - BLAST Slam Southeast Asia Closed Qualifier Playoffs,1775189400,3,Team Nemesis,GLYPH,0,119510.94282699995,0.64,0.57,0.575,0.555
+332699,Dota 2: Natus Vincere vs L1ga Team (BO3) - BLAST Slam Europe Closed Qualifier Playoffs,1775149200,3,Natus Vincere,L1ga Team,1,112332.80154999992,0.815,0.74,0.805,0.705
+333201,Dota 2: PARIVISION vs Virtus.pro (BO3) - BLAST Slam Europe Closed Qualifier Playoffs,1775139000,3,PARIVISION,Virtus.pro,1,31935.524613,0.83,0.735,0.82,0.71
+333200,Dota 2: Aurora vs Team Lynx (BO3) - BLAST Slam Europe Closed Qualifier Playoffs,1775116800,3,Aurora,Team Lynx,1,46521.38344099999,0.935,0.85,0.92,0.82
+332683,Dota 2: Team Nemesis vs PlayTime (BO3) - BLAST Slam Southeast Asia Closed Qualifier Playoffs,1775113200,3,Team Nemesis,PlayTime,1,16131.554456000003,0.71,0.655,0.715,0.645
+321762,Dota 2: Tundra Esports vs Team Yandex (BO5) - ESL One Birmingham Playoffs,1774797300,5,Tundra Esports,Team Yandex,1,1219249.1321349998,0.675,0.61,,
+319400,Dota 2: Team Yandex vs Xtreme Gaming (BO3) - ESL One Birmingham Playoffs,1774782000,3,Team Yandex,Xtreme Gaming,1,1938349.2895229952,0.615,0.59,0.595,0.57
+318040,Dota 2: Xtreme Gaming vs PARIVISION (BO3) - ESL One Birmingham Playoffs,1774724400,3,Xtreme Gaming,PARIVISION,1,1396422.553089998,0.335,0.37,,
+311274,Dota 2: Team Yandex vs Tundra Esports (BO3) - ESL One Birmingham Playoffs,1774711800,3,Team Yandex,Tundra Esports,0,740735.362356001,0.495,0.505,0.475,0.485
+315048,Dota 2: Aurora vs PARIVISION (BO3) - ESL One Birmingham Playoffs,1774699200,3,Aurora,PARIVISION,0,659168.1828029986,0.545,0.525,0.565,0.56
+314258,Dota 2: Team Spirit vs Xtreme Gaming (BO3) - ESL One Birmingham Playoffs,1774638600,3,Team Spirit,Xtreme Gaming,0,1134357.734767001,0.645,0.615,,
+308003,Dota 2: Team Falcons vs PARIVISION (BO3) - ESL One Birmingham Playoffs,1774627500,3,Team Falcons,PARIVISION,0,675981.8251699992,0.545,0.545,0.575,0.55
+307105,Dota 2: Aurora vs Tundra Esports (BO3) - ESL One Birmingham Playoffs,1774541400,3,Aurora,Tundra Esports,0,1124090.8164409993,0.495,0.495,0.515,0.51
+307830,Dota 2: Team Yandex vs Team Spirit (BO3) - ESL One Birmingham Playoffs,1774526400,3,Team Yandex,Team Spirit,1,1060274.463631997,0.565,0.535,0.565,0.54
+302069,Dota 2: Team Lynx vs Rune Eaters (BO3) - European Pro League Playoffs,1774346400,3,Team Lynx,Rune Eaters,1,0.0,0.555,0.565,,
+291012,Dota 2: Yellow Submarine vs Rune Eaters (BO3) - PREMIER SERIES Play-In Group A,1774102500,3,Yellow Submarine,Rune Eaters,1,0.0,0.565,0.5,0.45,0.465
+291014,Dota 2: L1ga Team vs  Pipsqueak+4 (BO3) - PREMIER SERIES Play-In Group B,1774100700,3,L1ga Team, Pipsqueak+4,1,0.0,0.54,0.525,0.6,0.575
+284035,Dota 2:  Pipsqueak+4 vs Nemiga Gaming (BO3) - PREMIER SERIES Play-In Group B,1773928800,3, Pipsqueak+4,Nemiga Gaming,1,0.0,0.675,0.505,0.51,0.51
+274255,Dota 2: L1ga Team vs Nemiga Gaming (BO3) - PREMIER SERIES Play-In Group B,1773648000,3,L1ga Team,Nemiga Gaming,0,0.0,0.795,0.67,0.795,0.71
+272856,Dota 2: Team Yandex vs Team Liquid (BO5) - PGL Wallachia Playoffs,1773586800,5,Team Yandex,Team Liquid,1,0.0,0.525,0.525,,
+270415,Dota 2: BetBoom Team vs Team Liquid (BO3) - PGL Wallachia Playoffs,1773565200,3,BetBoom Team,Team Liquid,0,0.0,0.375,0.405,0.375,0.385
+269457,Dota 2: Team Liquid vs Team Spirit (BO3) - PGL Wallachia Playoffs,1773507600,3,Team Liquid,Team Spirit,1,0.0,0.485,0.455,,
+266616,Dota 2: BetBoom Team vs Team Yandex (BO3) - PGL Wallachia Playoffs,1773496800,3,BetBoom Team,Team Yandex,0,0.0,0.515,0.51,0.465,0.48
+266613,Dota 2: Heroic vs Team Liquid (BO3) - PGL Wallachia Playoffs,1773484200,3,Heroic,Team Liquid,0,0.0,0.325,0.385,0.365,0.415
+266608,Dota 2: Tundra Esports vs Team Spirit (BO3) - PGL Wallachia Playoffs,1773475200,3,Tundra Esports,Team Spirit,0,0.0,0.41,0.43,0.415,0.44
+263799,Dota 2: Team Yandex vs Team Liquid (BO3) - PGL Wallachia Playoffs,1773426600,3,Team Yandex,Team Liquid,1,0.0,0.305,0.355,0.325,0.385
+263112,Dota 2: BetBoom Team vs Team Spirit (BO3) - PGL Wallachia Playoffs,1773414000,3,BetBoom Team,Team Spirit,1,0.0,0.435,0.46,0.405,0.44
+263798,Dota 2: Aurora vs Tundra Esports (BO3) - PGL Wallachia Playoffs,1773401880,3,Aurora,Tundra Esports,0,0.0,0.435,0.445,0.425,0.445
+263110,Dota 2: Heroic vs Vici Gaming (BO3) - PGL Wallachia Playoffs,1773388800,3,Heroic,Vici Gaming,1,0.0,0.595,0.585,0.595,0.575
+261520,Dota 2: Team Liquid vs Tundra Esports (BO3) - PGL Wallachia Playoffs,1773334800,3,Team Liquid,Tundra Esports,1,0.0,0.655,0.63,0.655,0.595
+261519,Dota 2: Aurora vs Team Yandex (BO3) - PGL Wallachia Playoffs,1773321000,3,Aurora,Team Yandex,0,0.0,0.495,0.5,0.545,0.525
+261518,Dota 2: Team Spirit vs Vici Gaming (BO3) - PGL Wallachia Playoffs,1773311100,3,Team Spirit,Vici Gaming,1,0.0,0.725,0.64,0.705,0.63
+261517,Dota 2: Heroic vs BetBoom Team (BO3) - PGL Wallachia Playoffs,1773302400,3,Heroic,BetBoom Team,0,0.0,0.425,0.445,0.435,0.475
+259441,Dota 2: PARIVISION vs Tundra Esports (BO3) - PGL Wallachia Group Stage,1773236400,3,PARIVISION,Tundra Esports,0,0.0,0.515,0.52,0.465,0.47
+259440,Dota 2: Natus Vincere vs BetBoom Team (BO3) - PGL Wallachia Group Stage,1773228000,3,Natus Vincere,BetBoom Team,0,0.0,0.385,0.42,0.385,0.425
+259434,Dota 2: Xtreme Gaming vs Vici Gaming (BO3) - PGL Wallachia Group Stage,1773216000,3,Xtreme Gaming,Vici Gaming,0,0.0,0.69,0.63,0.665,0.615
+257527,Dota 2: Heroic vs Natus Vincere (BO3) - PGL Wallachia Group Stage,1773154800,3,Heroic,Natus Vincere,1,0.0,0.535,0.525,0.505,0.5
+257528,Dota 2: Tundra Esports vs OG (BO3) - PGL Wallachia Group Stage,1773149400,3,Tundra Esports,OG,1,380633.839446,0.645,0.61,0.655,0.62
+257522,Dota 2: Xtreme Gaming vs Aurora (BO3) - PGL Wallachia Group Stage,1773143700,3,Xtreme Gaming,Aurora,0,0.0,0.475,0.505,0.445,0.47
+257525,Dota 2: Vici Gaming vs Team Falcons (BO3) - PGL Wallachia Group Stage,1773137400,3,Vici Gaming,Team Falcons,1,0.0,0.365,0.385,0.355,0.385
+257513,Dota 2: PARIVISION vs Team Yandex (BO3) - PGL Wallachia Group Stage,1773129600,3,PARIVISION,Team Yandex,0,0.0,0.57,0.555,0.555,0.555
+257518,Dota 2: BetBoom Team vs Yellow Submarine (BO3) - PGL Wallachia Group Stage,1773129600,3,BetBoom Team,Yellow Submarine,1,0.0,0.825,0.75,0.835,0.74
+254824,Dota 2: Team Spirit vs Heroic (BO3) - PGL Wallachia Group Stage,1773078300,3,Team Spirit,Heroic,1,0.0,0.615,0.575,0.605,0.535
+254821,Dota 2: Team Liquid vs PARIVISION (BO3) - PGL Wallachia Group Stage,1773068400,3,Team Liquid,PARIVISION,1,0.0,0.61,0.57,0.615,0.56
+254822,Dota 2: Yellow Submarine vs Team Nemesis (BO3) - PGL Wallachia Group Stage,1773064800,3,Yellow Submarine,Team Nemesis,1,0.0,0.375,0.425,0.365,0.44
+254818,Dota 2: Natus Vincere vs Vici Gaming (BO3) - PGL Wallachia Group Stage,1773054000,3,Natus Vincere,Vici Gaming,1,0.0,0.645,0.6,0.635,0.605
+254820,Dota 2: Team Yandex vs Team Falcons (BO3) - PGL Wallachia Group Stage,1773054000,3,Team Yandex,Team Falcons,1,441477.1249459998,0.375,0.405,0.385,0.415
+254816,Dota 2: Aurora vs Tundra Esports (BO3) - PGL Wallachia Group Stage,1773043200,3,Aurora,Tundra Esports,1,0.0,0.405,0.435,0.425,0.455
+254817,Dota 2: Xtreme Gaming vs BetBoom Team (BO3) - PGL Wallachia Group Stage,1773043200,3,Xtreme Gaming,BetBoom Team,1,0.0,0.44,0.465,0.435,0.44
+252925,Dota 2: Team Falcons vs Team Spirit (BO3) - PGL Wallachia Group Stage,1772990100,3,Team Falcons,Team Spirit,0,0.0,0.495,0.495,0.515,0.535
+252921,Dota 2: Tundra Esports vs Yellow Submarine (BO3) - PGL Wallachia Group Stage,1772983200,3,Tundra Esports,Yellow Submarine,1,0.0,0.865,0.79,0.865,0.785
+252915,Dota 2: PARIVISION vs Natus Vincere (BO3) - PGL Wallachia Group Stage,1772979600,3,PARIVISION,Natus Vincere,1,0.0,0.615,0.575,0.56,0.55
+252911,Dota 2: OG vs BetBoom Team (BO3) - PGL Wallachia Group Stage,1772973000,3,OG,BetBoom Team,0,0.0,0.415,0.42,0.44,0.445
+252905,Dota 2: Aurora vs Heroic (BO3) - PGL Wallachia Group Stage,1772966100,3,Aurora,Heroic,0,0.0,0.585,0.555,0.61,0.575
+252893,Dota 2: Team Liquid vs Vici Gaming (BO3) - PGL Wallachia Group Stage,1772956800,3,Team Liquid,Vici Gaming,1,0.0,0.795,0.7,0.77,0.7
+252900,Dota 2: Xtreme Gaming vs Team Nemesis (BO3) - PGL Wallachia Group Stage,1772956800,3,Xtreme Gaming,Team Nemesis,1,0.0,0.775,0.69,0.75,0.665
+246349,Dota 2: Tundra Esports vs Natus Vincere (BO3) - PGL Wallachia Group Stage,1772908800,3,Tundra Esports,Natus Vincere,0,0.0,0.675,0.64,0.665,0.625
+246350,Dota 2: Team Yandex vs Heroic (BO3) - PGL Wallachia Group Stage,1772897400,3,Team Yandex,Heroic,0,0.0,0.585,0.53,0.585,0.585
+246346,Dota 2: Team Liquid vs BetBoom Team (BO3) - PGL Wallachia Group Stage,1772897100,3,Team Liquid,BetBoom Team,1,0.0,0.655,0.63,0.615,0.59
+246348,Dota 2: Team Falcons vs Team Nemesis (BO3) - PGL Wallachia Group Stage,1772889000,3,Team Falcons,Team Nemesis,1,0.0,0.765,0.705,0.745,0.67
+246342,Dota 2: Xtreme Gaming vs Team Spirit (BO3) - PGL Wallachia Group Stage,1772883600,3,Xtreme Gaming,Team Spirit,0,0.0,0.485,0.485,0.475,0.47
+246338,Dota 2: OG vs Vici Gaming (BO3) - PGL Wallachia Group Stage,1772870400,3,OG,Vici Gaming,0,0.0,0.645,0.615,0.645,0.605
+246340,Dota 2: PARIVISION vs Yellow Submarine (BO3) - PGL Wallachia Group Stage,1772870400,3,PARIVISION,Yellow Submarine,1,0.0,0.885,0.815,0.885,0.78
+239243,Dota 2: Tundra Esports vs Aurora (BO5) - DreamLeague Playoffs,1772377200,5,Tundra Esports,Aurora,1,205293.981765,0.595,0.565,,
+237603,Dota 2: Team Liquid vs Aurora (BO3) - DreamLeague Playoffs,1772366400,3,Team Liquid,Aurora,0,249055.095138,0.615,0.585,0.615,0.59
+235022,Dota 2: Team Liquid vs Tundra Esports (BO3) - DreamLeague Playoffs,1772300400,3,Team Liquid,Tundra Esports,0,295639.981109,0.605,0.575,0.585,0.585
+235019,Dota 2: Aurora vs Xtreme Gaming (BO3) - DreamLeague Playoffs,1772287200,3,Aurora,Xtreme Gaming,1,437334.791138,0.595,0.565,0.585,0.565
+234657,Dota 2: Team Lynx vs Yellow Submarine (BO3) - EPL Championship Playoffs,1772208000,3,Team Lynx,Yellow Submarine,0,4375.531456,0.5,0.5,,
+233052,Dota 2: Xtreme Gaming vs Team Falcons (BO3) - DreamLeague Stage 2,1772201700,3,Xtreme Gaming,Team Falcons,0,982722.308262,0.65,0.625,0.595,0.555
+233049,Dota 2: Tundra Esports vs Team Liquid (BO3) - DreamLeague Stage 2,1772188200,3,Tundra Esports,Team Liquid,0,727105.344372,0.455,0.47,0.475,0.465
+233051,Dota 2: Aurora vs BetBoom Team (BO3) - DreamLeague Stage 2,1772188200,3,Aurora,BetBoom Team,1,298906.843303,0.655,0.61,0.695,0.64
+230934,Dota 2: PARIVISION vs Team Falcons (BO3) - DreamLeague Stage 2,1772142900,3,PARIVISION,Team Falcons,1,429751.205442,0.505,0.5,0.515,0.525
+230932,Dota 2: Aurora vs Xtreme Gaming (BO3) - DreamLeague Stage 2,1772128800,3,Aurora,Xtreme Gaming,0,787590.612069,0.635,0.595,0.685,0.63
+230928,Dota 2: Tundra Esports vs BetBoom Team (BO3) - DreamLeague Stage 2,1772101800,3,Tundra Esports,BetBoom Team,1,301350.062144,0.725,0.66,0.735,0.67
+228717,Dota 2: Team Falcons vs Tundra Esports (BO3) - DreamLeague Stage 2,1772044200,3,Team Falcons,Tundra Esports,0,437279.942787,0.275,0.345,0.285,0.35
+229021,Dota 2: Rune Eaters vs Yellow Submarine (BO3) - EPL Championship Playoffs,1772039700,3,Rune Eaters,Yellow Submarine,0,2498.125105,0.465,0.49,0.5,0.5
+228713,Dota 2: Team Liquid vs PARIVISION (BO3) - DreamLeague Stage 2,1772029800,3,Team Liquid,PARIVISION,1,775391.731839,0.75,0.675,0.715,0.665
+228707,Dota 2: BetBoom Team vs Xtreme Gaming (BO3) - DreamLeague Stage 2,1772015400,3,BetBoom Team,Xtreme Gaming,0,482957.887619,0.46,0.465,0.435,0.445
+226401,Dota 2: Aurora vs Team Liquid (BO3) - DreamLeague Stage 2,1771962300,3,Aurora,Team Liquid,0,525120.721966,0.47,0.485,0.495,0.495
+226399,Dota 2: BetBoom Team vs PARIVISION (BO3) - DreamLeague Stage 2,1771939800,3,BetBoom Team,PARIVISION,1,385540.594979,0.415,0.445,0.385,0.42
+226398,Dota 2: Xtreme Gaming vs Tundra Esports (BO3) - DreamLeague Stage 2,1771929000,3,Xtreme Gaming,Tundra Esports,0,149262.864641,0.315,0.38,0.33,0.38
+224454,Dota 2: Team Liquid vs Team Falcons (BO3) - DreamLeague Stage 2,1771878300,3,Team Liquid,Team Falcons,1,526337.382703,0.655,0.605,0.575,0.55
+224453,Dota 2: Aurora vs Tundra Esports (BO3) - DreamLeague Stage 2,1771864200,3,Aurora,Tundra Esports,1,971601.226421,0.585,0.555,0.575,0.57
+225153,Dota 2: Rune Eaters vs Team Lynx (BO3) - EPL Championship Playoffs,1771863300,3,Rune Eaters,Team Lynx,0,1935.656398,0.355,0.505,0.51,0.495
+224452,Dota 2: PARIVISION vs Xtreme Gaming (BO3) - DreamLeague Stage 2,1771853400,3,PARIVISION,Xtreme Gaming,0,429475.232476,0.635,0.6,0.665,0.615
+221908,Dota 2: Aurora vs Team Falcons (BO3) - DreamLeague Stage 2,1771788600,3,Aurora,Team Falcons,1,159048.541782,0.515,0.52,0.495,0.505
+221907,Dota 2: BetBoom Team vs Team Liquid (BO3) - DreamLeague Stage 2,1771777800,3,BetBoom Team,Team Liquid,0,55685.739138,0.32,0.375,0.355,0.395
+221904,Dota 2: Tundra Esports vs PARIVISION (BO3) - DreamLeague Stage 2,1771767000,3,Tundra Esports,PARIVISION,1,94526.574986,0.515,0.515,0.505,0.485
+219817,Dota 2: Team Falcons vs BetBoom Team (BO3) - DreamLeague Stage 2,1771704000,3,Team Falcons,BetBoom Team,1,120346.154829,0.65,0.58,0.665,0.625
+219611,Dota 2: Aurora vs PARIVISION (BO3) - DreamLeague Stage 2,1771693800,3,Aurora,PARIVISION,1,107061.28074,0.5,0.495,0.505,0.52
+219604,Dota 2: Team Liquid vs Xtreme Gaming (BO3) - DreamLeague Stage 2,1771669800,3,Team Liquid,Xtreme Gaming,1,65597.268572,0.685,0.635,0.685,0.7
+209644,Dota 2: Team Liquid vs Natus Vincere (BO5) - BLAST Slam Playoffs,1771169400,5,Team Liquid,Natus Vincere,1,321792.992117,0.745,0.66,0.735,0.64
+208462,Dota 2: Team Yandex vs Natus Vincere (BO5) - BLAST Slam Playoffs,1771089600,5,Team Yandex,Natus Vincere,0,520641.753336,0.655,0.605,0.615,0.555
+208073,Dota 2: OG vs Team Liquid (BO5) - BLAST Slam Playoffs,1771074000,5,OG,Team Liquid,0,118809.343702,0.42,0.45,0.43,0.445
+202965,Dota 2: Team Yandex vs Heroic (BO5) - BLAST Slam Playoffs,1771010700,5,Team Yandex,Heroic,1,635617.810308,0.705,0.61,0.725,0.615
+202963,Dota 2: Team Falcons vs Team Liquid (BO5) - BLAST Slam Playoffs,1770987600,5,Team Falcons,Team Liquid,0,887638.113425,0.615,0.575,0.665,0.565
+206660,Dota 2: Aurora vs Nigma Galaxy (BO5) - DreamLeague Division 2 Playoffs,1770918300,5,Aurora,Nigma Galaxy,1,20982.998849,0.85,0.71,,
+203844,Dota 2: Aurora vs Nigma Galaxy (BO3) - DreamLeague Division 2 Playoffs,1770836400,3,Aurora,Nigma Galaxy,1,43782.380535,0.69,0.7,0.705,0.675
+200700,Dota 2: Team Liquid vs GamerLegion (BO3) - BLAST Slam Play-In,1770569100,3,Team Liquid,GamerLegion,1,88730.904995,0.755,0.685,0.77,0.66
+200489,Dota 2: Tundra Esports vs Heroic (BO3) - BLAST Slam Play-In,1770559200,3,Tundra Esports,Heroic,0,107219.793344,0.77,0.655,0.765,0.655
+199801,Dota 2: Team Falcons vs Xtreme Gaming (BO3) - BLAST Slam Play-In,1770482100,3,Team Falcons,Xtreme Gaming,1,86593.345975,0.635,0.58,0.67,0.615
+200747,Dota 2: Nigma Galaxy vs Virtus.pro (BO3) - DreamLeague Division 2 Group Stage,1770478200,3,Nigma Galaxy,Virtus.pro,1,14557.381885,0.535,0.535,0.5,0.525
+199803,Dota 2: Team Yandex vs Team Spirit (BO3) - BLAST Slam Play-In,1770472800,3,Team Yandex,Team Spirit,1,272270.74445,0.535,0.525,0.54,0.535
+200746,Dota 2: Aurora vs Virtus.pro (BO3) - DreamLeague Division 2 Group Stage,1770465600,3,Aurora,Virtus.pro,1,43709.648094,0.765,0.695,0.755,0.67
+199787,Dota 2: Heroic vs REKONIX (BO3) - BLAST Slam Play-In,1770386400,3,Heroic,REKONIX,1,89826.145442,0.785,0.69,0.765,0.69
+198662,Dota 2: Nigma Galaxy vs Aurora (BO3) - DreamLeague Division 2 Group Stage,1770318000,3,Nigma Galaxy,Aurora,0,21448.976113,0.215,0.56,0.2,0.265
+195431,Dota 2: Aurora vs Team Spirit (BO5) - FISSURE Universe Episode 8 Playoffs,1769963400,5,Aurora,Team Spirit,1,131873.815885,0.44,0.45,,
+194909,Dota 2: Team Spirit vs Team Yandex (BO3) - FISSURE Universe Episode 8 Playoffs,1769947200,3,Team Spirit,Team Yandex,1,61585.80335,0.435,0.46,0.44,0.46
+194631,Dota 2: Team Yandex vs Team Liquid (BO3) - FISSURE Universe Episode 8 Playoffs,1769888700,3,Team Yandex,Team Liquid,1,26541.981206,0.575,0.565,,
+193807,Dota 2: Team Spirit vs Aurora (BO3) - FISSURE Universe Episode 8 Playoffs,1769875200,3,Team Spirit,Aurora,0,61451.69328,0.63,0.595,0.63,0.565
+194058,Dota 2: Team Liquid vs BetBoom Team (BO3) - FISSURE Universe Episode 8 Playoffs,1769862600,3,Team Liquid,BetBoom Team,1,93326.524567,0.48,0.49,0.485,0.485
+193783,Dota 2: Xtreme Gaming vs Vici Gaming (BO3) - ESL Challenger China Playoffs,1769845800,3,Xtreme Gaming,Vici Gaming,1,40937.032997,0.64,0.585,0.63,0.515
+192902,Dota 2: Team Yandex vs Aurora (BO3) - FISSURE Universe Episode 8 Playoffs,1769788800,3,Team Yandex,Aurora,0,30481.660548,0.685,0.605,0.64,0.605
+193274,Dota 2: Team Liquid vs Team Spirit (BO3) - FISSURE Universe Episode 8 Playoffs,1769788800,3,Team Liquid,Team Spirit,0,72253.000526,0.35,0.425,,
+191841,Dota 2: Team Spirit vs strongboys (BO3) - FISSURE Universe Episode 8 Playoffs,1769763600,3,Team Spirit,strongboys,1,24154.110724,0.915,0.8,0.945,0.9
+192946,Dota 2: Peru Rejects vs Heroic (BO5) - PGL Wallachia: Americas Closed Qualifier Playoffs,1769732400,5,Peru Rejects,Heroic,0,9052.662379,0.615,0.585,,
+192198,Dota 2: GamerLegion vs Heroic (BO3) - PGL Wallachia: Americas Closed Qualifier Playoffs,1769720400,3,GamerLegion,Heroic,0,14162.573283,0.485,0.71,0.43,0.5
+191843,Dota 2: BetBoom Team vs Aurora (BO3) - FISSURE Universe Episode 8 Playoffs,1769702400,3,BetBoom Team,Aurora,0,65675.23062,0.71,0.645,0.675,0.635
+192069,Dota 2: strongboys vs  Pipsqueak+4 (BO3) - PGL Wallachia: Western Europe Closed Qualifier Playoffs,1769688000,3,strongboys, Pipsqueak+4,0,4423.349912,0.39,0.425,0.345,0.5
+192228,Dota 2: Vici Gaming vs Team Nemesis (BO5) - PGL Wallachia: Asia Closed Qualifier Playoffs,1769670000,5,Vici Gaming,Team Nemesis,0,56709.040404,0.635,0.5,,
+191761,Dota 2: Team Nemesis vs PlayTime (BO3) - PGL Wallachia: Asia Closed Qualifier Playoffs,1769659800,3,Team Nemesis,PlayTime,1,9507.637014,0.555,0.545,,
+191090,Dota 2: GamerLegion vs Peru Rejects (BO3) - PGL Wallachia: Americas Closed Qualifier Playoffs,1769636100,3,GamerLegion,Peru Rejects,0,14423.658622,0.335,0.39,0.34,0.5
+191284,Dota 2: Nigma Galaxy vs  Pipsqueak+4 (BO3) - PGL Wallachia: Western Europe Closed Qualifier Playoffs,1769634000,3,Nigma Galaxy, Pipsqueak+4,0,7559.622528,0.0025,0.0005,,
+190496,Dota 2:  Pipsqueak+4 vs Aurora (BO3) - FISSURE Universe Episode 8 Play-In Playoffs,1769616000,3, Pipsqueak+4,Aurora,0,78218.468161,0.565,0.9995,0.24,0.28
+190845,Dota 2: strongboys vs Yellow Submarine (BO3) - PGL Wallachia: Western Europe Closed Qualifier Playoffs,1769612400,3,strongboys,Yellow Submarine,0,5858.525515,0.54,0.51,0.42,0.45
+190597,Dota 2: Virtus.pro vs Nigma Galaxy (BO3) - PGL Wallachia: Western Europe Closed Qualifier Playoffs,1769601600,3,Virtus.pro,Nigma Galaxy,0,23723.587722,0.28,0.9995,0.54,0.515
+191053,Dota 2: REKONIX vs PlayTime (BO3) - PGL Wallachia: Asia Closed Qualifier Playoffs,1769598000,3,REKONIX,PlayTime,0,8971.313513,0.565,0.5,,
+190493,Dota 2: Team Nemesis vs Vici Gaming (BO3) - PGL Wallachia: Asia Closed Qualifier Playoffs,1769587200,3,Team Nemesis,Vici Gaming,0,34358.247847,0.37,0.5,0.36,0.385
+189907,Dota 2: Heroic vs GamerLegion (BO3) - PGL Wallachia: Americas Closed Qualifier Playoffs,1769558400,3,Heroic,GamerLegion,0,22609.982858,0.375,0.275,0.555,0.5
+189800,Dota 2: Yellow Submarine vs Virtus.pro (BO3) - PGL Wallachia: Western Europe Closed Qualifier Playoffs,1769536800,3,Yellow Submarine,Virtus.pro,1,4403.780781,0.895,0.9995,0.31,0.25
+189372,Dota 2: Vici Gaming vs REKONIX (BO3) - PGL Wallachia: Asia Closed Qualifier Playoffs,1769533200,3,Vici Gaming,REKONIX,1,33354.165105,0.9995,0.0005,0.64,0.325
+189778,Dota 2:  Pipsqueak+4 vs strongboys (BO3) - PGL Wallachia: Western Europe Closed Qualifier Playoffs,1769526000,3, Pipsqueak+4,strongboys,0,9044.917207,0.595,0.565,0.57,0.55
+188953,Dota 2: Rune Eaters vs strongboys (BO3) - FISSURE Universe Episode 8 Play-In Group D,1769443200,3,Rune Eaters,strongboys,0,23497.541969,0.555,0.565,0.59,0.56
+186333,Dota 2: Nemiga Gaming vs L1ga Team (BO3) - PGL Wallachia: Eastern Europe Closed Qualifier Playoffs,1769436000,3,Nemiga Gaming,L1ga Team,0,19889.311838,0.235,0.32,0.305,0.335
+185334,Dota 2: Nigma Galaxy vs strongboys (BO3) - PGL Wallachia: Western Europe Closed Qualifier Playoffs,1769428800,3,Nigma Galaxy,strongboys,0,34358.955215,0.96,0.94,0.815,0.745
+186567,Dota 2: Vici Gaming vs PlayTime (BO3) - PGL Wallachia: Asia Closed Qualifier Playoffs,1769414400,3,Vici Gaming,PlayTime,1,32477.413175,0.695,0.605,0.665,0.62
+186456,Dota 2: strongboys vs Nemiga Gaming (BO3) - FISSURE Universe Episode 8 Play-In Group D,1769369400,3,strongboys,Nemiga Gaming,1,15534.74549,0.57,0.565,0.575,0.565
+186452,Dota 2: Aurora vs Rune Eaters (BO3) - FISSURE Universe Episode 8 Play-In Group D,1769356800,3,Aurora,Rune Eaters,1,13293.077216,0.84,0.745,0.82,0.64
+185889,Dota 2: Rune Eaters vs Nemiga Gaming (BO3) - FISSURE Universe Episode 8 Play-In Group D,1769283000,3,Rune Eaters,Nemiga Gaming,1,3639.437536,0.805,0.725,,
+176570,Dota 2: Aurora vs strongboys (BO3) - FISSURE Universe Episode 8 Play-In Group D,1769270400,3,Aurora,strongboys,1,9034.455274,0.925,0.85,0.91,0.82
+181983,Dota 2:  Pipsqueak+4 vs L1ga Team (BO3) - FISSURE Universe Episode 8 Play-In Group B,1769184000,3, Pipsqueak+4,L1ga Team,1,10619.266024,0.9995,0.9995,0.75,0.73
+179787,Dota 2: Nigma Galaxy vs  Pipsqueak+4 (BO3) - FISSURE Universe Episode 8 Play-In Group B,1769097600,3,Nigma Galaxy, Pipsqueak+4,1,15337.454611,0.645,0.595,0.67,0.605
+177354,Dota 2: Perú Rejects vs Heroic (BO5) - ESL One Birmingham: South America Closed Qualifier Playoffs,1768942800,5,Perú Rejects,Heroic,1,16233.280876,0.55,0.51,,
+176605,Dota 2: Natus Vincere vs Nigma Galaxy (BO3) - ESL One Birmingham: Western Europe Closed Qualifier Playoffs,1768921200,3,Natus Vincere,Nigma Galaxy,0,220838.214207,0.745,0.645,,
+173295,Dota 2: Team Liquid vs Virtus.pro (BO3) - ESL One Birmingham: Western Europe Closed Qualifier Playoffs,1768849200,3,Team Liquid,Virtus.pro,0,73048.136515,0.645,0.6,0.7,0.65
+173583,Dota 2: Nigma Galaxy vs  Pipsqueak+4 (BO3) - ESL One Birmingham: Western Europe Closed Qualifier Playoffs,1768834800,3,Nigma Galaxy, Pipsqueak+4,1,88493.884315,0.605,0.57,0.69,0.65
+173024,Dota 2: Rottweilas Latam vs GamerLegion (BO5) - ESL One Birmingham: North America Closed Qualifier Playoffs,1768770000,5,Rottweilas Latam,GamerLegion,0,4130.103188,0.165,0.51,,
+172783,Dota 2: Team Falcons vs Natus Vincere (BO3) - ESL One Birmingham: Western Europe Closed Qualifier Playoffs,1768762800,3,Team Falcons,Natus Vincere,1,10575.581311,0.695,0.635,,
+164151,Dota 2: Team Liquid vs Nigma Galaxy (BO3) - ESL One Birmingham: Western Europe Closed Qualifier Playoffs,1768748400,3,Team Liquid,Nigma Galaxy,1,27092.081078,0.86,0.805,0.87,0.805
+164155,Dota 2: Virtus.pro vs  Pipsqueak+4 (BO3) - ESL One Birmingham: Western Europe Closed Qualifier Playoffs,1768748400,3,Virtus.pro, Pipsqueak+4,1,9027.827567,0.705,0.655,0.695,0.645
+170428,Dota 2: PlayTime vs REKONIX (BO3) - ESL One Birmingham: Southeast Asia Closed Qualifier Playoffs,1768708800,3,PlayTime,REKONIX,0,13431.164677,0.49,0.505,0.36,0.505
+169602,Dota 2: GamerLegion vs Rottweilas Latam (BO3) - ESL One Birmingham: North America Closed Qualifier Playoffs,1768669200,3,GamerLegion,Rottweilas Latam,0,637.955743,0.815,0.505,0.835,0.775
+166720,Dota 2: BetBoom Team vs L1ga Team (BO3) - ESL One Birmingham: Eastern Europe Closed Qualifier Playoffs,1768557600,3,BetBoom Team,L1ga Team,1,3226.44474,0.93,0.785,0.84,0.795
+158212,Dota 2: Perú Rejects vs Heroic (BO5),1768165200,5,Perú Rejects,Heroic,1,31558.56608,0.38,0.41,,
+158213,Dota 2: GamerLegion vs Rottweilas Latam (BO5),1768165200,5,GamerLegion,Rottweilas Latam,1,1863.773066,0.5,0.495,,
+155641,Dota 2: Team Falcons vs Virtus.pro (BO3),1768143600,3,Team Falcons,Virtus.pro,1,76766.258897,0.84,0.795,0.84,0.755
+157240,Dota 2: BetBoom Team vs Aurora (BO5),1768140000,5,BetBoom Team,Aurora,1,68920.091931,0.805,0.735,,
+156020,Dota 2: Rune Eaters vs Aurora (BO3),1768125600,3,Rune Eaters,Aurora,0,45644.512262,0.29,0.345,0.27,0.36
+155591,Dota 2: Kukuys vs Team Nemesis (BO3),1768104000,3,Kukuys,Team Nemesis,0,80269.620929,0.425,0.39,0.465,0.475
+154041,Dota 2: BetBoom Team vs Rune Eaters (BO3),1768068000,3,BetBoom Team,Rune Eaters,1,31478.623064,0.88,0.83,0.87,0.77
+154858,Dota 2: GamerLegion vs Rottweilas Latam (BO3),1768064400,3,GamerLegion,Rottweilas Latam,1,3228.82833,0.825,0.51,0.75,0.505
+155298,Dota 2: Team Lynx vs Yellow Submarine (BO3),1768060800,3,Team Lynx,Yellow Submarine,0,1381.078886,0.425,0.495,,
+153956,Dota 2: Nigma Galaxy vs Virtus.pro (BO3),1768057200,3,Nigma Galaxy,Virtus.pro,0,31997.82371,0.42,0.465,0.435,0.475
+153472,Dota 2: Team Lynx vs Natus Vincere (BO3),1768042800,3,Team Lynx,Natus Vincere,0,77595.536073,0.105,0.175,0.095,0.215
+154175,Dota 2: Heroic vs Perú Rejects (BO3),1768006800,3,Heroic,Perú Rejects,0,36912.469691,0.78,0.57,,
+153547,Dota 2: Aurora vs Rune Eaters (BO3),1767981600,3,Aurora,Rune Eaters,0,103028.884967,0.795,0.725,,
+144683,Dota 2: Team Liquid vs Nigma Galaxy (BO3),1767970800,3,Team Liquid,Nigma Galaxy,1,77362.46676,0.81,0.79,0.815,0.745
+151829,Dota 2: Team Falcons vs Team Lynx (BO3),1767956400,3,Team Falcons,Team Lynx,1,33565.206924,0.925,0.87,0.915,0.82
+141142,Dota 2: Natus Vincere vs  Pipsqueak+4 (BO3),1767549600,3,Natus Vincere, Pipsqueak+4,1,38873.259284,0.77,0.57,0.76,0.51
+140986,Dota 2: REKONIX vs Kukuys (BO3),1767524400,3,REKONIX,Kukuys,1,26843.982529,0.61,0.74,0.55,0.615
+141349,Dota 2: PARIVISION vs L1ga Team (BO3),1767517200,3,PARIVISION,L1ga Team,1,37504.206048,0.905,0.82,0.835,0.505
+115374,Dota 2: Team Yandex vs Team Spirit (BO5),1766329200,5,Team Yandex,Team Spirit,1,700856.997216,0.32,0.41,,
+113984,Dota 2: Team Spirit vs PARIVISION (BO3),1766314800,3,Team Spirit,PARIVISION,1,300288.975675,0.56,0.54,0.565,0.55
+113517,Dota 2: PARIVISION vs Xtreme Gaming (BO3),1766253600,3,PARIVISION,Xtreme Gaming,1,320342.039276,0.515,0.515,,
+110413,Dota 2: Team Spirit vs Team Yandex (BO3),1766241000,3,Team Spirit,Team Yandex,0,375889.314368,0.735,0.68,0.775,0.72
+111839,Dota 2: PARIVISION vs OG (BO3),1766228400,3,PARIVISION,OG,1,438666.99028,0.635,0.595,0.655,0.61
+111621,Dota 2: Tundra Esports vs Xtreme Gaming (BO3),1766167200,3,Tundra Esports,Xtreme Gaming,0,347190.969268,0.675,0.61,,
+107656,Dota 2: Team Falcons vs Xtreme Gaming (BO3),1766154600,3,Team Falcons,Xtreme Gaming,0,330732.536595,0.0005,0.0005,0.79,0.71
+109808,Dota 2: OG vs Virtus.pro (BO3),1766154600,3,OG,Virtus.pro,1,189858.586602,0.695,0.645,0.72,0.645
+107655,Dota 2: PARIVISION vs Team Spirit (BO3),1766080800,3,PARIVISION,Team Spirit,0,369311.881302,0.0005,0.0005,0.425,0.435
+109807,Dota 2: Tundra Esports vs Team Yandex (BO3),1766080800,3,Tundra Esports,Team Yandex,0,939964.119891,0.725,0.655,,
+106146,Dota 2: Team Yandex vs Virtus.pro (BO3),1766055600,3,Team Yandex,Virtus.pro,1,329030.901791,0.675,0.635,0.685,0.635
+106145,Dota 2: OG vs Tundra Esports (BO3),1765994400,3,OG,Tundra Esports,0,250894.528003,0.38,0.425,0.415,0.425
+106144,Dota 2: Xtreme Gaming vs Team Spirit (BO3),1765981800,3,Xtreme Gaming,Team Spirit,0,509861.212142,0.245,0.31,0.245,0.305
+106143,Dota 2: Team Falcons vs PARIVISION (BO3),1765969200,3,Team Falcons,PARIVISION,0,285459.881836,0.595,0.575,0.585,0.57
+105275,Dota 2: PARIVISION vs Nigma Galaxy (BO3),1765821600,3,PARIVISION,Nigma Galaxy,1,95226.927327,0.755,0.695,0.765,0.67
+105277,Dota 2: Team Liquid vs GamerLegion (BO3),1765821600,3,Team Liquid,GamerLegion,1,88015.798794,0.74,0.68,0.725,0.66
+105271,Dota 2: Xtreme Gaming vs Natus Vincere (BO3),1765809000,3,Xtreme Gaming,Natus Vincere,1,351205.501905,0.505,0.485,0.51,0.475
+105272,Dota 2: Team Falcons vs Team Spirit (BO3),1765809000,3,Team Falcons,Team Spirit,0,149729.240953,0.605,0.56,0.565,0.52
+105273,Dota 2: BetBoom Team vs Team Yandex (BO3),1765809000,3,BetBoom Team,Team Yandex,0,280975.724439,0.57,0.54,0.58,0.54
+105267,Dota 2: OG vs Virtus.pro (BO3),1765796400,3,OG,Virtus.pro,1,96886.735221,0.635,0.59,0.65,0.555
+105268,Dota 2: Team Tidebound vs Aurora (BO3),1765796400,3,Team Tidebound,Aurora,1,170067.687588,0.445,0.45,0.46,0.545
+105270,Dota 2: Runa Team vs Tundra Esports (BO3),1765796400,3,Runa Team,Tundra Esports,0,84929.479861,0.19,0.405,0.17,0.25
+104419,Dota 2: PARIVISION vs Team Spirit (BO3),1765735200,3,PARIVISION,Team Spirit,0,246368.940035,0.475,0.515,0.5,0.515
+104420,Dota 2: Heroic vs GamerLegion (BO3),1765735200,3,Heroic,GamerLegion,0,67588.423207,0.685,0.61,0.66,0.62
+104422,Dota 2: BetBoom Team vs  Pipsqueak+4 (BO3),1765735200,3,BetBoom Team, Pipsqueak+4,1,9873.26807,0.795,0.725,0.845,0.5
+104415,Dota 2: Aurora vs Team Nemesis (BO3),1765722600,3,Aurora,Team Nemesis,0,128346.000257,0.72,0.65,0.76,0.66
+104417,Dota 2: Tundra Esports vs Nigma Galaxy (BO3),1765722600,3,Tundra Esports,Nigma Galaxy,0,136898.948242,0.875,0.765,0.875,0.765
+104418,Dota 2: OG vs Team Falcons (BO3),1765722600,3,OG,Team Falcons,0,125746.053904,0.365,0.41,0.365,0.625
+104410,Dota 2: Team Yandex vs Team Tidebound (BO3),1765710000,3,Team Yandex,Team Tidebound,1,132661.737963,0.695,0.625,0.67,0.37
+104413,Dota 2: Xtreme Gaming vs Virtus.pro (BO3),1765710000,3,Xtreme Gaming,Virtus.pro,0,190157.871961,0.555,0.53,0.575,0.55
+104414,Dota 2: Team Liquid vs Runa Team (BO3),1765710000,3,Team Liquid,Runa Team,0,213267.888652,0.785,0.715,0.835,0.72
+103700,Dota 2: PARIVISION vs Natus Vincere (BO3),1765648800,3,PARIVISION,Natus Vincere,1,22181.805111,0.72,0.66,0.725,0.66
+103706,Dota 2: Heroic vs Aurora (BO3),1765648800,3,Heroic,Aurora,0,132162.141919,0.485,0.505,0.455,0.46
+103708,Dota 2: Team Falcons vs  Pipsqueak+4 (BO3),1765648800,3,Team Falcons, Pipsqueak+4,1,38339.36455,0.92,0.845,0.935,0.88
+103690,Dota 2: Team Liquid vs Virtus.pro (BO3),1765636200,3,Team Liquid,Virtus.pro,0,120517.242724,0.775,0.725,0.795,0.5
+103692,Dota 2: BetBoom Team vs Tundra Esports (BO3),1765636200,3,BetBoom Team,Tundra Esports,0,136763.471049,0.355,0.405,0.315,0.5
+103695,Dota 2: Passion UA vs Team Nemesis (BO3),1765636200,3,Passion UA,Team Nemesis,0,45816.848919,0.385,0.435,0.465,0.495
+103685,Dota 2: OG vs Team Spirit (BO3),1765623600,3,OG,Team Spirit,1,227323.876175,0.31,0.38,0.335,0.36
+103687,Dota 2: Team Yandex vs Xtreme Gaming (BO3),1765623600,3,Team Yandex,Xtreme Gaming,0,140266.362223,0.65,0.63,0.585,0.5
+102788,Dota 2: Tundra Esports vs Aurora (BO3),1765562400,3,Tundra Esports,Aurora,1,50028.785441,0.77,0.715,0.755,0.695
+102789,Dota 2: Team Nemesis vs Nigma Galaxy (BO3),1765562400,3,Team Nemesis,Nigma Galaxy,0,152817.723948,0.35,0.395,0.305,0.375
+102790,Dota 2: Team Falcons vs PARIVISION (BO3),1765562400,3,Team Falcons,PARIVISION,1,224665.696125,0.615,0.59,0.645,0.575
+102791,Dota 2: Heroic vs  Pipsqueak+4 (BO3),1765562400,3,Heroic, Pipsqueak+4,0,39450.346518,0.765,0.7,0.775,0.7
+102785,Dota 2: Team Spirit vs Team Liquid (BO3),1765549800,3,Team Spirit,Team Liquid,1,402291.686867,0.595,0.57,0.655,0.6
+102786,Dota 2: Xtreme Gaming vs Runa Team (BO3),1765549800,3,Xtreme Gaming,Runa Team,1,224532.172725,0.7,0.67,0.74,0.675
+102779,Dota 2: BetBoom Team vs OG (BO3),1765537200,3,BetBoom Team,OG,0,122366.219683,0.62,0.625,0.7,0.645
+102783,Dota 2: Passion UA vs Team Tidebound (BO3),1765537200,3,Passion UA,Team Tidebound,0,23392.18255,0.285,0.345,0.29,0.29
+101928,Dota 2: Tundra Esports vs Team Liquid (BO3),1765476000,3,Tundra Esports,Team Liquid,0,81159.849399,0.655,0.635,0.705,0.63
+101929,Dota 2: PARIVISION vs Heroic (BO3),1765476000,3,PARIVISION,Heroic,1,185569.361178,0.745,0.645,0.725,0.465
+101930,Dota 2: Nigma Galaxy vs Runa Team (BO3),1765476000,3,Nigma Galaxy,Runa Team,0,50655.386975,0.675,0.635,0.665,0.62
+101924,Dota 2: Team Yandex vs OG (BO3),1765463400,3,Team Yandex,OG,0,55565.173125,0.62,0.585,0.625,0.59
+101925,Dota 2: BetBoom Team vs Xtreme Gaming (BO3),1765463400,3,BetBoom Team,Xtreme Gaming,1,68196.556727,0.675,0.63,0.685,0.625
+101927,Dota 2: Passion UA vs  Pipsqueak+4 (BO3),1765463400,3,Passion UA, Pipsqueak+4,0,14866.602084,0.42,0.465,0.41,0.46
+101921,Dota 2: Team Spirit vs Natus Vincere (BO3),1765450800,3,Team Spirit,Natus Vincere,1,188928.506641,0.835,0.755,0.83,0.735
+101923,Dota 2: Team Tidebound vs Virtus.pro (BO3),1765450800,3,Team Tidebound,Virtus.pro,0,91340.158173,0.375,0.615,0.655,0.615
+100121,Dota 2: PARIVISION vs GamerLegion (BO3),1765389600,3,PARIVISION,GamerLegion,1,32395.962768,0.885,0.815,0.875,0.82
+100125,Dota 2: Xtreme Gaming vs Nigma Galaxy (BO3),1765389600,3,Xtreme Gaming,Nigma Galaxy,1,157850.434784,0.655,0.62,0.625,0.59
+100108,Dota 2: Team Falcons vs Passion UA (BO3),1765377000,3,Team Falcons,Passion UA,1,139018.689919,0.9445,0.905,0.935,0.855
+100114,Dota 2: Aurora vs Natus Vincere (BO3),1765377000,3,Aurora,Natus Vincere,0,265463.917749,0.51,0.5,0.495,0.5
+100116,Dota 2: Team Yandex vs Virtus.pro (BO3),1765377000,3,Team Yandex,Virtus.pro,1,61509.377767,0.795,0.735,0.805,0.7
+100094,Dota 2: BetBoom Team vs Runa Team (BO3),1765364400,3,BetBoom Team,Runa Team,1,33900.5784,0.875,0.84,0.875,0.79
+100101,Dota 2: OG vs Team Tidebound (BO3),1765364400,3,OG,Team Tidebound,1,156725.905024,0.575,0.58,0.605,0.565
+100105,Dota 2: Team Liquid vs Team Nemesis (BO3),1765364400,3,Team Liquid,Team Nemesis,1,360560.098056,0.865,0.805,0.855,0.775
+98622,Dota 2: Team Yandex vs Tundra Esports (BO5),1765090800,5,Team Yandex,Tundra Esports,0,249092.085494,0.29,0.365,0.295,0.395
+97788,Dota 2: Team Falcons vs Team Yandex (BO3),1765000800,3,Team Falcons,Team Yandex,0,290193.436262,0.8,0.74,0.79,0.8
+94360,Dota 2: OG vs Team Yandex (BO3),1764914400,3,OG,Team Yandex,0,474051.802199,0.395,0.44,0.42,0.46
+94011,Dota 2: Team Yandex vs Xtreme Gaming (BO3),1764522000,3,Team Yandex,Xtreme Gaming,1,133060.689922,0.435,0.27,,
+93569,Dota 2: Team Tidebound vs Natus Vincere (BO3),1764513000,3,Team Tidebound,Natus Vincere,0,97774.094818,0.445,0.46,0.435,0.5
+93570,Dota 2: OG vs Heroic (BO3),1764513000,3,OG,Heroic,1,104872.407372,0.55,0.555,0.54,0.51
+87171,Dota 2: Team Spirit vs Team Liquid (BO3),1763820000,3,Team Spirit,Team Liquid,1,421082.868015,0.615,0.595,0.6,0.56
+86999,Dota 2: BetBoom Team vs PARIVISION (BO3),1763798400,3,BetBoom Team,PARIVISION,1,350275.532417,0.39,0.43,0.4,0.49
+86404,Dota 2: OG vs Team Liquid (BO3),1763744400,3,OG,Team Liquid,0,519956.090569,0.25,0.295,0.255,0.335
+86120,Dota 2: PARIVISION vs Team Spirit (BO3),1763733600,3,PARIVISION,Team Spirit,0,452013.764776,0.415,0.46,0.425,0.455
+86402,Dota 2: BetBoom Team vs Tundra Esports (BO3),1763722800,3,BetBoom Team,Tundra Esports,1,321391.889819,0.245,0.015,0.455,0.455
+85591,Dota 2: Team Liquid vs Tundra Esports (BO3),1763658000,3,Team Liquid,Tundra Esports,1,192617.021009,0.465,0.48,0.49,0.495
+85590,Dota 2: OG vs BetBoom Team (BO3),1763647200,3,OG,BetBoom Team,1,327936.539714,0.24,0.28,0.29,0.36
+85589,Dota 2: Team Spirit vs Heroic (BO3),1763636400,3,Team Spirit,Heroic,1,87987.571939,0.745,0.67,0.75,0.66
+84782,Dota 2: Xtreme Gaming vs Heroic (BO3),1763560800,3,Xtreme Gaming,Heroic,0,223586.688796,0.535,0.46,0.57,0.55
+84781,Dota 2: BetBoom Team vs GamerLegion (BO3),1763550000,3,BetBoom Team,GamerLegion,1,150724.374073,0.86,0.73,0.865,0.805
+84778,Dota 2: Natus Vincere vs Tundra Esports (BO3),1763539200,3,Natus Vincere,Tundra Esports,0,53481.742744,0.315,0.38,0.32,0.38
+83817,Dota 2: Xtreme Gaming vs Nigma Galaxy (BO3),1763474400,3,Xtreme Gaming,Nigma Galaxy,1,33335.825482,0.665,0.615,0.675,0.615
+83818,Dota 2: BetBoom Team vs PARIVISION (BO3),1763474400,3,BetBoom Team,PARIVISION,0,48587.142475,0.485,0.485,0.47,0.51
+83815,Dota 2: Tundra Esports vs Team Tidebound (BO3),1763463600,3,Tundra Esports,Team Tidebound,1,29308.567058,0.755,0.685,0.77,0.655
+83816,Dota 2: OG vs Heroic (BO3),1763463600,3,OG,Heroic,1,80843.045226,0.285,0.655,0.285,0.385
+83132,Dota 2: Team Liquid vs OG (BO3),1763398800,3,Team Liquid,OG,1,26143.789344,0.995,0.9995,0.65,0.37
+83128,Dota 2: BetBoom Team vs Team Spirit (BO3),1763388000,3,BetBoom Team,Team Spirit,0,38939.702971,0.255,0.0005,0.47,0.505
+83124,Dota 2: Tundra Esports vs Heroic (BO3),1763377200,3,Tundra Esports,Heroic,0,16635.912075,0.6,0.425,0.615,0.325
+83125,Dota 2: Natus Vincere vs GamerLegion (BO3),1763377200,3,Natus Vincere,GamerLegion,1,18343.787841,0.74,0.665,0.655,0.36
+83122,Dota 2: PARIVISION vs Team Tidebound (BO3),1763366400,3,PARIVISION,Team Tidebound,1,29420.563623,0.68,0.625,0.6,0.66
+82391,Dota 2: Nigma Galaxy vs GamerLegion (BO3),1763312400,3,Nigma Galaxy,GamerLegion,0,5668.175458,0.105,0.002,0.54,0.68
+82392,Dota 2: Tundra Esports vs OG (BO3),1763312400,3,Tundra Esports,OG,0,51190.340353,0.825,0.75,0.78,0.715
+82390,Dota 2: BetBoom Team vs Natus Vincere (BO3),1763301600,3,BetBoom Team,Natus Vincere,1,24458.936455,0.67,0.635,0.6,0.355
+82385,Dota 2: Team Liquid vs Xtreme Gaming (BO3),1763280000,3,Team Liquid,Xtreme Gaming,1,59388.058112,0.58,0.53,0.54,0.525
+79670,Dota 2: Heroic vs Natus Vincere (BO3),1763226000,3,Heroic,Natus Vincere,0,24495.81739,0.0005,0.0005,0.56,0.53
+79671,Dota 2: Tundra Esports vs Nigma Galaxy (BO3),1763226000,3,Tundra Esports,Nigma Galaxy,1,11433.814359,0.775,0.7,0.835,0.72
+79665,Dota 2: BetBoom Team vs Team Tidebound (BO3),1763215200,3,BetBoom Team,Team Tidebound,1,16315.969477,0.96,0.9615,0.725,0.725
+79662,Dota 2: Team Liquid vs GamerLegion (BO3),1763204400,3,Team Liquid,GamerLegion,1,3323.793295,0.915,0.995,0.845,0.785
+79661,Dota 2: PARIVISION vs OG (BO3),1763193600,3,PARIVISION,OG,0,16558.978177,0.835,0.78,0.865,0.81
+76046,Dota 2: Tundra Esports vs Team Falcons (BO5),1762671600,5,Tundra Esports,Team Falcons,1,169030.097981,0.225,0.35,0.21,0.25
+75327,Dota 2: Team Falcons vs Heroic (BO3),1762597800,3,Team Falcons,Heroic,1,14870.822297,0.81,0.74,0.835,0.775
+53782,Dota 2: Team Tea vs Yellow Submarine (BO3),1759597200,3,Team Tea,Yellow Submarine,1,0.0,0.505,0.505,0.5,0.5
+53777,Dota 2: Runa Team vs Natus Vincere (BO3),1759582800,3,Runa Team,Natus Vincere,0,2000.0,0.36,0.7,0.47,0.5
