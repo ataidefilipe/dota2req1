@@ -15,6 +15,12 @@ O **Aegis Draft** é um sistema completo de inteligência artificial preditiva e
 >
 > O diagnóstico completo, o raciocínio e as Fases 0–4 implementadas em resposta estão em
 > [docs/PROCESSO_DE_AVALIACAO_E_RACIOCINIO.md](docs/PROCESSO_DE_AVALIACAO_E_RACIOCINIO.md) e [docs/AVALIACAO_FASES_0_4.md](docs/AVALIACAO_FASES_0_4.md).
+>
+> Com dados reais (55,6 mil partidas; 1.096 mapas da Polymarket), o modelo pro chega a AUC 0,674 mas ainda
+> perde do mercado (log-loss 0,6455 contra 0,6373). A pesquisa que procura onde pode haver vantagem real
+> (CLV, stand-ins, draft, patch, série × mapa) está em [docs/PLANO_PESQUISA_E1_E9.md](docs/PLANO_PESQUISA_E1_E9.md),
+> com as tasks em [docs/TASKS_PESQUISA_T10_T20.md](docs/TASKS_PESQUISA_T10_T20.md) e o passo a passo de
+> validação em [docs/RUNBOOK_VALIDACAO_PESQUISA.md](docs/RUNBOOK_VALIDACAO_PESQUISA.md).
 
 ---
 

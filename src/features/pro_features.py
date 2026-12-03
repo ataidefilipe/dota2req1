@@ -21,6 +21,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
+from .hero_pairs import HeroPairStats
 from .ratings import GLICKO_FEATURE_NAMES, GlickoTracker
 
 MAX_HERO_ID = 160
@@ -34,6 +35,12 @@ BASE_DENSE_FEATURES = GLICKO_FEATURE_NAMES + (
     "series_prev_winner",
 )
 DRAFT_ORDER_FEATURES = ("first_pick_side", "last_pick_side")
+HERO_PAIR_FEATURES = ("hero_synergy_diff", "hero_counter_diff")
+
+# Features conhecidas ANTES do draft (E1/E4): ratings de time/roster e contexto de série.
+# Assume a escalação conhecida (anunciada) — stand-ins de última hora são justamente o E3.
+PREDRAFT_FEATURES = GLICKO_FEATURE_NAMES + ("series_score_diff", "series_prev_winner")
+PREDRAFT_FEATURE_IDX = tuple(BASE_DENSE_FEATURES.index(n) for n in PREDRAFT_FEATURES)
 
 
 def _ids(values: Optional[Sequence[Any]]) -> List[int]:
@@ -56,12 +63,16 @@ class ProFeatureBuilder:
         player_hero_prior: float = 10.0,
         meta_prior: float = 20.0,
         include_datasets: Sequence[str] = ("pro", "community"),
+        use_hero_pairs: bool = False,
+        hero_pairs: Optional[HeroPairStats] = None,
     ):
         self.glicko = glicko or GlickoTracker()
         self.use_draft_order = bool(use_draft_order)
         self.player_hero_prior = float(player_hero_prior)
         self.meta_prior = float(meta_prior)
         self.include_datasets = tuple(include_datasets)
+        self.use_hero_pairs = bool(use_hero_pairs)
+        self.hero_pairs = hero_pairs or HeroPairStats()
         self.player_hero: Dict[Tuple[int, int], List[int]] = {}
         self.hero_meta: Dict[Tuple[int, int], List[int]] = {}
         self.patch_games: Dict[int, int] = defaultdict(int)
@@ -70,10 +81,14 @@ class ProFeatureBuilder:
 
     @property
     def dense_feature_names(self) -> Tuple[str, ...]:
-        return BASE_DENSE_FEATURES + (DRAFT_ORDER_FEATURES if self.use_draft_order else ())
+        # Ordem fixa: base, (draft order), (pares de heróis) — o slice [:len(BASE)] é sempre a base
+        return (BASE_DENSE_FEATURES
+                + (DRAFT_ORDER_FEATURES if self.use_draft_order else ())
+                + (HERO_PAIR_FEATURES if self.use_hero_pairs else ()))
 
     def reset(self) -> None:
         self.glicko.reset()
+        self.hero_pairs.reset()
         self.player_hero.clear()
         self.hero_meta.clear()
         self.patch_games.clear()
@@ -151,6 +166,7 @@ class ProFeatureBuilder:
             dire_account_ids=dire_accs,
             current_ts=ts,
             league_tier=match.get("league_tier"),
+            patch_id=match.get("patch_id"),
         )
         rc, rw = self._team_hero_comfort(rad_heroes, rad_accs)
         dc, dw = self._team_hero_comfort(dire_heroes, dire_accs)
@@ -161,6 +177,8 @@ class ProFeatureBuilder:
         dense = list(glicko) + [rc - dc, rw - dw, rmw - dmw, rmc - dmc, s_diff, s_prev]
         if self.use_draft_order:
             dense.extend(self._draft_order(match))
+        if self.use_hero_pairs:
+            dense.extend(self.hero_pairs.features(rad_heroes, dire_heroes, ts))
 
         hero_vec = np.zeros(MAX_HERO_ID, dtype=np.float32)
         for h in rad_heroes:
@@ -179,6 +197,9 @@ class ProFeatureBuilder:
             return
         rad_win = bool(match["radiant_win"])
         self.glicko.update_match(match)
+        if self.use_hero_pairs:
+            self.hero_pairs.update(_ids(match.get("rad_heroes")), _ids(match.get("dire_heroes")), rad_win,
+                                   match.get("start_time"))
 
         rad_pairs = match.get("rad_hero_by_account") or {}
         dire_pairs = match.get("dire_hero_by_account") or {}
@@ -237,6 +258,8 @@ class ProFeatureBuilder:
             "patch_games": {str(k): v for k, v in self.patch_games.items()},
             "series": {str(k): v for k, v in list(self.series.items())[-5000:]},
             "latest_patch": self.latest_patch,
+            "use_hero_pairs": self.use_hero_pairs,
+            "hero_pairs": self.hero_pairs.to_dict() if self.use_hero_pairs else None,
         }
 
     @classmethod
@@ -247,6 +270,8 @@ class ProFeatureBuilder:
             player_hero_prior=float(data.get("player_hero_prior", 10.0)),
             meta_prior=float(data.get("meta_prior", 20.0)),
             include_datasets=tuple(data.get("include_datasets") or ("pro", "community")),
+            use_hero_pairs=bool(data.get("use_hero_pairs", False)),
+            hero_pairs=HeroPairStats.from_dict(data.get("hero_pairs")),
         )
         b.player_hero = {(int(a), int(h)): [int(n), int(w)] for a, h, n, w in data.get("player_hero") or []}
         b.hero_meta = {(int(row[0]), int(row[1])): [int(x) for x in row[2:5]] for row in data.get("hero_meta") or []}

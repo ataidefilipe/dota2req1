@@ -11,6 +11,8 @@ Diferenças em relação ao ``EloTracker`` antigo:
   1500, que ignorava o tier do time.
 - **Continuidade do roster**: fração dos 5 jogadores que fazem parte do núcleo recente do time
   (detecta stand-ins e trocas de elenco).
+- **Salto de incerteza no patch novo** (E8, ``patch_rd_bump``): na primeira partida de um time num
+  patch mais novo, ``RD² += bump²``. Default 0 = desligado (comportamento anterior).
 
 A API (``update_match``, ``transform``, ``compute_expanding_features``, ``to_dict``/``from_dict``)
 é compatível com o ``EloTracker`` para uso no pipeline de features e no worker ao vivo.
@@ -90,6 +92,7 @@ class GlickoTracker:
         core_min_games: int = 2,
         include_datasets: Sequence[str] = ("pro", "community"),
         dataset_rd_scale: Optional[Dict[str, float]] = None,
+        patch_rd_bump: float = 0.0,
     ):
         self.init_rd = float(init_rd)
         self.min_rd = float(min_rd)
@@ -103,6 +106,8 @@ class GlickoTracker:
         self.include_datasets = tuple(include_datasets)
         # Partidas de ligas menores contam menos (equivalente a um RD maior do adversário)
         self.dataset_rd_scale = dict(dataset_rd_scale or {"pro": 1.0, "community": 1.25})
+        self.patch_rd_bump = float(patch_rd_bump)
+        self.team_patch: Dict[int, int] = {}
         self.teams: Dict[int, _Rating] = {}
         self.players: Dict[int, _Rating] = {}
         self.team_rosters: Dict[int, Deque[Tuple[int, ...]]] = {}
@@ -122,12 +127,14 @@ class GlickoTracker:
             "core_min_games": self.core_min_games,
             "include_datasets": list(self.include_datasets),
             "dataset_rd_scale": self.dataset_rd_scale,
+            "patch_rd_bump": self.patch_rd_bump,
         }
 
     def reset(self) -> None:
         self.teams.clear()
         self.players.clear()
         self.team_rosters.clear()
+        self.team_patch.clear()
 
     @staticmethod
     def _clean_id(value: Any) -> Optional[int]:
@@ -166,17 +173,34 @@ class GlickoTracker:
         r, rd = self._inflate(st, ts)
         return r, rd, st.n
 
+    @staticmethod
+    def _clean_patch(patch: Any) -> Optional[int]:
+        try:
+            return int(patch)
+        except (TypeError, ValueError):
+            return None
+
+    def _patch_bump(self, team_id: Optional[int], rd: float, patch: Optional[int]) -> float:
+        """Aumenta o RD se o time ainda não jogou neste patch (mais novo que o último visto)."""
+        if self.patch_rd_bump <= 0 or team_id is None or patch is None:
+            return rd
+        last = self.team_patch.get(team_id)
+        if last is None or patch <= last:
+            return rd
+        return min(math.sqrt(rd ** 2 + self.patch_rd_bump ** 2), self.init_rd)
+
     def _team_state(
         self,
         team_id: Optional[int],
         accounts: Sequence[int],
         ts: Optional[int],
         league_tier: Optional[str],
+        patch: Optional[int] = None,
     ) -> Tuple[float, float, int]:
         if team_id is not None and team_id in self.teams:
             st = self.teams[team_id]
             r, rd = self._inflate(st, ts)
-            return r, rd, st.n
+            return r, self._patch_bump(team_id, rd, patch), st.n
         known = [self.players[a] for a in accounts if a in self.players]
         if len(known) >= self.min_known_players_for_roster_prior:
             ratings = [self._inflate(p, ts)[0] for p in known]
@@ -220,11 +244,13 @@ class GlickoTracker:
         dire_account_ids: Optional[Sequence[Any]] = None,
         current_ts: Optional[int] = None,
         league_tier: Optional[str] = None,
+        patch_id: Any = None,
     ) -> Dict[str, Any]:
         rt, dt = self._clean_id(radiant_team_id), self._clean_id(dire_team_id)
         ra, da = self._clean_ids(rad_account_ids), self._clean_ids(dire_account_ids)
-        r_team = self._team_state(rt, ra, current_ts, league_tier)
-        d_team = self._team_state(dt, da, current_ts, league_tier)
+        patch = self._clean_patch(patch_id)
+        r_team = self._team_state(rt, ra, current_ts, league_tier, patch)
+        d_team = self._team_state(dt, da, current_ts, league_tier, patch)
         r_roster = self._roster_state(ra, current_ts, r_team[0])
         d_roster = self._roster_state(da, current_ts, d_team[0])
         return {
@@ -246,9 +272,11 @@ class GlickoTracker:
         dire_account_ids: Optional[Sequence[Any]] = None,
         current_ts: Optional[int] = None,
         league_tier: Optional[str] = None,
+        patch_id: Any = None,
     ) -> np.ndarray:
         """Vetor antissimétrico (Radiant − Dire) com ``len(GLICKO_FEATURE_NAMES)`` features."""
-        s = self.side_states(radiant_team_id, dire_team_id, rad_account_ids, dire_account_ids, current_ts, league_tier)
+        s = self.side_states(radiant_team_id, dire_team_id, rad_account_ids, dire_account_ids, current_ts, league_tier,
+                             patch_id)
         (r_r, r_rd, r_n), (d_r, d_rd, d_n) = s["radiant_team"], s["dire_team"]
         (rr_r, rr_rd), (dr_r, dr_rd) = s["radiant_roster"], s["dire_roster"]
         p_team = win_probability(r_r, r_rd, d_r, d_rd)
@@ -312,12 +340,13 @@ class GlickoTracker:
         tier = match.get("league_tier")
         rd_scale = self.dataset_rd_scale.get(dataset, 1.0)
         score_r = 1.0 if bool(rad_win) else 0.0
+        patch = self._clean_patch(match.get("patch_id"))
 
         rt, dt = self._clean_id(match.get("radiant_team_id")), self._clean_id(match.get("dire_team_id"))
         ra, da = self._clean_ids(match.get("rad_account_ids")), self._clean_ids(match.get("dire_account_ids"))
 
-        r_team = self._team_state(rt, ra, ts, tier)
-        d_team = self._team_state(dt, da, ts, tier)
+        r_team = self._team_state(rt, ra, ts, tier, patch)
+        d_team = self._team_state(dt, da, ts, tier, patch)
         r_roster = self._roster_state(ra, ts, r_team[0])
         d_roster = self._roster_state(da, ts, d_team[0])
 
@@ -326,6 +355,9 @@ class GlickoTracker:
             ndr, ndrd = self._glicko_update(d_team[0], d_team[1], r_team[0], r_team[1] * rd_scale, 1.0 - score_r)
             self.teams[rt] = _Rating(nr, nrd, r_team[2] + 1, ts)
             self.teams[dt] = _Rating(ndr, ndrd, d_team[2] + 1, ts)
+            if patch is not None:
+                for tid in (rt, dt):
+                    self.team_patch[tid] = max(patch, self.team_patch.get(tid, patch))
             for tid, accs in ((rt, ra), (dt, da)):
                 if accs:
                     hist = self.team_rosters.setdefault(tid, deque(maxlen=self.core_window))
@@ -353,6 +385,7 @@ class GlickoTracker:
                 dire_account_ids=m.get("dire_account_ids"),
                 current_ts=m.get("start_time"),
                 league_tier=m.get("league_tier"),
+                patch_id=m.get("patch_id"),
             )
             self.update_match(m)
         return out
@@ -372,6 +405,7 @@ class GlickoTracker:
             "teams": {str(k): [round(v.rating, 3), round(v.rd, 3), v.n, v.last_ts] for k, v in self.teams.items()},
             "players": {str(k): [round(v.rating, 3), round(v.rd, 3), v.n, v.last_ts] for k, v in self.players.items()},
             "team_rosters": {str(k): [list(r) for r in v] for k, v in self.team_rosters.items()},
+            "team_patch": {str(k): v for k, v in self.team_patch.items()},
         }
 
     @classmethod
@@ -384,6 +418,7 @@ class GlickoTracker:
             int(k): deque((tuple(r) for r in v), maxlen=tracker.core_window)
             for k, v in (data.get("team_rosters") or {}).items()
         }
+        tracker.team_patch = {int(k): int(v) for k, v in (data.get("team_patch") or {}).items()}
         return tracker
 
     def save(self, filepath: str) -> None:

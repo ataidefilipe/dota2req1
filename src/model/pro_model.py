@@ -80,8 +80,13 @@ class ProWinModel:
         return {"model_type": self.model_type, "c_dense": self.c_dense, "c_hero": self.c_hero, "use_heroes": self.use_heroes}
 
 
-def sample_weights(matches: Sequence[Dict[str, Any]]) -> np.ndarray:
-    return np.array([DATASET_WEIGHTS.get(m.get("dataset"), 0.5) for m in matches], dtype=np.float64)
+def sample_weights(matches: Sequence[Dict[str, Any]], premium_weight: float = 1.0) -> np.ndarray:
+    """Peso por dataset; ``premium_weight`` multiplica ligas premium (E5: aproximar do que a Polymarket lista)."""
+    w = np.array([DATASET_WEIGHTS.get(m.get("dataset"), 0.5) for m in matches], dtype=np.float64)
+    if premium_weight != 1.0:
+        prem = np.array([str(m.get("league_tier") or "").lower() == "premium" for m in matches])
+        w[prem] *= float(premium_weight)
+    return w
 
 
 def train_production_model(

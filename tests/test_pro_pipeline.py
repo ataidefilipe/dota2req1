@@ -185,7 +185,7 @@ def test_monthly_folds_are_strictly_past(scene):
 def test_walk_forward_report(scene):
     r = run_walk_forward(scene, min_train=300, include_hgb=False)
     assert r["n_folds"] >= 1
-    assert set(r["summary"]) == {"glicko_only", "elo_legacy_lr", "pro_lr_dense", "pro_lr_full"}
+    assert set(r["summary"]) == {"glicko_only", "elo_legacy_lr", "pro_lr_dense", "pro_lr_full", "pro_lr_predraft"}
     for s in r["summary"].values():
         assert 0.4 < s["log_loss"] < 0.8
     assert r["summary"]["elo_legacy_lr"]["delta_log_loss_vs_elo"] == 0.0
