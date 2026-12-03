@@ -103,7 +103,12 @@ def train_production_model(
     builder = ProFeatureBuilder(use_draft_order=use_draft_order)
     X_dense, X_hero = builder.compute_expanding(matches)
     y = np.array([1 if m["radiant_win"] else 0 for m in matches], dtype=np.int8)
-    model = ProWinModel(model_type=model_type, c_dense=c_dense, c_hero=c_hero, use_heroes=use_heroes)
+    # Garante que o pickle referencie src.model.pro_model.ProWinModel e nunca __main__.ProWinModel
+    model_cls = ProWinModel
+    if model_cls.__module__ == "__main__":
+        from src.model.pro_model import ProWinModel as _PkgProWinModel
+        model_cls = _PkgProWinModel
+    model = model_cls(model_type=model_type, c_dense=c_dense, c_hero=c_hero, use_heroes=use_heroes)
     model.fit(X_dense, X_hero, y, sample_weight=sample_weights(matches))
 
     os.makedirs(os.path.dirname(model_path) or ".", exist_ok=True)

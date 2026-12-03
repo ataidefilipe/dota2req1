@@ -1,0 +1,29 @@
+{
+  "fitted_at": "2026-12-03T00:31:16Z",
+  "n": 1096,
+  "use_for_trading": false,
+  "market_coef": 0.7587,
+  "model_coef": 0.2729,
+  "intercept": 0.0367,
+  "market_coef_ci95": [
+    0.432,
+    1.1048
+  ],
+  "model_coef_ci95": [
+    -0.1188,
+    0.6623
+  ],
+  "intercept_ci95": [
+    -0.0892,
+    0.1624
+  ],
+  "log_loss_market": 0.63731,
+  "log_loss_model": 0.64553,
+  "oos_n": 877,
+  "oos_delta_log_loss_vs_market": 0.00457,
+  "oos_delta_ci95": [
+    -0.00309,
+    0.01215
+  ],
+  "reason": "IC do coeficiente do modelo inclui 0: o modelo não adiciona informação ao preço"
+}

@@ -19,10 +19,12 @@ from datetime import datetime, timezone
 import json
 import os
 import sys
+import time
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
 import numpy as np
 import pandas as pd
+import requests
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
@@ -62,13 +64,20 @@ def list_closed_events(client: PolymarketClient, pages: int = 10, page_size: int
 
 
 def fetch_price_history(client: PolymarketClient, token_id: str, start_ts: int, end_ts: int, fidelity: int = 1) -> List[Dict[str, float]]:
-    resp = client.session.get(
-        f"{client.clob_url}/prices-history",
-        params={"market": token_id, "startTs": int(start_ts), "endTs": int(end_ts), "fidelity": fidelity},
-        timeout=client.timeout,
-    )
-    resp.raise_for_status()
-    return [{"t": int(h["t"]), "p": float(h["p"])} for h in (resp.json() or {}).get("history", [])]
+    for attempt in range(3):
+        try:
+            resp = client.session.get(
+                f"{client.clob_url}/prices-history",
+                params={"market": token_id, "startTs": int(start_ts), "endTs": int(end_ts), "fidelity": fidelity},
+                timeout=max(client.timeout, 25),
+            )
+            resp.raise_for_status()
+            return [{"t": int(h["t"]), "p": float(h["p"])} for h in (resp.json() or {}).get("history", [])]
+        except requests.RequestException:
+            if attempt == 2:
+                return []
+            time.sleep(1.0 * (attempt + 1))
+    return []
 
 
 def price_at(history: Sequence[Dict[str, float]], ts: int) -> Optional[float]:
@@ -135,6 +144,34 @@ def build_market_rows(
 
 # ------------------------------------------------------------------ associação
 
+def _build_series_finder(
+    matches: Sequence[Dict[str, Any]],
+    team_names: Dict[int, str],
+    window_s: int = MATCH_WINDOW_S,
+):
+    by_pair: Dict[frozenset, List[Dict[str, Any]]] = {}
+    for m in matches:
+        rt, dt = m.get("radiant_team_id"), m.get("dire_team_id")
+        if rt and dt:
+            by_pair.setdefault(frozenset((rt, dt)), []).append(m)
+    norm_teams = [(tid, tn, normalize_team_name(tn)) for tid, tn in team_names.items() if tn]
+
+    def find_team(name: str) -> List[int]:
+        norm = normalize_team_name(name)
+        return [tid for tid, tn, n_tn in norm_teams if n_tn == norm or teams_match(tn, name)]
+
+    def find_series(team_a: str, team_b: str, event_start: int):
+        for ta in find_team(team_a):
+            for tb in find_team(team_b):
+                games = [m for m in by_pair.get(frozenset((ta, tb)), [])
+                         if abs(int(m["start_time"]) - int(event_start)) <= window_s]
+                if games:
+                    return ta, tb, sorted(games, key=lambda g: g["start_time"])
+        return None
+
+    return find_series
+
+
 def join_with_matches(
     rows: pd.DataFrame,
     matches: Sequence[Dict[str, Any]],
@@ -144,34 +181,16 @@ def join_with_matches(
     """Associa cada mapa à partida do banco dos mesmos times, na mesma ordem dentro da série."""
     if rows.empty:
         return rows
-    by_pair: Dict[frozenset, List[Dict[str, Any]]] = {}
-    for m in matches:
-        rt, dt = m.get("radiant_team_id"), m.get("dire_team_id")
-        if rt and dt:
-            by_pair.setdefault(frozenset((rt, dt)), []).append(m)
-
-    def find_team(name: str) -> List[int]:
-        norm = normalize_team_name(name)
-        return [tid for tid, tn in team_names.items() if tn and (normalize_team_name(tn) == norm or teams_match(tn, name))]
+    find_series = _build_series_finder(matches, team_names, window_s=window_s)
 
     out = []
-    for ev_id, grp in rows.groupby("event_id"):
+    for _, grp in rows.groupby("event_id"):
         grp = grp.sort_values("game_number")
         first = grp.iloc[0]
-        cand_a, cand_b = find_team(first["team_a"]), find_team(first["team_b"])
-        series = None
-        for ta in cand_a:
-            for tb in cand_b:
-                games = [m for m in by_pair.get(frozenset((ta, tb)), [])
-                         if abs(int(m["start_time"]) - int(first["event_start"])) <= window_s]
-                if games:
-                    series = (ta, tb, sorted(games, key=lambda g: g["start_time"]))
-                    break
-            if series:
-                break
+        series = find_series(first["team_a"], first["team_b"], int(first["event_start"]))
         if not series:
             continue
-        ta, tb, games = series
+        ta, _, games = series
         for _, r in grp.iterrows():
             k = int(r["game_number"]) - 1
             if k >= len(games):
@@ -219,13 +238,25 @@ def main():
     args = parser.parse_args()
 
     client = PolymarketClient()
-    events = list_closed_events(client, pages=args.pages)
-    rows = build_market_rows(events, lambda tok, s, e: fetch_price_history(client, tok, s, e))
-    print(f"Mapas com preço pré-jogo: {len(rows)}")
-
     matches = load_pro_matches()
-    joined = join_with_matches(rows, matches, load_team_names(args.team_names))
-    print(f"Mapas associados a partidas do banco: {len(joined)}")
+    team_names = load_team_names(args.team_names)
+    find_series = _build_series_finder(matches, team_names)
+
+    events = list_closed_events(client, pages=args.pages)
+    candidate_events = []
+    for raw in events:
+        ev = PolymarketClient.parse_event_payload(raw)
+        start = parse_iso(ev.start_time)
+        maps = [m for m in ev.markets if m.market_type == "map_winner" and m.game_number and len(m.token_ids) == 2 and len(m.outcomes) >= 2]
+        if start is not None and maps and find_series(maps[0].outcomes[0], maps[0].outcomes[1], start):
+            candidate_events.append(raw)
+    print(f"Eventos encerrados: {len(events)} | com candidato no banco: {len(candidate_events)}", flush=True)
+
+    rows = build_market_rows(candidate_events, lambda tok, s, e: fetch_price_history(client, tok, s, e))
+    print(f"Mapas com preço pré-jogo: {len(rows)}", flush=True)
+
+    joined = join_with_matches(rows, matches, team_names)
+    print(f"Mapas associados a partidas do banco: {len(joined)}", flush=True)
     if joined.empty:
         return
     joined = joined[joined["outcome_consistent"] & ~joined["unplayed_suspect"]]

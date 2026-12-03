@@ -76,6 +76,33 @@ def test_parse_polymarket_event_and_book():
                 "acceptingOrders": True,
                 "closed": False,
             },
+            {
+                "id": "m_fb",
+                "question": "First Blood in Game 1?",
+                "slug": "dota2-ts-1w-game1-first-blood",
+                "outcomes": '["Team Spirit", "1win"]',
+                "clobTokenIds": '["fb1", "fb2"]',
+                "acceptingOrders": True,
+                "closed": False,
+            },
+            {
+                "id": "m_day",
+                "question": "Game 1: Ends in Daytime?",
+                "slug": "dota2-ts-1w-game1-ends-in-daytime",
+                "outcomes": '["Yes", "No"]',
+                "clobTokenIds": '["d1", "d2"]',
+                "acceptingOrders": True,
+                "closed": False,
+            },
+            {
+                "id": "m_rax",
+                "question": "Game 1: Both Teams Destroy Barracks?",
+                "slug": "dota2-ts-1w-game1-both-teams-destroy-barracks",
+                "outcomes": '["Yes", "No"]',
+                "clobTokenIds": '["r1", "r2"]',
+                "acceptingOrders": True,
+                "closed": False,
+            },
         ],
     }
     ev = PolymarketClient.parse_event_payload(raw_event)
@@ -84,6 +111,9 @@ def test_parse_polymarket_event_and_book():
     assert ev.markets[0].game_number == 1
     assert ev.markets[0].fee_rate == 0.05
     assert ev.markets[1].market_type == "other"
+    assert ev.markets[2].market_type == "other"
+    assert ev.markets[3].market_type == "other"
+    assert ev.markets[4].market_type == "other"
 
     raw_book = {
         "bids": [{"price": "0.52", "size": "100"}, {"price": "0.54", "size": "200"}],

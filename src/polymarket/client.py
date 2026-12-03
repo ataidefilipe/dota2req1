@@ -88,14 +88,21 @@ def _parse_json_list(value: Any) -> List[Any]:
     return []
 
 
+_PROP_KEYWORDS = (
+    "roshan", "kill", "tower", "duration", "first blood", "first-blood",
+    "daytime", "barracks", "rampage", "aegis", "courier", "handicap",
+    "over/under", "o/u", "total",
+)
+
+
 def _parse_market_type_and_game(question: str, slug: str = "") -> Tuple[str, Optional[int]]:
     text = f"{question} {slug}"
     lower = text.lower()
+    is_prop = any(kw in lower for kw in _PROP_KEYWORDS)
     m_game = _GAME_RE.search(text)
-    if m_game and ("winner" in lower or "-game" in lower or "game-" in lower or "map" in lower):
-        if "roshan" not in lower and "kill" not in lower and "tower" not in lower and "duration" not in lower:
-            return "map_winner", int(m_game.group(1))
-    if _SERIES_RE.search(text) and "roshan" not in lower and "kill" not in lower:
+    if m_game and not is_prop and ("winner" in lower or re.search(r"(?:^|-)game\d+$", slug.lower())):
+        return "map_winner", int(m_game.group(1))
+    if _SERIES_RE.search(text) and not is_prop:
         return "series_winner", None
     return "other", None
 
