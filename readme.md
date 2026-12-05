@@ -25,6 +25,8 @@ O **Aegis Draft** é um sistema completo de inteligência artificial preditiva e
 > [docs/AVALIACAO_EXPLORACAO_E1_E9.md](docs/AVALIACAO_EXPLORACAO_E1_E9.md).
 > Premissas revisadas, pré-registro das frentes E10–E13 (mercado cedo, maker, props, série × mapa) e tasks
 > para o agente de execução: [docs/HANDOFF_EXECUCAO_E10_E13.md](docs/HANDOFF_EXECUCAO_E10_E13.md).
+> E10–E13 falharam e a linha de trading foi arquivada (2026-12-05). O foco agora é prever o vencedor a partir
+> do draft: [docs/PLANO_PREDICAO_DRAFT.md](docs/PLANO_PREDICAO_DRAFT.md).
 
 ---
 

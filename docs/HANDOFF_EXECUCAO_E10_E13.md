@@ -3,6 +3,13 @@
 Data: 2026-12-03 · Base: commit `c5154fc` mais a avaliação local
 [`AVALIACAO_EXPLORACAO_E1_E9.md`](AVALIACAO_EXPLORACAO_E1_E9.md).
 
+> **Status (2026-12-05): encerrado.** A exploração (`reports/research/RESUMO_e10_e13_exploration.md`)
+> reprovou os portões de E10, E12 e E13, e H11c deu ROI de −6%. H11a/H11b são inválidas por um bug de
+> orientação: `src/research/maker.py` usa `p_horn`, que é do time A, como se fosse o preço do Radiant.
+> Por decisão do dono do projeto, o bug não será corrigido, porque não muda a decisão. A linha de trading
+> pré-jogo foi arquivada. O próximo plano é
+> [`PLANO_PREDICAO_DRAFT.md`](PLANO_PREDICAO_DRAFT.md).
+
 **Para quem é:** o agente que roda na máquina com rede (OpenDota, Polymarket), com o banco de partidas e
 com acesso ao Railway. Este documento é autocontido. Leia as seções 0 a 3 antes de qualquer coisa e
 execute as tasks da seção 5 na ordem da seção 6.

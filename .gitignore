@@ -82,3 +82,6 @@ desktop.ini
 data/railway_export/
 data/research/
 reports/research/raw/
+
+# Saída do teste de fumaça sintético da fase P (números sem significado para o Dota real)
+reports/draft/synthetic/
