@@ -1,0 +1,432 @@
+{
+  "generated_at": "2026-12-05T13:19:27Z",
+  "n_props": 26377,
+  "n_months": 6,
+  "gate_criteria": {
+    "min_markets_per_month": 30,
+    "min_hist_share": 0.8,
+    "min_median_pre_horn_trades": 10
+  },
+  "qualifying_types": [],
+  "gate_passed": false,
+  "by_type": {
+    "kills_ou": {
+      "n_markets": 8511,
+      "markets_per_month": 1418.5,
+      "share_with_trades": 0.2449,
+      "median_trades_total": 0.0,
+      "median_trades_pre_horn": 0.0,
+      "median_volume_usd": 0.0,
+      "total_volume_usd": 323215.83,
+      "median_liquidity_usd": 0.0,
+      "gate_passed": false
+    },
+    "other_prop": {
+      "n_markets": 7698,
+      "markets_per_month": 1283.0,
+      "share_with_trades": 0.2293,
+      "median_trades_total": 0.0,
+      "median_trades_pre_horn": 0.0,
+      "median_volume_usd": 0.0,
+      "total_volume_usd": 6504793.15,
+      "median_liquidity_usd": 0.0,
+      "gate_passed": false
+    },
+    "roshan": {
+      "n_markets": 3307,
+      "markets_per_month": 551.17,
+      "share_with_trades": 0.0705,
+      "median_trades_total": 0.0,
+      "median_trades_pre_horn": 0.0,
+      "median_volume_usd": 0.0,
+      "total_volume_usd": 352070.98,
+      "median_liquidity_usd": 0.0,
+      "gate_passed": false
+    },
+    "towers": {
+      "n_markets": 3289,
+      "markets_per_month": 548.17,
+      "share_with_trades": 0.0672,
+      "median_trades_total": 0.0,
+      "median_trades_pre_horn": 0.0,
+      "median_volume_usd": 0.0,
+      "total_volume_usd": 28744.66,
+      "median_liquidity_usd": 0.0,
+      "gate_passed": false
+    },
+    "handicap": {
+      "n_markets": 1485,
+      "markets_per_month": 247.5,
+      "share_with_trades": 0.8189,
+      "median_trades_total": 7.0,
+      "median_trades_pre_horn": 1.0,
+      "median_volume_usd": 179.88,
+      "total_volume_usd": 10413991.72,
+      "median_liquidity_usd": 0.0,
+      "gate_passed": false
+    },
+    "other_ou": {
+      "n_markets": 1374,
+      "markets_per_month": 229.0,
+      "share_with_trades": 0.8697,
+      "median_trades_total": 8.0,
+      "median_trades_pre_horn": 0.0,
+      "median_volume_usd": 110.29,
+      "total_volume_usd": 1610754.88,
+      "median_liquidity_usd": 0.0,
+      "gate_passed": false
+    },
+    "first_blood": {
+      "n_markets": 700,
+      "markets_per_month": 116.67,
+      "share_with_trades": 0.2614,
+      "median_trades_total": 0.0,
+      "median_trades_pre_horn": 0.0,
+      "median_volume_usd": 0.0,
+      "total_volume_usd": 25121.58,
+      "median_liquidity_usd": 0.0,
+      "gate_passed": false
+    },
+    "duration_ou": {
+      "n_markets": 13,
+      "markets_per_month": 2.17,
+      "share_with_trades": 0.7692,
+      "median_trades_total": 1.0,
+      "median_trades_pre_horn": 0.0,
+      "median_volume_usd": 142.32,
+      "total_volume_usd": 7714.82,
+      "median_liquidity_usd": 0.0,
+      "gate_passed": false
+    }
+  },
+  "by_type_month": [
+    {
+      "prop_type": "duration_ou",
+      "month": "2026-08",
+      "n_markets": 11,
+      "share_with_trades": 0.7273,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 3011.01
+    },
+    {
+      "prop_type": "duration_ou",
+      "month": "2026-10",
+      "n_markets": 1,
+      "share_with_trades": 1.0,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 4135.66
+    },
+    {
+      "prop_type": "duration_ou",
+      "month": "2026-11",
+      "n_markets": 1,
+      "share_with_trades": 1.0,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 568.15
+    },
+    {
+      "prop_type": "first_blood",
+      "month": "2026-07",
+      "n_markets": 191,
+      "share_with_trades": 0.2408,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 4974.1
+    },
+    {
+      "prop_type": "first_blood",
+      "month": "2026-08",
+      "n_markets": 240,
+      "share_with_trades": 0.425,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 18068.18
+    },
+    {
+      "prop_type": "first_blood",
+      "month": "2026-09",
+      "n_markets": 146,
+      "share_with_trades": 0.1849,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 1805.46
+    },
+    {
+      "prop_type": "first_blood",
+      "month": "2026-10",
+      "n_markets": 123,
+      "share_with_trades": 0.065,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 273.85
+    },
+    {
+      "prop_type": "handicap",
+      "month": "2026-07",
+      "n_markets": 167,
+      "share_with_trades": 0.8563,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 1364800.76
+    },
+    {
+      "prop_type": "handicap",
+      "month": "2026-08",
+      "n_markets": 299,
+      "share_with_trades": 0.9231,
+      "median_trades_pre_horn": 1.0,
+      "total_volume_usd": 3166209.87
+    },
+    {
+      "prop_type": "handicap",
+      "month": "2026-09",
+      "n_markets": 245,
+      "share_with_trades": 0.8816,
+      "median_trades_pre_horn": 3.0,
+      "total_volume_usd": 1596805.41
+    },
+    {
+      "prop_type": "handicap",
+      "month": "2026-10",
+      "n_markets": 305,
+      "share_with_trades": 0.741,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 2278896.92
+    },
+    {
+      "prop_type": "handicap",
+      "month": "2026-11",
+      "n_markets": 404,
+      "share_with_trades": 0.7302,
+      "median_trades_pre_horn": 0.5,
+      "total_volume_usd": 1596372.17
+    },
+    {
+      "prop_type": "handicap",
+      "month": "2026-12",
+      "n_markets": 65,
+      "share_with_trades": 0.9231,
+      "median_trades_pre_horn": 9.0,
+      "total_volume_usd": 410906.59
+    },
+    {
+      "prop_type": "kills_ou",
+      "month": "2026-07",
+      "n_markets": 1574,
+      "share_with_trades": 0.3094,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 99660.56
+    },
+    {
+      "prop_type": "kills_ou",
+      "month": "2026-08",
+      "n_markets": 1808,
+      "share_with_trades": 0.5525,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 85798.95
+    },
+    {
+      "prop_type": "kills_ou",
+      "month": "2026-09",
+      "n_markets": 1474,
+      "share_with_trades": 0.2076,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 21595.21
+    },
+    {
+      "prop_type": "kills_ou",
+      "month": "2026-10",
+      "n_markets": 2124,
+      "share_with_trades": 0.0791,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 34892.43
+    },
+    {
+      "prop_type": "kills_ou",
+      "month": "2026-11",
+      "n_markets": 1036,
+      "share_with_trades": 0.0985,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 25924.76
+    },
+    {
+      "prop_type": "kills_ou",
+      "month": "2026-12",
+      "n_markets": 495,
+      "share_with_trades": 0.0444,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 55343.93
+    },
+    {
+      "prop_type": "other_ou",
+      "month": "2026-07",
+      "n_markets": 250,
+      "share_with_trades": 0.84,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 89158.66
+    },
+    {
+      "prop_type": "other_ou",
+      "month": "2026-08",
+      "n_markets": 202,
+      "share_with_trades": 0.9653,
+      "median_trades_pre_horn": 1.0,
+      "total_volume_usd": 642273.79
+    },
+    {
+      "prop_type": "other_ou",
+      "month": "2026-09",
+      "n_markets": 233,
+      "share_with_trades": 0.9185,
+      "median_trades_pre_horn": 1.0,
+      "total_volume_usd": 230283.69
+    },
+    {
+      "prop_type": "other_ou",
+      "month": "2026-10",
+      "n_markets": 276,
+      "share_with_trades": 0.8225,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 353452.59
+    },
+    {
+      "prop_type": "other_ou",
+      "month": "2026-11",
+      "n_markets": 353,
+      "share_with_trades": 0.8357,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 228232.52
+    },
+    {
+      "prop_type": "other_ou",
+      "month": "2026-12",
+      "n_markets": 60,
+      "share_with_trades": 0.9,
+      "median_trades_pre_horn": 1.0,
+      "total_volume_usd": 67353.64
+    },
+    {
+      "prop_type": "other_prop",
+      "month": "2026-07",
+      "n_markets": 1666,
+      "share_with_trades": 0.476,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 5279741.91
+    },
+    {
+      "prop_type": "other_prop",
+      "month": "2026-08",
+      "n_markets": 1594,
+      "share_with_trades": 0.4228,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 836697.6
+    },
+    {
+      "prop_type": "other_prop",
+      "month": "2026-09",
+      "n_markets": 1434,
+      "share_with_trades": 0.0948,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 169302.41
+    },
+    {
+      "prop_type": "other_prop",
+      "month": "2026-10",
+      "n_markets": 1697,
+      "share_with_trades": 0.0707,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 115627.13
+    },
+    {
+      "prop_type": "other_prop",
+      "month": "2026-11",
+      "n_markets": 1282,
+      "share_with_trades": 0.0328,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 103424.11
+    },
+    {
+      "prop_type": "other_prop",
+      "month": "2026-12",
+      "n_markets": 25,
+      "share_with_trades": 0.0,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 0.0
+    },
+    {
+      "prop_type": "roshan",
+      "month": "2026-07",
+      "n_markets": 520,
+      "share_with_trades": 0.1096,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 1862.15
+    },
+    {
+      "prop_type": "roshan",
+      "month": "2026-08",
+      "n_markets": 629,
+      "share_with_trades": 0.1431,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 3635.9
+    },
+    {
+      "prop_type": "roshan",
+      "month": "2026-09",
+      "n_markets": 694,
+      "share_with_trades": 0.062,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 2545.12
+    },
+    {
+      "prop_type": "roshan",
+      "month": "2026-10",
+      "n_markets": 837,
+      "share_with_trades": 0.0251,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 98332.98
+    },
+    {
+      "prop_type": "roshan",
+      "month": "2026-11",
+      "n_markets": 627,
+      "share_with_trades": 0.0351,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 245694.83
+    },
+    {
+      "prop_type": "towers",
+      "month": "2026-07",
+      "n_markets": 520,
+      "share_with_trades": 0.0885,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 1100.59
+    },
+    {
+      "prop_type": "towers",
+      "month": "2026-08",
+      "n_markets": 629,
+      "share_with_trades": 0.1208,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 8140.15
+    },
+    {
+      "prop_type": "towers",
+      "month": "2026-09",
+      "n_markets": 694,
+      "share_with_trades": 0.0562,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 569.64
+    },
+    {
+      "prop_type": "towers",
+      "month": "2026-10",
+      "n_markets": 825,
+      "share_with_trades": 0.0327,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 17346.83
+    },
+    {
+      "prop_type": "towers",
+      "month": "2026-11",
+      "n_markets": 621,
+      "share_with_trades": 0.0531,
+      "median_trades_pre_horn": 0.0,
+      "total_volume_usd": 1587.45
+    }
+  ]
+}

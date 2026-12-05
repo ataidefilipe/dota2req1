@@ -1,0 +1,223 @@
+{
+  "generated_at": "2026-12-05T12:38:43Z",
+  "cutoff": "2026-07-01T00:00:00Z",
+  "docs": {
+    "fees": {
+      "url": "https://docs.polymarket.com/trading/fees",
+      "accessed_date": "2026-12-05",
+      "formula": "fee = C * feeRate * p * (1 - p)",
+      "sports_taker_fee_rate": 0.05,
+      "maker_fee_rate": 0.0
+    },
+    "maker_rebates": {
+      "url": "https://docs.polymarket.com/programs/maker-rebates",
+      "accessed_date": "2026-12-05",
+      "min_30d_weighted_volume_usd": 200000,
+      "tiers": {
+        "none_under_200k": 0.0,
+        "tier1_200k_1m": 0.03,
+        "tier2_1m_4m": 0.07,
+        "tier3_4m_10m": 0.1,
+        "tier4_10m_plus": 0.15
+      },
+      "note": "rebateRate=0.15 in Gamma feeSchedule matches Tier 4 ceiling; small accounts (<$200k 30d weighted maker volume) earn 0%."
+    },
+    "liquidity_rewards": {
+      "url": "https://docs.polymarket.com/programs/liquidity-rewards",
+      "accessed_date": "2026-12-05",
+      "min_payout_usd": 1.0,
+      "note": "Gamma exposes rewardsMinSize and rewardsMaxSpread; active daily reward pool requires non-empty clobRewards/rewardsConfig."
+    },
+    "trades_api": {
+      "url": "https://docs.polymarket.com/api-reference/feeds/list-trades",
+      "endpoint": "https://data-api.polymarket.com/v2/trades",
+      "taker_only_default": true,
+      "side_semantics": "When taker_only=true (default), each fill is served once on its taker side (BUY or SELL)."
+    }
+  },
+  "gamma_distribution": {
+    "overall": {
+      "n_events": 1461,
+      "n_markets": 30263,
+      "fee_rate": {
+        "0.03": 2395,
+        "0.05": 27862,
+        "0.01": 6
+      },
+      "taker_only": {
+        "True": 30263
+      },
+      "rebate_rate": {
+        "0.25": 2401,
+        "0.15": 27862
+      },
+      "fees_enabled": {
+        "True": 30263
+      },
+      "fee_type": {
+        "sports_fees_v2": 2395,
+        "sports_fees_v3": 27862,
+        "culture_fees": 6
+      },
+      "taker_base_fee": {
+        "1000": 30263
+      },
+      "maker_base_fee": {
+        "1000": 30263
+      },
+      "has_clob_rewards": {
+        "False": 29546,
+        "True": 717
+      },
+      "rewards_min_size": {
+        "50": 28047,
+        "30": 3,
+        "20": 909,
+        "0": 901,
+        "250": 278,
+        "500": 125
+      },
+      "rewards_max_spread": {
+        "4.5": 28959,
+        "0": 901,
+        "2.5": 403
+      },
+      "clob_rewards_non_empty": 717
+    },
+    "by_market_type": {
+      "map_winner": {
+        "n_markets": 2650,
+        "fee_rate": {
+          "0.03": 156,
+          "0.05": 2494
+        },
+        "taker_only": {
+          "True": 2650
+        },
+        "rebate_rate": {
+          "0.25": 156,
+          "0.15": 2494
+        },
+        "fees_enabled": {
+          "True": 2650
+        },
+        "fee_type": {
+          "sports_fees_v2": 156,
+          "sports_fees_v3": 2494
+        },
+        "taker_base_fee": {
+          "1000": 2650
+        },
+        "maker_base_fee": {
+          "1000": 2650
+        },
+        "has_clob_rewards": {
+          "False": 2634,
+          "True": 16
+        },
+        "rewards_min_size": {
+          "50": 2396,
+          "0": 177,
+          "250": 37,
+          "500": 40
+        },
+        "rewards_max_spread": {
+          "4.5": 2396,
+          "0": 177,
+          "2.5": 77
+        },
+        "clob_rewards_non_empty": 16
+      },
+      "other": {
+        "n_markets": 26374,
+        "fee_rate": {
+          "0.03": 2209,
+          "0.05": 24159,
+          "0.01": 6
+        },
+        "taker_only": {
+          "True": 26374
+        },
+        "rebate_rate": {
+          "0.25": 2215,
+          "0.15": 24159
+        },
+        "fees_enabled": {
+          "True": 26374
+        },
+        "fee_type": {
+          "sports_fees_v2": 2209,
+          "sports_fees_v3": 24159,
+          "culture_fees": 6
+        },
+        "taker_base_fee": {
+          "1000": 26374
+        },
+        "maker_base_fee": {
+          "1000": 26374
+        },
+        "has_clob_rewards": {
+          "False": 25684,
+          "True": 690
+        },
+        "rewards_min_size": {
+          "50": 24463,
+          "30": 3,
+          "20": 909,
+          "0": 698,
+          "250": 230,
+          "500": 71
+        },
+        "rewards_max_spread": {
+          "4.5": 25375,
+          "0": 698,
+          "2.5": 301
+        },
+        "clob_rewards_non_empty": 690
+      },
+      "series_winner": {
+        "n_markets": 1239,
+        "fee_rate": {
+          "0.03": 30,
+          "0.05": 1209
+        },
+        "taker_only": {
+          "True": 1239
+        },
+        "rebate_rate": {
+          "0.25": 30,
+          "0.15": 1209
+        },
+        "fees_enabled": {
+          "True": 1239
+        },
+        "fee_type": {
+          "sports_fees_v2": 30,
+          "sports_fees_v3": 1209
+        },
+        "taker_base_fee": {
+          "1000": 1239
+        },
+        "maker_base_fee": {
+          "1000": 1239
+        },
+        "has_clob_rewards": {
+          "False": 1228,
+          "True": 11
+        },
+        "rewards_min_size": {
+          "50": 1188,
+          "0": 26,
+          "250": 11,
+          "500": 14
+        },
+        "rewards_max_spread": {
+          "4.5": 1188,
+          "0": 26,
+          "2.5": 25
+        },
+        "clob_rewards_non_empty": 11
+      }
+    }
+  }
+}

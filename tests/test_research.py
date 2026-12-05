@@ -536,3 +536,194 @@ def test_premise_checks_structure_and_fee_math():
         assert v["clv_minus_fee_pp"] == pytest.approx(v["raw_clv_pp"] - v["mean_taker_fee_pp"], abs=0.02)
     assert set(res["since_cut_ll_by_volume_tercile"]) >= {"low", "mid", "high"}
     assert set(res["draft_beta"]) == {"before_cut", "since_cut"}
+
+
+# ============================================================== E10–E13 (T24)
+
+def test_e10_early_market_signal_vs_null():
+    from src.research import early_market
+    from src.research.preregistration import REGIME_START_TS
+
+    rng = np.random.default_rng(7)
+    n = 40
+    t0_base = REGIME_START_TS + 5 * DAY
+    pairs = []
+    trades_sig = []
+    trades_null = []
+    for i in range(n):
+        eid = f"ev_{i}"
+        mid = f"m_{i}"
+        t0 = t0_base + i * DAY
+        open_ts = t0 - 30 * 3600
+        # Modelo conhece o fechamento (pr_t0): fav = radiant quando p_mod > 0.5
+        p_mod = 0.70 if i % 2 == 0 else 0.30
+        pr_t0 = 0.68 if i % 2 == 0 else 0.32
+        pairs.append({
+            "market_id": mid, "event_id": eid, "game_number": 1,
+            "start_time": t0, "event_start": t0, "open_ts": open_ts,
+            "pr_t0": pr_t0, "p_model_asof_open": p_mod, "p_model_asof_h24": p_mod,
+            "p_model_asof_h6": p_mod, "p_model_predraft": p_mod,
+        })
+        fav = "radiant" if p_mod >= 0.5 else "dire"
+        other = "dire" if fav == "radiant" else "radiant"
+        # Sinal: trade antes de T-6h (H10a) + trades nos dois lados em [T-6h, T-5h] (H10b)
+        trades_sig.append({
+            "market_id": mid, "event_id": eid, "ts": t0 - 7 * 3600,
+            "side": "BUY", "outcome_side": fav, "price": 0.50, "size": 500.0, "size_usd": 250.0,
+        })
+        trades_sig.append({
+            "market_id": mid, "event_id": eid, "ts": t0 - 6 * 3600 + 60,
+            "side": "BUY", "outcome_side": fav, "price": 0.50, "size": 500.0, "size_usd": 250.0,
+        })
+        trades_sig.append({
+            "market_id": mid, "event_id": eid, "ts": t0 - 6 * 3600 + 120,
+            "side": "BUY", "outcome_side": other, "price": 0.50, "size": 500.0, "size_usd": 250.0,
+        })
+        # Nulo: preço de entrada igual ao fechamento (sem CLV líquido positivo)
+        p_null = float(np.clip(rng.uniform(0.65, 0.72), 0.15, 0.85))
+        trades_null.append({
+            "market_id": mid, "event_id": eid, "ts": t0 - 6 * 3600 + 60,
+            "side": "BUY", "outcome_side": fav, "price": p_null, "size": 500.0, "size_usd": 500.0 * p_null,
+        })
+
+    pdf = pd.DataFrame(pairs)
+    res_sig = early_market.run_e10(pdf, pd.DataFrame(trades_sig), n_perm=50, n_boot=200)
+    assert res_sig["H10a"]["passed"] is True
+    assert res_sig["H10b"]["estimate"] > 0.05
+    assert res_sig["H10b"]["p_value"] < 0.05
+
+    res_null = early_market.run_e10(pdf, pd.DataFrame(trades_null), n_perm=50, n_boot=200)
+    assert res_null["H10a"]["passed"] is False
+
+
+def test_e11_maker_markout_and_simulation():
+    from src.research import maker
+    from src.research.preregistration import REGIME_START_TS
+
+    rng = np.random.default_rng(19)
+    n = 30
+    t0_base = REGIME_START_TS + 5 * DAY
+    maps = []
+    trades = []
+    histories = {}
+    for i in range(n):
+        eid = f"mk_e_{i}"
+        mid = f"mk_m_{i}"
+        t0 = t0_base + i * DAY
+        horn = t0 + 600
+        y = float(i % 2 == 0)
+        p_horn = 0.55 if y == 1.0 else 0.45
+        pm = 0.70 if y == 1.0 else 0.30
+        maps.append({
+            "market_id": mid, "event_id": eid, "start_time": t0, "event_start": t0,
+            "horn_est": horn, "p_horn": p_horn, "y": y,
+            "p_model_asof_h6": pm, "p_model_predraft": pm,
+        })
+        histories[mid] = [(t0 - 6 * 3600, 0.50), (t0 - 3 * 3600, 0.50), (horn, p_horn)]
+        # Taker compra a 0.62 quando p_horn ~ 0.50 (maker vende caro -> markout positivo)
+        trades.append({
+            "market_id": mid, "event_id": eid, "ts": t0 - 3 * 3600,
+            "side": "BUY", "outcome_side": "radiant", "price": 0.62, "size": 50.0, "size_usd": 31.0,
+        })
+        # Taker vende a 0.38 (maker compra barato -> markout positivo)
+        trades.append({
+            "market_id": mid, "event_id": eid, "ts": t0 - 2 * 3600,
+            "side": "SELL", "outcome_side": "radiant", "price": 0.38, "size": 50.0, "size_usd": 19.0,
+        })
+
+    mdf = pd.DataFrame(maps)
+    tdf = pd.DataFrame(trades)
+    blend = {"a": 0.0, "b": 0.5, "c": 0.5, "fallback": False}
+    res = maker.run_e11(tdf, mdf, histories, blend, n_boot=200)
+    assert res["H11a"]["estimate"] > 0.05
+    assert res["H11a"]["p_value"] < 0.05
+    assert res["H11c"]["n"] == n
+    assert res["H11c"]["estimate"] > 0.02
+
+
+def test_e13_series_between_maps_convergence_vs_null():
+    from src.research import series_between_maps
+    from src.research.preregistration import REGIME_START_TS
+
+    s_lo, s_hi = series_between_maps.implied_band(0.55)
+    assert s_lo < s_hi
+    assert series_between_maps.deviation_from_band((s_lo + s_hi) / 2, 0.55) == 0.0
+
+    rows_conv = []
+    rows_null = []
+    base = REGIME_START_TS + DAY
+    for i in range(12):
+        eid = f"s_{i}"
+        for m in range(15):
+            ts = base + i * DAY + m * 60
+            rows_conv.append({"event_id": eid, "ts": ts, "s_price": s_hi + (0.08 if m < 3 else 0.005), "p2": 0.55})
+            rows_null.append({"event_id": eid, "ts": ts, "s_price": s_lo + 0.01, "p2": 0.55})
+
+    res_conv = series_between_maps.run_e13(pd.DataFrame(rows_conv), n_boot=200)
+    assert res_conv["H13a"]["passed"] is True
+    assert res_conv["H13b"]["estimate"] > 0.5
+
+    res_null = series_between_maps.run_e13(pd.DataFrame(rows_null), n_boot=200)
+    assert res_null["H13a"]["passed"] is False
+
+
+def test_run_research_e10_e13_synthetic(tmp_path):
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), "..", "scripts", "run_research.py")
+    spec = importlib.util.spec_from_file_location("run_research_e10", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    rep = mod.main(["--family", "e10_e13", "--synthetic", "--out-dir", str(tmp_path), "--n-boot", "100"])
+    assert rep["family"] == "e10_e13"
+    assert set(rep["primary"]) == {"H10b", "H11a", "H11b", "H11c", "H13b"}
+    assert (tmp_path / "research_e10_e13_synthetic.json").exists()
+    assert (tmp_path / "RESUMO_e10_e13_synthetic.md").exists()
+
+
+def test_t22_asof_no_leakage_after_entry():
+    from src.evaluation.synthetic import generate_pro_scene
+    from src.research.asof import compute_asof_predictions
+
+    matches = generate_pro_scene(n_days=90, matches_per_day=8, seed=23)
+    target = matches[-1]
+    t0 = int(target["start_time"])
+    t_entry = t0 - 6 * 3600
+
+    # Adiciona uma partida que COMEÇA antes da entrada, mas TERMINA depois de t_entry
+    mid_leak = 999_001
+    leak_match = dict(target)
+    leak_match["match_id"] = mid_leak
+    leak_match["start_time"] = t_entry - 600
+    leak_match["duration"] = 3600  # end_time = t_entry + 3000 > t_entry
+    leak_match["radiant_win"] = not bool(target["radiant_win"])
+    leak_match["rad_account_ids"] = [91, 92, 93, 94, 95]
+
+    q = [{"match_id": int(target["match_id"]), "horizon": "h6", "t_entry": t_entry}]
+    base_pred = compute_asof_predictions(matches, q, min_train=100)
+    with_future = compute_asof_predictions(matches + [leak_match], q, min_train=100)
+    key = (int(target["match_id"]), "h6")
+    assert key in base_pred and key in with_future
+    assert base_pred[key] == pytest.approx(with_future[key], abs=1e-12)
+
+
+def test_fit_frozen_blend_pre_cutoff_reads_market_residual_keys():
+    from src.research.maker import fit_frozen_blend_pre_cutoff
+    from src.research.preregistration import REGIME_START_TS
+
+    rng = np.random.default_rng(31)
+    n = 150
+    z = rng.normal(0, 1, n)
+    p_mkt = sigmoid(z + rng.normal(0, 0.4, n))
+    p_mod = sigmoid(z + rng.normal(0, 0.2, n))
+    y = (rng.random(n) < sigmoid(z)).astype(float)
+    df = pd.DataFrame({
+        "event_id": [f"e_{i}" for i in range(n)],
+        "event_start": REGIME_START_TS - (n - np.arange(n)) * DAY,
+        "p_market": p_mkt,
+        "p_model_predraft": p_mod,
+        "y": y,
+    })
+    bp = fit_frozen_blend_pre_cutoff(df, cutoff_ts=REGIME_START_TS)
+    assert bp["fallback"] is False
+    assert bp["n_fit"] == n
+    assert bp["c"] > 0.1

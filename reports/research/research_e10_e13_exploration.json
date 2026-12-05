@@ -1,0 +1,187 @@
+{
+  "generated_at": "2026-12-05T13:22:58Z",
+  "family": "e10_e13",
+  "phase": "exploration",
+  "synthetic": false,
+  "regime_start": "2026-07-01T00:00:00Z",
+  "holdout_start": "2026-12-03T00:00:00Z",
+  "n_maps": 731,
+  "blend_params_pre_cutoff": {
+    "a": 0.1024,
+    "b": 0.7543,
+    "c": 0.228,
+    "n_fit": 1189,
+    "fallback": false
+  },
+  "gates": {
+    "H10a": {
+      "n": 355,
+      "min_volume_usd": 200.0,
+      "min_share": 0.3,
+      "share_ge_min_vol": 0.0338,
+      "median_volume_usd": 0.0,
+      "mean_volume_usd": 58.98,
+      "passed": false
+    },
+    "H10c": {
+      "reason": "portão H10a falhou"
+    },
+    "H13a": {
+      "n": 291,
+      "n_qualifying": 22,
+      "share_ge_cost": 0.0756,
+      "min_share": 0.2,
+      "passed": false
+    }
+  },
+  "primary": {
+    "H10b": {
+      "n": 0,
+      "estimate": null,
+      "p_value": null,
+      "reason": "portão H10a falhou",
+      "hid": "H10b",
+      "experiment": "E10",
+      "statement": "CLV executável no mercado cedo (open, T−24h, T−6h) é maior que o do placebo",
+      "statistic": "média(CLV_exec) − média(placebo)",
+      "alternative": "greater",
+      "min_effect": 0.01,
+      "p_holm": null,
+      "survives": false,
+      "status": "sem dados"
+    },
+    "H11a": {
+      "estimate": 0.05023,
+      "ci95": [
+        0.03927,
+        0.06109
+      ],
+      "p_value": 0.0005,
+      "alternative": "greater",
+      "n_boot": 2000,
+      "n": 208974,
+      "total_volume_usd": 59881668.01,
+      "m_300s_wmean": 0.00359,
+      "m_3600s_wmean": 0.00598,
+      "m_settle_wmean": 0.01097,
+      "hid": "H11a",
+      "experiment": "E11",
+      "statement": "Prover liquidez pré-jogo em Dota dá markout positivo no horn, sem modelo",
+      "statistic": "média ponderada de m_horn sobre trades pré-jogo",
+      "min_effect": 0.005,
+      "p_holm": 0.0015,
+      "survives": true,
+      "status": "candidata"
+    },
+    "H11b": {
+      "estimate": 0.06718,
+      "ci95": [
+        0.03537,
+        0.09969
+      ],
+      "p_value": 0.0005,
+      "alternative": "greater",
+      "n_boot": 2000,
+      "n": 208974,
+      "n_concorda": 68008,
+      "n_discorda": 140966,
+      "mean_concorda": 0.09418,
+      "mean_discorda": 0.027,
+      "hid": "H11b",
+      "experiment": "E11",
+      "statement": "Fills em que o modelo concorda têm markout no horn maior do que quando discorda",
+      "statistic": "média(m_horn | concorda) − média(m_horn | discorda)",
+      "min_effect": 0.0,
+      "p_holm": 0.0015,
+      "survives": true,
+      "status": "candidata"
+    },
+    "H11c": {
+      "estimate": -0.05964,
+      "ci95": [
+        -0.14007,
+        0.02909
+      ],
+      "p_value": 0.91154,
+      "alternative": "greater",
+      "n_boot": 2000,
+      "n": 680,
+      "delta": 0.02,
+      "total_pnl_usd": -1190.22,
+      "total_risk_usd": 40898.17,
+      "mean_fills_per_map": 2.2,
+      "hid": "H11c",
+      "experiment": "E11",
+      "statement": "Estratégia maker simulada (p_justo ± 2 pp, T−6h até horn−2min) tem ROI ≥ +2%",
+      "statistic": "ROI médio por mapa",
+      "min_effect": 0.02,
+      "p_holm": 0.91154,
+      "survives": false,
+      "status": "não significativa"
+    },
+    "H13b": {
+      "n": 0,
+      "estimate": null,
+      "p_value": null,
+      "reason": "portão H13a falhou",
+      "hid": "H13b",
+      "experiment": "E13",
+      "statement": "Desvios série × mapa entre mapas (BO3 1-0) convergem em 10 min",
+      "statistic": "média da fração de convergência em 10 min",
+      "alternative": "greater",
+      "min_effect": 0.5,
+      "p_holm": null,
+      "survives": false,
+      "status": "sem dados"
+    }
+  },
+  "secondary": {
+    "H11c_sensitivity": {
+      "delta_1pp": {
+        "estimate": -0.03377,
+        "ci95": [
+          -0.10529,
+          0.03763
+        ],
+        "p_value": 0.8024,
+        "alternative": "greater",
+        "n_boot": 500,
+        "n": 711,
+        "delta": 0.01,
+        "total_pnl_usd": 53.05,
+        "total_risk_usd": 47998.48,
+        "mean_fills_per_map": 2.54
+      },
+      "delta_2pp": {
+        "estimate": -0.05964,
+        "ci95": [
+          -0.14095,
+          0.03565
+        ],
+        "p_value": 0.8982,
+        "alternative": "greater",
+        "n_boot": 500,
+        "n": 680,
+        "delta": 0.02,
+        "total_pnl_usd": -1190.22,
+        "total_risk_usd": 40898.17,
+        "mean_fills_per_map": 2.2
+      },
+      "delta_3pp": {
+        "estimate": -0.03925,
+        "ci95": [
+          -0.12986,
+          0.05408
+        ],
+        "p_value": 0.78044,
+        "alternative": "greater",
+        "n_boot": 500,
+        "n": 621,
+        "delta": 0.03,
+        "total_pnl_usd": 250.5,
+        "total_risk_usd": 32619.6,
+        "mean_fills_per_map": 1.89
+      }
+    }
+  }
+}

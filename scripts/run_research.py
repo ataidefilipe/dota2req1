@@ -28,12 +28,13 @@ import pandas as pd
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from src.model.market_residual import confidence_from_rd, fit_market_blend  # noqa: E402
-from src.research import clv, diagnostics, draft_reaction, roster_patch, series_coherence  # noqa: E402
+from src.research import clv, diagnostics, draft_reaction, early_market, maker, roster_patch, series_between_maps, series_coherence  # noqa: E402
 from src.research.match_context import attach_context, build_match_context, standin_indicator  # noqa: E402
 from src.research.preregistration import (  # noqa: E402
-    HOLDOUT_START, PRIMARY_HYPOTHESES, apply_holm, candidate_ids, confirmation_verdict, phase_frame,
+    E10_E13_HYPOTHESES, HOLDOUT_START, PRIMARY_HYPOTHESES, REGIME_START, REGIME_START_TS,
+    apply_holm, candidate_ids, confirmation_verdict, phase_frame,
 )
-from src.research.stats import logit  # noqa: E402
+from src.research.stats import logit, sigmoid  # noqa: E402
 
 
 def _jsonable(obj: Any) -> Any:
@@ -199,10 +200,174 @@ def summary_markdown(phase: str, report: Dict[str, Any]) -> str:
 
 # ------------------------------------------------------------------------ main
 
+def _synthetic_e10_e13_inputs(n_events: int = 80, seed: int = 17):
+    rng = np.random.default_rng(seed)
+    base_ts = REGIME_START_TS + 10 * 86400
+    pairs_rows = []
+    trades_rows = []
+    histories: Dict[str, List[Tuple[int, float]]] = {}
+    between_rows = []
+
+    for i in range(n_events):
+        eid = f"syn_ev_{i}"
+        mid = f"syn_m_{i}"
+        t0 = base_ts + i * 86400
+        open_ts = t0 - 30 * 3600
+        horn_ts = t0 + 600
+        z = float(rng.normal(0, 0.8))
+        p_true = float(sigmoid(np.array([z]))[0])
+        y = float(rng.random() < p_true)
+        p_t0 = float(np.clip(p_true + rng.normal(0, 0.04), 0.1, 0.9))
+        pm_asof = float(np.clip(p_true + rng.normal(0, 0.03), 0.1, 0.9))
+        pairs_rows.append({
+            "market_id": mid, "event_id": eid, "game_number": 1,
+            "start_time": t0, "event_start": t0, "open_ts": open_ts, "horn_est": horn_ts,
+            "y": y, "p_market": p_t0, "pr_t0": p_t0, "p_horn": p_t0,
+            "p_model": pm_asof, "p_model_predraft": pm_asof,
+            "p_model_asof_open": pm_asof, "p_model_asof_h24": pm_asof, "p_model_asof_h6": pm_asof,
+        })
+        histories[mid] = [(open_ts, 0.5), (t0 - 6 * 3600, 0.5), (horn_ts, p_t0)]
+        fav = "radiant" if pm_asof >= 0.5 else "dire"
+        p_fav_t0 = p_t0 if fav == "radiant" else 1.0 - p_t0
+        for h_off in (open_ts + 300, t0 - 24 * 3600 + 300, t0 - 6 * 3600 + 300):
+            p_tr = float(np.clip(p_fav_t0 - 0.08, 0.15, 0.85))
+            trades_rows.append({
+                "market_id": mid, "event_id": eid, "ts": h_off,
+                "side": "BUY", "outcome_side": fav, "price": p_tr, "size": 300.0, "size_usd": 300.0 * p_tr,
+            })
+            trades_rows.append({
+                "market_id": mid, "event_id": eid, "ts": h_off + 60,
+                "side": "SELL", "outcome_side": fav, "price": float(np.clip(p_tr - 0.03, 0.10, 0.85)),
+                "size": 100.0, "size_usd": 40.0,
+            })
+
+        # Entre mapas (BO3 em 1-0)
+        p2 = 0.55
+        s_lo, s_hi = series_between_maps.implied_band(p2)
+        for m_idx in range(15):
+            ts_m = t0 + 3600 + m_idx * 60
+            s_val = float(s_hi + 0.08) if m_idx < 4 else float(s_hi - 0.01)
+            between_rows.append({"event_id": eid, "ts": ts_m, "s_price": s_val, "p2": p2})
+
+    return pd.DataFrame(pairs_rows), pd.DataFrame(trades_rows), histories, pd.DataFrame(between_rows)
+
+
+def _load_histories_jsonl(path: Optional[str]) -> Dict[str, List[Tuple[int, float]]]:
+    if not path or not os.path.exists(path):
+        return {}
+    out: Dict[str, List[Tuple[int, float]]] = {}
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            pts = sorted((int(p[0]), float(p[1])) for p in (rec.get("history") or []))
+            if pts:
+                out[str(rec["market_id"])] = pts
+    return out
+
+
+def _summary_e10_e13_markdown(phase: str, report: Dict[str, Any]) -> str:
+    lines = [
+        f"# Pesquisa E10–E13 — resumo da fase `{phase}`", "",
+        f"Gerado em {report['generated_at']} · mapas pós-corte ({REGIME_START}): {report['n_maps']} · "
+        f"corte do holdout: {HOLDOUT_START}", "",
+    ]
+    if report.get("synthetic"):
+        lines += ["> **Dados sintéticos** — smoke test do pipeline; não é evidência sobre o mercado real.", ""]
+    gates = report.get("gates") or {}
+    if gates:
+        lines += ["## Portões e diagnósticos", ""]
+        for gid, g in gates.items():
+            lines.append(f"* **{gid}:** passed={g.get('passed')} · details={json.dumps(g, ensure_ascii=False)}")
+        lines.append("")
+    lines += ["## Hipóteses primárias (família E10–E13)", "",
+              "| ID | Estatística | IC95 | p | p Holm | n | Status |", "|---|---|---|---|---|---|---|"]
+    for h in E10_E13_HYPOTHESES:
+        r = report["primary"].get(h.hid)
+        if r is None:
+            continue
+        lines.append(f"| {h.hid} | {_fmt(r.get('estimate'))} | {_fmt(r.get('ci95'))} | {_fmt(r.get('p_value'))} | "
+                     f"{_fmt(r.get('p_holm'))} | {r.get('n', '—')} | {r.get('status') or r.get('reason') or ''} |")
+    lines += ["", "Detalhes completos no JSON da mesma fase.", ""]
+    return "\n".join(lines)
+
+
+def _run_e10_e13(args) -> Dict[str, Any]:
+    if args.synthetic:
+        pairs_all, trades_df, histories, between_df = _synthetic_e10_e13_inputs(n_events=40)
+        phase = "all"
+    else:
+        pairs_all = pd.read_csv(args.pairs)
+        trades_df = pd.read_parquet(args.trades) if args.trades and args.trades.endswith(".parquet") and os.path.exists(args.trades) else (
+            pd.read_csv(args.trades) if args.trades and os.path.exists(args.trades) else pd.DataFrame()
+        )
+        histories = _load_histories_jsonl(args.histories)
+        between_df = pd.read_csv(args.between_maps) if args.between_maps and os.path.exists(args.between_maps) else pd.DataFrame()
+        phase = args.phase
+
+    blend_params = maker.fit_frozen_blend_pre_cutoff(pairs_all, cutoff_ts=args.regime_cut)
+    df_phase = phase_frame(pairs_all, phase, "start_time")
+    ts_col = "event_start" if "event_start" in df_phase.columns else "start_time"
+    df_regime = df_phase[pd.to_numeric(df_phase[ts_col], errors="coerce") >= args.regime_cut].copy()
+    if not trades_df.empty and not df_regime.empty:
+        valid_mids = set(df_regime["market_id"].astype(str))
+        trades_regime = trades_df[trades_df["market_id"].astype(str).isin(valid_mids)].copy()
+    else:
+        trades_regime = pd.DataFrame()
+
+    if not between_df.empty and not args.synthetic:
+        b_col = "event_start" if "event_start" in between_df.columns else "ts"
+        between_df = phase_frame(between_df, phase, b_col)
+        between_df = between_df[pd.to_numeric(between_df[b_col], errors="coerce") >= args.regime_cut].copy()
+
+    n_perm = 40 if args.synthetic else min(args.n_boot, 200)
+    e10_res = early_market.run_e10(df_regime, trades_regime, n_perm=n_perm, n_boot=args.n_boot)
+    e11_res = maker.run_e11(trades_regime, df_regime, histories, blend_params, n_boot=args.n_boot)
+    e13_res = series_between_maps.run_e13(between_df, n_boot=args.n_boot)
+
+    raw_primary = {
+        "H10b": e10_res["H10b"],
+        "H11a": e11_res["H11a"],
+        "H11b": e11_res["H11b"],
+        "H11c": e11_res["H11c"],
+        "H13b": e13_res["H13b"],
+    }
+    report: Dict[str, Any] = {
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "family": "e10_e13",
+        "phase": phase,
+        "synthetic": bool(args.synthetic),
+        "regime_start": REGIME_START,
+        "holdout_start": HOLDOUT_START,
+        "n_maps": int(len(df_regime)),
+        "blend_params_pre_cutoff": blend_params,
+        "gates": {"H10a": e10_res["H10a"], "H10c": e10_res["H10c"], "H13a": e13_res["H13a"]},
+        "primary": apply_holm(raw_primary, hypotheses=E10_E13_HYPOTHESES),
+        "secondary": {"H11c_sensitivity": e11_res.get("H11c_sensitivity")},
+    }
+    report = _jsonable(report)
+    os.makedirs(args.out_dir, exist_ok=True)
+    tag = "synthetic" if args.synthetic else phase
+    with open(os.path.join(args.out_dir, f"research_e10_e13_{tag}.json"), "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2, ensure_ascii=False)
+    md = _summary_e10_e13_markdown(tag, report)
+    with open(os.path.join(args.out_dir, f"RESUMO_e10_e13_{tag}.md"), "w", encoding="utf-8") as f:
+        f.write(md)
+    print(md)
+    return report
+
+
 def main(argv: Optional[List[str]] = None) -> Dict[str, Any]:
-    parser = argparse.ArgumentParser(description="Pesquisa E1–E9: hipóteses pré-registradas + diagnósticos")
+    parser = argparse.ArgumentParser(description="Pesquisa E1–E13: hipóteses pré-registradas + diagnósticos")
+    parser.add_argument("--family", choices=["e1_e9", "e10_e13"], default="e1_e9")
     parser.add_argument("--pairs", default=os.path.join("reports", "market_model_pairs.csv"))
     parser.add_argument("--series", default=os.path.join("reports", "series_pairs.csv"))
+    parser.add_argument("--trades", default=os.path.join("data", "research", "trades", "trades.parquet"))
+    parser.add_argument("--histories", default=os.path.join("data", "research", "price_histories.jsonl"))
+    parser.add_argument("--between-maps", default=os.path.join("reports", "series_between_maps.csv"))
+    parser.add_argument("--regime-cut", type=int, default=REGIME_START_TS)
     parser.add_argument("--phase", choices=["exploration", "confirmation", "all"], default="exploration")
     parser.add_argument("--out-dir", default=os.path.join("reports", "research"))
     parser.add_argument("--n-boot", type=int, default=2000)
@@ -211,6 +376,9 @@ def main(argv: Optional[List[str]] = None) -> Dict[str, Any]:
     parser.add_argument("--synthetic", action="store_true", help="Smoke test com cenário sintético")
     parser.add_argument("--synthetic-days", type=int, default=200)
     args = parser.parse_args(argv)
+
+    if args.family == "e10_e13":
+        return _run_e10_e13(args)
 
     pairs, series, matches = load_inputs(args)
     pairs = with_context(pairs, matches)

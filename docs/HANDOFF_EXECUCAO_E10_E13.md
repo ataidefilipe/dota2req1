@@ -364,10 +364,14 @@ Formato: o quê → onde roda → saídas → pronto quando.
   portões (H10a, H13a, E12) e qualquer desvio do pré-registro, com o motivo.
 * **Nunca:** dados brutos com `account_id`, credenciais ou ordens reais.
 
-### Resultados de T29 (a preencher pelo agente)
+### Resultados de T29 (preenchido em 2026-12-05)
 
 | Item | Valor | Fonte (URL, data) |
 |---|---|---|
-| Taxa de taker em mercados de Dota | | |
-| Taxa de maker / rebate | | |
-| Recompensas de liquidez em Dota | | |
+| Taxa de taker em mercados de Dota | `fee = C × feeRate × p × (1 − p)`, com `feeRate = 0,05` (`sports_fees_v3`, 92,1% dos 30.263 mercados desde 2026-07-01; `0,03` em 7,9% antigos `sports_fees_v2`), `takerOnly = true` em 100% | https://docs.polymarket.com/trading/fees (2026-12-05) e Gamma API (`reports/research/fees_rewards.json`) |
+| Taxa de maker / rebate | Taxa de maker = `0%`. Rebate = `0%` para contas com `< $200.000` de volume ponderado de maker em 30 dias (`Tier None`); tiers pagam 3% ($200k–$1M), 7% ($1M–$4M), 10% ($4M–$10M) e 15% (≥ $10M; campo `rebateRate=0.15` na Gamma reflete o teto) | https://docs.polymarket.com/programs/maker-rebates (2026-12-05) e Gamma API |
+| Recompensas de liquidez em Dota | Pagamento mínimo de `$1`/dia; na Gamma apenas 717/30.263 mercados (2,4%) e 16/2.650 `map_winner` (0,6%) tiveram `clobRewards` não vazio (`rewardsMinSize=50` e `rewardsMaxSpread=4.5` aparecem como padrão estático) | https://docs.polymarket.com/programs/liquidity-rewards (2026-12-05) e Gamma API |
+
+**Nota T25 (Railway, `reports/research/railway_execution.json`):** em 577 snapshots (`pre_outcome0`, `entry`, `horn`, `g60`, `g180`, `g300`), o custo de entrada como taker (`meio spread + taxa de taker`) perto do draft (`pre_outcome0`) e do `horn` tem mediana de **1,74 pp** e **1,67 pp** (média **3,10 pp** e **2,98 pp**). Como supera **1,5 pp** (e a meta de `< 0,5 pp`), confirma-se que **H1b/H4 também estão mortas por custo de execução como taker**.
+
+**Nota T21/E11 (semântica de lado em `/v2/trades`):** `https://docs.polymarket.com/api-reference/feeds/list-trades` (acesso em 2026-12-05) confirma que com `taker_only=true` (padrão) cada fill é retornado uma única vez do **lado do taker** (`BUY` ou `SELL`).
