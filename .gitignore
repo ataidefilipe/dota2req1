@@ -77,3 +77,8 @@ scratch/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Dados brutos de pesquisa E10–E13 (trades, livros, export do Railway): nunca versionar (LGPD/volume)
+data/railway_export/
+data/research/
+reports/research/raw/

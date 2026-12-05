@@ -215,3 +215,9 @@ torneio/volume, ROI por faixa, E9 no log-loss global.
 * **E5 (subconjunto Polymarket, `4.416` jogos):** `pro_lr_full` caiu de `0.674 / 0.6413` globais para `0.6455` AUC / `0.6589` log-loss (`--premium-weight 2`: `0.6588`), confirmando inflação do AUC global por ligas menores.
 * **E8 (Glicko estendido):** melhor combinação `rd_growth_per_day=8.0`, `init_rd=250.0`, `patch_rd_bump=0.0` (`0.65236`).
 * **E9 (pares de heróis):** `pro_lr_pairs` deu `0.6423` vs `0.6426` no walk-forward global (`49.348` jogos) e `oos_delta = −0.00186` vs `−0.00139` no blend, ainda sem significância OOS (`IC95 [−0.00671; +0.00303]`).
+
+**Avaliação pós-exploração e emenda (2026-12-03, holdout ainda vazio):** ver
+[`AVALIACAO_EXPLORACAO_E1_E9.md`](AVALIACAO_EXPLORACAO_E1_E9.md). Resumo: H1b e H4 existem só no regime
+ilíquido (até jun/2026); desde 2026-07-01 (mercado ~75× maior em volume total, que inclui o in-play) o γ do H4 é `+0,04` e o
+CLV líquido em T−6h é `+1,3 pp` com ROI ≈ 0. A confirmação de H1b/H4 passa a ser descritiva (seção 5 da
+avaliação), e a única frente nova é o E10 (mercado cedo, com execução real e modelo as-of).

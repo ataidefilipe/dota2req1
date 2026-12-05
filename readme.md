@@ -21,6 +21,10 @@ O **Aegis Draft** é um sistema completo de inteligência artificial preditiva e
 > (CLV, stand-ins, draft, patch, série × mapa) está em [docs/PLANO_PESQUISA_E1_E9.md](docs/PLANO_PESQUISA_E1_E9.md),
 > com as tasks em [docs/TASKS_PESQUISA_T10_T20.md](docs/TASKS_PESQUISA_T10_T20.md) e o passo a passo de
 > validação em [docs/RUNBOOK_VALIDACAO_PESQUISA.md](docs/RUNBOOK_VALIDACAO_PESQUISA.md).
+> A exploração (1.920 mapas) achou duas candidatas, mas elas sumiram quando o mercado ficou líquido (desde jul/2026); avaliação e próximos passos em
+> [docs/AVALIACAO_EXPLORACAO_E1_E9.md](docs/AVALIACAO_EXPLORACAO_E1_E9.md).
+> Premissas revisadas, pré-registro das frentes E10–E13 (mercado cedo, maker, props, série × mapa) e tasks
+> para o agente de execução: [docs/HANDOFF_EXECUCAO_E10_E13.md](docs/HANDOFF_EXECUCAO_E10_E13.md).
 
 ---
 

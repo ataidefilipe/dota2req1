@@ -490,3 +490,49 @@ def test_confirmation_phase_requires_exploration(tmp_path):
         json.dump({"primary": {"H1": {"survives": False}}}, f)
     rep = mod.main(["--pairs", str(csv), "--phase", "confirmation", "--no-context", "--out-dir", str(tmp_path / "o")])
     assert rep["candidates"] == [] and rep["verdict"] == {}
+
+
+# ============================================================== premissas (scripts/research_robustness.py)
+
+def _premise_frame(n_events=200, seed=11):
+    rng = np.random.default_rng(seed)
+    n = 2 * n_events
+    k = np.arange(n) // 2
+    z = rng.normal(0, 1, n)
+    y = (rng.random(n) < sigmoid(z)).astype(float)
+    teams = [f"T{i}" for i in range(12)]
+    p_mkt = sigmoid(z + rng.normal(0, 0.3, n))
+    return pd.DataFrame({
+        "event_id": [f"e{i}" for i in k],
+        "event_start": 1_760_000_000 + k * DAY // 2,
+        "game_number": np.where(np.arange(n) % 2 == 0, 1, 2),
+        "team_a": [teams[i % 12] for i in k],
+        "team_b": [teams[(5 * i + 1) % 12] for i in k],
+        "volume_usd": rng.lognormal(11, 1, n),
+        "y": y, "a_won": y.astype(int),
+        "p_t0": p_mkt, "pr_t0": p_mkt, "p_market": p_mkt,
+        "p_model": sigmoid(z + rng.normal(0, 0.5, n)),
+        "p_model_predraft": sigmoid(z + rng.normal(0, 0.6, n)),
+        "pr_h6": sigmoid(z + rng.normal(0, 0.6, n)),
+        "pr_pre_draft": sigmoid(z + rng.normal(0, 0.4, n)),
+        "pr_horn": p_mkt,
+        "draft_window_s": 600.0,
+    })
+
+
+def test_premise_checks_structure_and_fee_math():
+    import importlib.util
+    path = os.path.join(os.path.dirname(__file__), "..", "scripts", "research_robustness.py")
+    spec = importlib.util.spec_from_file_location("research_robustness_t", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    df = _premise_frame()
+    res = mod.premise_checks(df, float(df["event_start"].median()), n_boot=50)
+    assert set(res) == {"popular_team_bias", "favorite_longshot", "since_cut_ll_by_volume_tercile",
+                        "taker_fee_vs_clv_h6", "selective_rule_outcome_minus_price", "draft_beta"}
+    assert res["popular_team_bias"]["all"]["n"] > 0
+    for v in res["taker_fee_vs_clv_h6"].values():
+        assert 0 < v["mean_taker_fee_pp"] <= 1.25  # máximo de 0,05·p·(1−p) é 1,25 pp
+        assert v["clv_minus_fee_pp"] == pytest.approx(v["raw_clv_pp"] - v["mean_taker_fee_pp"], abs=0.02)
+    assert set(res["since_cut_ll_by_volume_tercile"]) >= {"low", "mid", "high"}
+    assert set(res["draft_beta"]) == {"before_cut", "since_cut"}

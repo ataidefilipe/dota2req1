@@ -13,6 +13,8 @@ Toda task é implementada sem rede e sem o banco real; a validação com dados r
 
 **Situação em 2026-12-03:** T10–T20 implementadas e validadas na fase de exploração com dados reais (`1.920` mapas / `807` séries até `2026-12-02`, `130` testes passando). Aguardando acúmulo do holdout (`≥ 2026-12-03`, meta ≥ 300 mapas) para confirmação de `H1b` e `H4`.
 
+**Avaliação pós-exploração (2026-12-03):** H1b e H4 não têm efeito no regime atual (desde 2026-07-01); a confirmação virou descritiva e as próximas tasks propostas (T21–T24, frente E10 — mercado cedo) estão em [`AVALIACAO_EXPLORACAO_E1_E9.md`](AVALIACAO_EXPLORACAO_E1_E9.md), seção 7. Depois da revisão de premissas, as frentes viraram E10–E13 e as tasks, T21–T30: ver [`HANDOFF_EXECUCAO_E10_E13.md`](HANDOFF_EXECUCAO_E10_E13.md).
+
 **Ajustes de método feitos durante a implementação** (antes de qualquer dado real; ver seção 3.3 do
 plano): H1b passou a comparar com placebo (o CLV bruto é positivo até para modelo aleatório quando o
 preço cedo reverte à média); H6 usa confiança padronizada; E4 usa preço do horn com margem de 5 min.
