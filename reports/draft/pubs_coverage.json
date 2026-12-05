@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-05T16:04:53+00:00",
+  "pubs_dir": "data\\research\\pubs",
+  "total_matches": 1104525,
+  "by_patch": {
+    "58": {
+      "matches": 48792,
+      "first_ts": 1764450279,
+      "last_ts": 1765846233,
+      "heroes_seen": 127,
+      "hero_games_min": 193,
+      "hero_games_median": 3106,
+      "avg_rank_tier_mean": 75.0
+    },
+    "59": {
+      "matches": 294200,
+      "first_ts": 1765846259,
+      "last_ts": 1774313445,
+      "heroes_seen": 127,
+      "hero_games_min": 3269,
+      "hero_games_median": 21319,
+      "avg_rank_tier_mean": 75.0
+    },
+    "60": {
+      "matches": 719533,
+      "first_ts": 1774313461,
+      "last_ts": 1794976051,
+      "heroes_seen": 127,
+      "hero_games_min": 4463,
+      "hero_games_median": 51145,
+      "avg_rank_tier_mean": 75.0
+    },
+    "61": {
+      "matches": 42000,
+      "first_ts": 1795046404,
+      "last_ts": 1796184930,
+      "heroes_seen": 127,
+      "hero_games_min": 608,
+      "hero_games_median": 2928,
+      "avg_rank_tier_mean": 75.0
+    }
+  },
+  "last_run": {
+    "source": "explorer",
+    "since": "2026-11-01",
+    "until": 1796256000,
+    "min_rank": 75,
+    "requests": 32,
+    "collected": 95999,
+    "written_new": 95999
+  }
+}

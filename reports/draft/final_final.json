@@ -1,0 +1,320 @@
+{
+  "experiment": "FINAL",
+  "title": "Teste final congelado (set–nov/2026)",
+  "phase": "final",
+  "generated_at": "2026-12-05T16:17:25+00:00",
+  "n_matches": 55602,
+  "n_folds": 4,
+  "months": [
+    "2026-09",
+    "2026-10",
+    "2026-11",
+    "2026-12"
+  ],
+  "n_eval": 1512,
+  "eval_from": 1788253473,
+  "eval_to": 1796249281,
+  "baseline": {
+    "spec": {
+      "builder": {},
+      "model": {
+        "kind": "lr",
+        "features": "base",
+        "use_heroes": true,
+        "c_hero": 0.003
+      },
+      "weights": {
+        "community": 0.5,
+        "premium": 1.0,
+        "recency_half_life_days": 0.0
+      },
+      "needs_pubs": false
+    },
+    "summary": {
+      "n": 1512,
+      "log_loss": 0.63047,
+      "brier": 0.22041,
+      "ece": 0.02468,
+      "pred_std": 0.1698,
+      "auc": 0.69784
+    },
+    "by_cut_log_loss": {
+      "tier=premium": null,
+      "tier=professional": 0.62942,
+      "tier=other": 0.68258,
+      "game=1": 0.62175,
+      "game=2": 0.6413,
+      "game=3+": 0.63743,
+      "patch_age=0-14d": 0.67036,
+      "patch_age=15-45d": null,
+      "patch_age=>45d": 0.62608,
+      "polymarket": 0.64261
+    }
+  },
+  "variants": {
+    "D9:recency_365": {
+      "spec": {
+        "builder": {},
+        "model": {
+          "kind": "lr",
+          "features": "base",
+          "use_heroes": true,
+          "c_hero": 0.003
+        },
+        "weights": {
+          "community": 0.5,
+          "premium": 1.0,
+          "recency_half_life_days": 365.0
+        },
+        "needs_pubs": false
+      },
+      "summary": {
+        "n": 1512,
+        "log_loss": 0.63041,
+        "brier": 0.22036,
+        "ece": 0.02538,
+        "pred_std": 0.1737,
+        "auc": 0.6979
+      },
+      "vs_baseline": {
+        "delta_log_loss": {
+          "n": 1512,
+          "n_groups": 794,
+          "mean": -6.4e-05,
+          "ci_low": -0.001466,
+          "ci_high": 0.001418,
+          "p_less": 0.4578
+        },
+        "delta_ece": 0.00069,
+        "by_cut": {
+          "tier=premium": {
+            "n": 0,
+            "mean": null
+          },
+          "tier=professional": {
+            "n": 1482,
+            "n_groups": 764,
+            "mean": -0.000158,
+            "ci_low": -0.001538,
+            "ci_high": 0.001196,
+            "p_less": 0.4311,
+            "base_log_loss": 0.62942
+          },
+          "tier=other": {
+            "n": 30,
+            "n_groups": 30,
+            "mean": 0.004609,
+            "ci_low": -0.005811,
+            "ci_high": 0.014578,
+            "p_less": 0.7984,
+            "base_log_loss": 0.68258
+          },
+          "game=1": {
+            "n": 794,
+            "n_groups": 794,
+            "mean": -0.000332,
+            "ci_low": -0.002175,
+            "ci_high": 0.001932,
+            "p_less": 0.3872,
+            "base_log_loss": 0.62175
+          },
+          "game=2": {
+            "n": 500,
+            "n_groups": 500,
+            "mean": -0.000261,
+            "ci_low": -0.002698,
+            "ci_high": 0.002044,
+            "p_less": 0.4072,
+            "base_log_loss": 0.6413
+          },
+          "game=3+": {
+            "n": 218,
+            "n_groups": 207,
+            "mean": 0.001363,
+            "ci_low": -0.002577,
+            "ci_high": 0.005157,
+            "p_less": 0.7345,
+            "base_log_loss": 0.63743
+          },
+          "patch_age=0-14d": {
+            "n": 150,
+            "n_groups": 81,
+            "mean": 0.000837,
+            "ci_low": -0.005107,
+            "ci_high": 0.007965,
+            "p_less": 0.5808,
+            "base_log_loss": 0.67036
+          },
+          "patch_age=15-45d": {
+            "n": 0,
+            "mean": null
+          },
+          "patch_age=>45d": {
+            "n": 1362,
+            "n_groups": 713,
+            "mean": -0.000163,
+            "ci_low": -0.001695,
+            "ci_high": 0.001278,
+            "p_less": 0.4271,
+            "base_log_loss": 0.62608
+          },
+          "polymarket": {
+            "n": 570,
+            "n_groups": 245,
+            "mean": -0.000749,
+            "ci_low": -0.003157,
+            "ci_high": 0.001567,
+            "p_less": 0.2375,
+            "base_log_loss": 0.64261
+          }
+        },
+        "keep": {
+          "keep": false,
+          "reasons": [
+            "ΔLL -6.4e-05 (IC95 até 0.001418) não atinge ≤ -0.001 com IC < 0"
+          ]
+        }
+      }
+    },
+    "D1:predraft": {
+      "spec": {
+        "builder": {},
+        "model": {
+          "kind": "lr",
+          "features": "predraft",
+          "use_heroes": false,
+          "c_hero": 0.003
+        },
+        "weights": {
+          "community": 0.5,
+          "premium": 1.0,
+          "recency_half_life_days": 0.0
+        },
+        "needs_pubs": false
+      },
+      "summary": {
+        "n": 1512,
+        "log_loss": 0.63771,
+        "brier": 0.22375,
+        "ece": 0.02947,
+        "pred_std": 0.1628,
+        "auc": 0.68498
+      },
+      "vs_baseline": {
+        "delta_log_loss": {
+          "n": 1512,
+          "n_groups": 794,
+          "mean": 0.00724,
+          "ci_low": 0.00171,
+          "ci_high": 0.012463,
+          "p_less": 0.995
+        },
+        "delta_ece": 0.00479,
+        "by_cut": {
+          "tier=premium": {
+            "n": 0,
+            "mean": null
+          },
+          "tier=professional": {
+            "n": 1482,
+            "n_groups": 764,
+            "mean": 0.007524,
+            "ci_low": 0.001671,
+            "ci_high": 0.012736,
+            "p_less": 0.998,
+            "base_log_loss": 0.62942
+          },
+          "tier=other": {
+            "n": 30,
+            "n_groups": 30,
+            "mean": -0.006822,
+            "ci_low": -0.035716,
+            "ci_high": 0.021094,
+            "p_less": 0.2415,
+            "base_log_loss": 0.68258
+          },
+          "game=1": {
+            "n": 794,
+            "n_groups": 794,
+            "mean": 0.009769,
+            "ci_low": 0.002267,
+            "ci_high": 0.017333,
+            "p_less": 0.998,
+            "base_log_loss": 0.62175
+          },
+          "game=2": {
+            "n": 500,
+            "n_groups": 500,
+            "mean": 0.003829,
+            "ci_low": -0.006623,
+            "ci_high": 0.014182,
+            "p_less": 0.7625,
+            "base_log_loss": 0.6413
+          },
+          "game=3+": {
+            "n": 218,
+            "n_groups": 207,
+            "mean": 0.005851,
+            "ci_low": -0.007669,
+            "ci_high": 0.020801,
+            "p_less": 0.7864,
+            "base_log_loss": 0.63743
+          },
+          "patch_age=0-14d": {
+            "n": 150,
+            "n_groups": 81,
+            "mean": 0.003123,
+            "ci_low": -0.013332,
+            "ci_high": 0.022038,
+            "p_less": 0.6248,
+            "base_log_loss": 0.67036
+          },
+          "patch_age=15-45d": {
+            "n": 0,
+            "mean": null
+          },
+          "patch_age=>45d": {
+            "n": 1362,
+            "n_groups": 713,
+            "mean": 0.007693,
+            "ci_low": 0.002282,
+            "ci_high": 0.013303,
+            "p_less": 0.994,
+            "base_log_loss": 0.62608
+          },
+          "polymarket": {
+            "n": 570,
+            "n_groups": 245,
+            "mean": 0.000826,
+            "ci_low": -0.008705,
+            "ci_high": 0.010043,
+            "p_less": 0.5629,
+            "base_log_loss": 0.64261
+          }
+        },
+        "keep": {
+          "keep": false,
+          "reasons": [
+            "ΔLL 0.00724 (IC95 até 0.012463) não atinge ≤ -0.001 com IC < 0",
+            "ECE piora 0.00479 (> 0.002)"
+          ]
+        }
+      }
+    }
+  },
+  "skipped": {},
+  "config": {
+    "baseline": "baseline",
+    "candidate": "D9:recency_365",
+    "note": "Nenhuma variante atingiu ΔLL <= -0.001 no desenvolvimento; D9:recency_365 foi a melhor variante estatisticamente significativa (ΔLL = -0.000270, IC95 [-0.000434; -0.000116], ΔECE = -0.00096)."
+  },
+  "config_hash": "4be2aca34dff39dab6038ce77143f4330cd72abb21d8f26b423551939f9dabd8",
+  "baseline_name": "baseline",
+  "candidate_name": "D9:recency_365",
+  "draft_lift": {
+    "baseline": 0.00724,
+    "candidate": 0.0073,
+    "target": 0.008,
+    "target_met": false
+  }
+}

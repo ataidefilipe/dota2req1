@@ -1,0 +1,10 @@
+{
+  "ran_at": "2026-12-05T16:17:25+00:00",
+  "config_hash": "4be2aca34dff39dab6038ce77143f4330cd72abb21d8f26b423551939f9dabd8",
+  "config": {
+    "baseline": "baseline",
+    "candidate": "D9:recency_365",
+    "note": "Nenhuma variante atingiu ΔLL <= -0.001 no desenvolvimento; D9:recency_365 foi a melhor variante estatisticamente significativa (ΔLL = -0.000270, IC95 [-0.000434; -0.000116], ΔECE = -0.00096)."
+  },
+  "forced": false
+}

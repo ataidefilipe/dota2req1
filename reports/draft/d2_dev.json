@@ -1,0 +1,884 @@
+{
+  "experiment": "D2",
+  "title": "Familiaridade v2: meia-vida, peso do patch atual e bans que tiram conforto",
+  "phase": "dev",
+  "generated_at": "2026-12-05T14:50:11+00:00",
+  "n_matches": 55602,
+  "n_folds": 31,
+  "months": [
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08"
+  ],
+  "n_eval": 47836,
+  "eval_from": 1706747913,
+  "eval_to": 1788216076,
+  "baseline": {
+    "spec": {
+      "builder": {},
+      "model": {
+        "kind": "lr",
+        "features": "base",
+        "use_heroes": true,
+        "c_hero": 0.003
+      },
+      "weights": {
+        "community": 0.5,
+        "premium": 1.0,
+        "recency_half_life_days": 0.0
+      },
+      "needs_pubs": false
+    },
+    "summary": {
+      "n": 47836,
+      "log_loss": 0.64295,
+      "brier": 0.22644,
+      "ece": 0.00808,
+      "pred_std": 0.141,
+      "auc": 0.67031
+    },
+    "by_cut_log_loss": {
+      "tier=premium": 0.66011,
+      "tier=professional": 0.6428,
+      "tier=other": null,
+      "game=1": 0.63491,
+      "game=2": 0.64538,
+      "game=3+": 0.67232,
+      "patch_age=0-14d": 0.6485,
+      "patch_age=15-45d": 0.63531,
+      "patch_age=>45d": 0.64456,
+      "polymarket": 0.66
+    }
+  },
+  "variants": {
+    "hl90": {
+      "spec": {
+        "builder": {
+          "draft_options": {
+            "comfort_half_life_days": 90
+          }
+        },
+        "model": {
+          "kind": "lr",
+          "features": "base",
+          "use_heroes": true,
+          "c_hero": 0.003
+        },
+        "weights": {
+          "community": 0.5,
+          "premium": 1.0,
+          "recency_half_life_days": 0.0
+        },
+        "needs_pubs": false
+      },
+      "summary": {
+        "n": 47836,
+        "log_loss": 0.6445,
+        "brier": 0.22713,
+        "ece": 0.00718,
+        "pred_std": 0.1395,
+        "auc": 0.66765
+      },
+      "vs_baseline": {
+        "delta_log_loss": {
+          "n": 47836,
+          "n_groups": 26323,
+          "mean": 0.001552,
+          "ci_low": 0.001291,
+          "ci_high": 0.00182,
+          "p_less": 1.0
+        },
+        "delta_ece": -0.0009,
+        "by_cut": {
+          "tier=premium": {
+            "n": 410,
+            "n_groups": 173,
+            "mean": -0.002664,
+            "ci_low": -0.006255,
+            "ci_high": 0.001345,
+            "p_less": 0.1257,
+            "base_log_loss": 0.66011
+          },
+          "tier=professional": {
+            "n": 47426,
+            "n_groups": 26150,
+            "mean": 0.001589,
+            "ci_low": 0.001355,
+            "ci_high": 0.001835,
+            "p_less": 1.0,
+            "base_log_loss": 0.6428
+          },
+          "tier=other": {
+            "n": 0,
+            "mean": null
+          },
+          "game=1": {
+            "n": 26320,
+            "n_groups": 26320,
+            "mean": 0.001957,
+            "ci_low": 0.001627,
+            "ci_high": 0.00231,
+            "p_less": 1.0,
+            "base_log_loss": 0.63491
+          },
+          "game=2": {
+            "n": 15598,
+            "n_groups": 15598,
+            "mean": 0.001499,
+            "ci_low": 0.001013,
+            "ci_high": 0.001868,
+            "p_less": 1.0,
+            "base_log_loss": 0.64538
+          },
+          "game=3+": {
+            "n": 5918,
+            "n_groups": 5645,
+            "mean": -0.000108,
+            "ci_low": -0.000973,
+            "ci_high": 0.000621,
+            "p_less": 0.4032,
+            "base_log_loss": 0.67232
+          },
+          "patch_age=0-14d": {
+            "n": 3749,
+            "n_groups": 2148,
+            "mean": 0.001362,
+            "ci_low": 0.00054,
+            "ci_high": 0.002189,
+            "p_less": 1.0,
+            "base_log_loss": 0.6485
+          },
+          "patch_age=15-45d": {
+            "n": 9922,
+            "n_groups": 5541,
+            "mean": 0.001808,
+            "ci_low": 0.00123,
+            "ci_high": 0.002447,
+            "p_less": 1.0,
+            "base_log_loss": 0.63531
+          },
+          "patch_age=>45d": {
+            "n": 34164,
+            "n_groups": 18696,
+            "mean": 0.001499,
+            "ci_low": 0.001189,
+            "ci_high": 0.001818,
+            "p_less": 1.0,
+            "base_log_loss": 0.64456
+          },
+          "polymarket": {
+            "n": 4313,
+            "n_groups": 1958,
+            "mean": 0.00139,
+            "ci_low": 0.000129,
+            "ci_high": 0.002579,
+            "p_less": 0.988,
+            "base_log_loss": 0.66
+          }
+        },
+        "keep": {
+          "keep": false,
+          "reasons": [
+            "ΔLL 0.001552 (IC95 até 0.00182) não atinge ≤ -0.001 com IC < 0"
+          ]
+        }
+      }
+    },
+    "hl180": {
+      "spec": {
+        "builder": {
+          "draft_options": {
+            "comfort_half_life_days": 180
+          }
+        },
+        "model": {
+          "kind": "lr",
+          "features": "base",
+          "use_heroes": true,
+          "c_hero": 0.003
+        },
+        "weights": {
+          "community": 0.5,
+          "premium": 1.0,
+          "recency_half_life_days": 0.0
+        },
+        "needs_pubs": false
+      },
+      "summary": {
+        "n": 47836,
+        "log_loss": 0.64389,
+        "brier": 0.22686,
+        "ece": 0.00779,
+        "pred_std": 0.1401,
+        "auc": 0.66867
+      },
+      "vs_baseline": {
+        "delta_log_loss": {
+          "n": 47836,
+          "n_groups": 26323,
+          "mean": 0.000943,
+          "ci_low": 0.00077,
+          "ci_high": 0.001135,
+          "p_less": 1.0
+        },
+        "delta_ece": -0.00028,
+        "by_cut": {
+          "tier=premium": {
+            "n": 410,
+            "n_groups": 173,
+            "mean": -0.000946,
+            "ci_low": -0.003759,
+            "ci_high": 0.002062,
+            "p_less": 0.3034,
+            "base_log_loss": 0.66011
+          },
+          "tier=professional": {
+            "n": 47426,
+            "n_groups": 26150,
+            "mean": 0.000959,
+            "ci_low": 0.000791,
+            "ci_high": 0.001138,
+            "p_less": 1.0,
+            "base_log_loss": 0.6428
+          },
+          "tier=other": {
+            "n": 0,
+            "mean": null
+          },
+          "game=1": {
+            "n": 26320,
+            "n_groups": 26320,
+            "mean": 0.001149,
+            "ci_low": 0.000931,
+            "ci_high": 0.00138,
+            "p_less": 1.0,
+            "base_log_loss": 0.63491
+          },
+          "game=2": {
+            "n": 15598,
+            "n_groups": 15598,
+            "mean": 0.000987,
+            "ci_low": 0.000653,
+            "ci_high": 0.001267,
+            "p_less": 1.0,
+            "base_log_loss": 0.64538
+          },
+          "game=3+": {
+            "n": 5918,
+            "n_groups": 5645,
+            "mean": -9e-05,
+            "ci_low": -0.000692,
+            "ci_high": 0.000427,
+            "p_less": 0.3912,
+            "base_log_loss": 0.67232
+          },
+          "patch_age=0-14d": {
+            "n": 3749,
+            "n_groups": 2148,
+            "mean": 0.000757,
+            "ci_low": 0.000187,
+            "ci_high": 0.00134,
+            "p_less": 0.994,
+            "base_log_loss": 0.6485
+          },
+          "patch_age=15-45d": {
+            "n": 9922,
+            "n_groups": 5541,
+            "mean": 0.001164,
+            "ci_low": 0.000747,
+            "ci_high": 0.001548,
+            "p_less": 1.0,
+            "base_log_loss": 0.63531
+          },
+          "patch_age=>45d": {
+            "n": 34164,
+            "n_groups": 18696,
+            "mean": 0.000899,
+            "ci_low": 0.00069,
+            "ci_high": 0.00114,
+            "p_less": 1.0,
+            "base_log_loss": 0.64456
+          },
+          "polymarket": {
+            "n": 4313,
+            "n_groups": 1958,
+            "mean": 0.001073,
+            "ci_low": 0.000138,
+            "ci_high": 0.001984,
+            "p_less": 0.986,
+            "base_log_loss": 0.66
+          }
+        },
+        "keep": {
+          "keep": false,
+          "reasons": [
+            "ΔLL 0.000943 (IC95 até 0.001135) não atinge ≤ -0.001 com IC < 0"
+          ]
+        }
+      }
+    },
+    "hl365": {
+      "spec": {
+        "builder": {
+          "draft_options": {
+            "comfort_half_life_days": 365
+          }
+        },
+        "model": {
+          "kind": "lr",
+          "features": "base",
+          "use_heroes": true,
+          "c_hero": 0.003
+        },
+        "weights": {
+          "community": 0.5,
+          "premium": 1.0,
+          "recency_half_life_days": 0.0
+        },
+        "needs_pubs": false
+      },
+      "summary": {
+        "n": 47836,
+        "log_loss": 0.64355,
+        "brier": 0.22671,
+        "ece": 0.00845,
+        "pred_std": 0.1404,
+        "auc": 0.66927
+      },
+      "vs_baseline": {
+        "delta_log_loss": {
+          "n": 47836,
+          "n_groups": 26323,
+          "mean": 0.000596,
+          "ci_low": 0.000478,
+          "ci_high": 0.000727,
+          "p_less": 1.0
+        },
+        "delta_ece": 0.00037,
+        "by_cut": {
+          "tier=premium": {
+            "n": 410,
+            "n_groups": 173,
+            "mean": 3e-06,
+            "ci_low": -0.002193,
+            "ci_high": 0.002207,
+            "p_less": 0.501,
+            "base_log_loss": 0.66011
+          },
+          "tier=professional": {
+            "n": 47426,
+            "n_groups": 26150,
+            "mean": 0.000601,
+            "ci_low": 0.000495,
+            "ci_high": 0.000733,
+            "p_less": 1.0,
+            "base_log_loss": 0.6428
+          },
+          "tier=other": {
+            "n": 0,
+            "mean": null
+          },
+          "game=1": {
+            "n": 26320,
+            "n_groups": 26320,
+            "mean": 0.000677,
+            "ci_low": 0.000519,
+            "ci_high": 0.000838,
+            "p_less": 1.0,
+            "base_log_loss": 0.63491
+          },
+          "game=2": {
+            "n": 15598,
+            "n_groups": 15598,
+            "mean": 0.000629,
+            "ci_low": 0.000413,
+            "ci_high": 0.000812,
+            "p_less": 1.0,
+            "base_log_loss": 0.64538
+          },
+          "game=3+": {
+            "n": 5918,
+            "n_groups": 5645,
+            "mean": 0.000151,
+            "ci_low": -0.00021,
+            "ci_high": 0.000488,
+            "p_less": 0.7984,
+            "base_log_loss": 0.67232
+          },
+          "patch_age=0-14d": {
+            "n": 3749,
+            "n_groups": 2148,
+            "mean": 0.000369,
+            "ci_low": -3.6e-05,
+            "ci_high": 0.000733,
+            "p_less": 0.9601,
+            "base_log_loss": 0.6485
+          },
+          "patch_age=15-45d": {
+            "n": 9922,
+            "n_groups": 5541,
+            "mean": 0.000696,
+            "ci_low": 0.000417,
+            "ci_high": 0.000954,
+            "p_less": 1.0,
+            "base_log_loss": 0.63531
+          },
+          "patch_age=>45d": {
+            "n": 34164,
+            "n_groups": 18696,
+            "mean": 0.000592,
+            "ci_low": 0.000443,
+            "ci_high": 0.000737,
+            "p_less": 1.0,
+            "base_log_loss": 0.64456
+          },
+          "polymarket": {
+            "n": 4313,
+            "n_groups": 1958,
+            "mean": 0.000719,
+            "ci_low": 7.3e-05,
+            "ci_high": 0.001365,
+            "p_less": 0.98,
+            "base_log_loss": 0.66
+          }
+        },
+        "keep": {
+          "keep": false,
+          "reasons": [
+            "ΔLL 0.000596 (IC95 até 0.000727) não atinge ≤ -0.001 com IC < 0"
+          ]
+        }
+      }
+    },
+    "patch_w2": {
+      "spec": {
+        "builder": {
+          "draft_options": {
+            "comfort_patch_weight": 2.0
+          }
+        },
+        "model": {
+          "kind": "lr",
+          "features": "base",
+          "use_heroes": true,
+          "c_hero": 0.003
+        },
+        "weights": {
+          "community": 0.5,
+          "premium": 1.0,
+          "recency_half_life_days": 0.0
+        },
+        "needs_pubs": false
+      },
+      "summary": {
+        "n": 47836,
+        "log_loss": 0.64346,
+        "brier": 0.22667,
+        "ece": 0.00809,
+        "pred_std": 0.14,
+        "auc": 0.66939
+      },
+      "vs_baseline": {
+        "delta_log_loss": {
+          "n": 47836,
+          "n_groups": 26323,
+          "mean": 0.000504,
+          "ci_low": 0.000361,
+          "ci_high": 0.000659,
+          "p_less": 1.0
+        },
+        "delta_ece": 1e-05,
+        "by_cut": {
+          "tier=premium": {
+            "n": 410,
+            "n_groups": 173,
+            "mean": -0.001974,
+            "ci_low": -0.004077,
+            "ci_high": 0.000245,
+            "p_less": 0.0399,
+            "base_log_loss": 0.66011
+          },
+          "tier=professional": {
+            "n": 47426,
+            "n_groups": 26150,
+            "mean": 0.000526,
+            "ci_low": 0.000361,
+            "ci_high": 0.000677,
+            "p_less": 1.0,
+            "base_log_loss": 0.6428
+          },
+          "tier=other": {
+            "n": 0,
+            "mean": null
+          },
+          "game=1": {
+            "n": 26320,
+            "n_groups": 26320,
+            "mean": 0.000609,
+            "ci_low": 0.000419,
+            "ci_high": 0.000804,
+            "p_less": 1.0,
+            "base_log_loss": 0.63491
+          },
+          "game=2": {
+            "n": 15598,
+            "n_groups": 15598,
+            "mean": 0.000507,
+            "ci_low": 0.000209,
+            "ci_high": 0.000757,
+            "p_less": 1.0,
+            "base_log_loss": 0.64538
+          },
+          "game=3+": {
+            "n": 5918,
+            "n_groups": 5645,
+            "mean": 3.1e-05,
+            "ci_low": -0.000455,
+            "ci_high": 0.000482,
+            "p_less": 0.5329,
+            "base_log_loss": 0.67232
+          },
+          "patch_age=0-14d": {
+            "n": 3749,
+            "n_groups": 2148,
+            "mean": 0.000875,
+            "ci_low": 0.000329,
+            "ci_high": 0.001402,
+            "p_less": 1.0,
+            "base_log_loss": 0.6485
+          },
+          "patch_age=15-45d": {
+            "n": 9922,
+            "n_groups": 5541,
+            "mean": 0.000687,
+            "ci_low": 0.000336,
+            "ci_high": 0.001031,
+            "p_less": 1.0,
+            "base_log_loss": 0.63531
+          },
+          "patch_age=>45d": {
+            "n": 34164,
+            "n_groups": 18696,
+            "mean": 0.00041,
+            "ci_low": 0.00024,
+            "ci_high": 0.00058,
+            "p_less": 1.0,
+            "base_log_loss": 0.64456
+          },
+          "polymarket": {
+            "n": 4313,
+            "n_groups": 1958,
+            "mean": 0.000339,
+            "ci_low": -0.000243,
+            "ci_high": 0.000983,
+            "p_less": 0.8663,
+            "base_log_loss": 0.66
+          }
+        },
+        "keep": {
+          "keep": false,
+          "reasons": [
+            "ΔLL 0.000504 (IC95 até 0.000659) não atinge ≤ -0.001 com IC < 0"
+          ]
+        }
+      }
+    },
+    "ban_denial": {
+      "spec": {
+        "builder": {
+          "draft_options": {
+            "ban_denial": true
+          }
+        },
+        "model": {
+          "kind": "lr",
+          "features": "all",
+          "use_heroes": true,
+          "c_hero": 0.003
+        },
+        "weights": {
+          "community": 0.5,
+          "premium": 1.0,
+          "recency_half_life_days": 0.0
+        },
+        "needs_pubs": false
+      },
+      "summary": {
+        "n": 47836,
+        "log_loss": 0.64283,
+        "brier": 0.22641,
+        "ece": 0.00738,
+        "pred_std": 0.1431,
+        "auc": 0.67028
+      },
+      "vs_baseline": {
+        "delta_log_loss": {
+          "n": 47836,
+          "n_groups": 26323,
+          "mean": -0.00012,
+          "ci_low": -0.000521,
+          "ci_high": 0.000298,
+          "p_less": 0.2729
+        },
+        "delta_ece": -0.0007,
+        "by_cut": {
+          "tier=premium": {
+            "n": 410,
+            "n_groups": 173,
+            "mean": -0.001382,
+            "ci_low": -0.003562,
+            "ci_high": 0.000527,
+            "p_less": 0.0798,
+            "base_log_loss": 0.66011
+          },
+          "tier=professional": {
+            "n": 47426,
+            "n_groups": 26150,
+            "mean": -0.000109,
+            "ci_low": -0.000477,
+            "ci_high": 0.000287,
+            "p_less": 0.3134,
+            "base_log_loss": 0.6428
+          },
+          "tier=other": {
+            "n": 0,
+            "mean": null
+          },
+          "game=1": {
+            "n": 26320,
+            "n_groups": 26320,
+            "mean": -0.001215,
+            "ci_low": -0.001727,
+            "ci_high": -0.000727,
+            "p_less": 0.002,
+            "base_log_loss": 0.63491
+          },
+          "game=2": {
+            "n": 15598,
+            "n_groups": 15598,
+            "mean": 0.001544,
+            "ci_low": 0.000821,
+            "ci_high": 0.002243,
+            "p_less": 1.0,
+            "base_log_loss": 0.64538
+          },
+          "game=3+": {
+            "n": 5918,
+            "n_groups": 5645,
+            "mean": 0.000367,
+            "ci_low": -0.000757,
+            "ci_high": 0.001577,
+            "p_less": 0.7226,
+            "base_log_loss": 0.67232
+          },
+          "patch_age=0-14d": {
+            "n": 3749,
+            "n_groups": 2148,
+            "mean": 0.000134,
+            "ci_low": -0.001025,
+            "ci_high": 0.00143,
+            "p_less": 0.5629,
+            "base_log_loss": 0.6485
+          },
+          "patch_age=15-45d": {
+            "n": 9922,
+            "n_groups": 5541,
+            "mean": -0.000327,
+            "ci_low": -0.000946,
+            "ci_high": 0.000357,
+            "p_less": 0.1577,
+            "base_log_loss": 0.63531
+          },
+          "patch_age=>45d": {
+            "n": 34164,
+            "n_groups": 18696,
+            "mean": -8.8e-05,
+            "ci_low": -0.000597,
+            "ci_high": 0.000405,
+            "p_less": 0.3693,
+            "base_log_loss": 0.64456
+          },
+          "polymarket": {
+            "n": 4313,
+            "n_groups": 1958,
+            "mean": -0.000639,
+            "ci_low": -0.00142,
+            "ci_high": 0.0002,
+            "p_less": 0.0699,
+            "base_log_loss": 0.66
+          }
+        },
+        "keep": {
+          "keep": false,
+          "reasons": [
+            "ΔLL -0.00012 (IC95 até 0.000298) não atinge ≤ -0.001 com IC < 0"
+          ]
+        }
+      }
+    },
+    "combo": {
+      "spec": {
+        "builder": {
+          "draft_options": {
+            "comfort_half_life_days": 180,
+            "comfort_patch_weight": 2.0,
+            "ban_denial": true
+          }
+        },
+        "model": {
+          "kind": "lr",
+          "features": "all",
+          "use_heroes": true,
+          "c_hero": 0.003
+        },
+        "weights": {
+          "community": 0.5,
+          "premium": 1.0,
+          "recency_half_life_days": 0.0
+        },
+        "needs_pubs": false
+      },
+      "summary": {
+        "n": 47836,
+        "log_loss": 0.64418,
+        "brier": 0.22701,
+        "ece": 0.00771,
+        "pred_std": 0.141,
+        "auc": 0.66791
+      },
+      "vs_baseline": {
+        "delta_log_loss": {
+          "n": 47836,
+          "n_groups": 26323,
+          "mean": 0.001227,
+          "ci_low": 0.000806,
+          "ci_high": 0.001685,
+          "p_less": 1.0
+        },
+        "delta_ece": -0.00036,
+        "by_cut": {
+          "tier=premium": {
+            "n": 410,
+            "n_groups": 173,
+            "mean": -0.003106,
+            "ci_low": -0.007198,
+            "ci_high": 0.001031,
+            "p_less": 0.0998,
+            "base_log_loss": 0.66011
+          },
+          "tier=professional": {
+            "n": 47426,
+            "n_groups": 26150,
+            "mean": 0.001264,
+            "ci_low": 0.00086,
+            "ci_high": 0.001716,
+            "p_less": 1.0,
+            "base_log_loss": 0.6428
+          },
+          "tier=other": {
+            "n": 0,
+            "mean": null
+          },
+          "game=1": {
+            "n": 26320,
+            "n_groups": 26320,
+            "mean": 0.000569,
+            "ci_low": -7e-06,
+            "ci_high": 0.001137,
+            "p_less": 0.9741,
+            "base_log_loss": 0.63491
+          },
+          "game=2": {
+            "n": 15598,
+            "n_groups": 15598,
+            "mean": 0.002639,
+            "ci_low": 0.001827,
+            "ci_high": 0.003361,
+            "p_less": 1.0,
+            "base_log_loss": 0.64538
+          },
+          "game=3+": {
+            "n": 5918,
+            "n_groups": 5645,
+            "mean": 0.000433,
+            "ci_low": -0.000955,
+            "ci_high": 0.001866,
+            "p_less": 0.7465,
+            "base_log_loss": 0.67232
+          },
+          "patch_age=0-14d": {
+            "n": 3749,
+            "n_groups": 2148,
+            "mean": 0.001559,
+            "ci_low": 0.00047,
+            "ci_high": 0.002788,
+            "p_less": 0.996,
+            "base_log_loss": 0.6485
+          },
+          "patch_age=15-45d": {
+            "n": 9922,
+            "n_groups": 5541,
+            "mean": 0.001557,
+            "ci_low": 0.000796,
+            "ci_high": 0.002296,
+            "p_less": 1.0,
+            "base_log_loss": 0.63531
+          },
+          "patch_age=>45d": {
+            "n": 34164,
+            "n_groups": 18696,
+            "mean": 0.001095,
+            "ci_low": 0.000545,
+            "ci_high": 0.001642,
+            "p_less": 1.0,
+            "base_log_loss": 0.64456
+          },
+          "polymarket": {
+            "n": 4313,
+            "n_groups": 1958,
+            "mean": 0.000744,
+            "ci_low": -0.000508,
+            "ci_high": 0.002077,
+            "p_less": 0.8882,
+            "base_log_loss": 0.66
+          }
+        },
+        "keep": {
+          "keep": false,
+          "reasons": [
+            "ΔLL 0.001227 (IC95 até 0.001685) não atinge ≤ -0.001 com IC < 0"
+          ]
+        }
+      }
+    }
+  },
+  "skipped": {}
+}
