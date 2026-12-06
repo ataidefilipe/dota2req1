@@ -5,6 +5,10 @@ Data: 2026-12-05 · Base: commit `632dcf9` (resultados de E10–E13)
 **Para quem é:** o dono do projeto e o agente que roda na máquina com o banco de partidas e com rede.
 Este documento é autocontido.
 
+> **Resultado (2026-12-05, commit `97daa81`):** a meta não foi atingida. Nenhuma variante passou na regra de
+> manter, e o ganho do draft no teste final foi de 0,0072 contra 0,008. O `pro_model` não será retreinado.
+> Avaliação e próximos passos: [`AVALIACAO_FASE_P.md`](AVALIACAO_FASE_P.md).
+
 ---
 
 ## 0. Decisão e mudança de foco
@@ -293,6 +297,20 @@ O `reports/draft/RESUMO_draft.md` é regenerado a cada execução.
 * O D7 usa o counter do último pick de cada lado contra os heróis inimigos, que no Captains Mode equivale aos 2 últimos picks.
 * O "ganho do draft" no teste final é LL(predraft) − LL(modelo), comparado com a meta de 0,008.
 * O recorte Polymarket usa os times de `reports/market_model_pairs.csv`, com os dois times presentes.
+
+### 6.2 Resultado de P1: disponibilidade de dados (2026-12-05)
+
+Fonte: `reports/draft/p1_data_availability.json`. Avaliação completa da fase:
+[`AVALIACAO_FASE_P.md`](AVALIACAO_FASE_P.md).
+
+| Campo | Banco | OpenDota (amostra de 30) | Steam ao vivo |
+|---|---|---|---|
+| Ordem do draft | sim (`draft_events.order`, 100%) | 100% | **não** |
+| Bans | sim | 100% | sim |
+| Posição (`lane_role`, `lane`, `is_roaming`) | **não** | 100% | não informado |
+| Faceta (`hero_variant`) | **não** | 100% | **não** |
+| Contas dos jogadores | sim (99,6%) | — | sim |
+| Patches de letra separados em `patch_ref` | **não** (só patches principais) | — | — |
 
 ---
 
