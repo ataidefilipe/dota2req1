@@ -308,8 +308,16 @@ def run_experiment(
     variants: Optional[Dict[str, Dict[str, Any]]] = None,
     baseline: Optional[Dict[str, Any]] = None,
     only: Optional[Sequence[str]] = None,
+    experiments: Optional[Dict[str, Dict[str, Any]]] = None,
+    fit_predict_factory: Optional[Callable] = None,
+    windows: Optional[Dict[str, int]] = None,
+    extra_cuts: Optional[Dict[str, np.ndarray]] = None,
 ) -> Dict[str, Any]:
-    exp = EXPERIMENTS.get(name, {"title": name, "variants": {}})
+    """Roda um experimento. ``experiments``/``fit_predict_factory``/``windows``/``extra_cuts`` permitem reusar o
+    protocolo em outras fases (fase Q); com os padrões, é exatamente o runner da fase P."""
+    registry = experiments if experiments is not None else EXPERIMENTS
+    factory = fit_predict_factory or make_fit_predict
+    exp = registry.get(name, {"title": name, "variants": {}})
     variants = dict(variants if variants is not None else exp["variants"])
     if only:
         variants = {k: v for k, v in variants.items() if k in only}
@@ -317,7 +325,7 @@ def run_experiment(
     matches = list(matches)
     cache = cache or FeatureCache(matches, pub_stats)
     y = np.array([1.0 if m["radiant_win"] else 0.0 for m in matches])
-    folds = monthly_folds(matches, min_train=min_train, eval_mask=window_mask(matches, phase))
+    folds = monthly_folds(matches, min_train=min_train, eval_mask=window_mask(matches, phase, **(windows or {})))
     if not folds:
         raise ValueError(f"Nenhuma dobra válida na fase {phase}.")
     te_all = np.concatenate([f["test_idx"] for f in folds])
@@ -325,11 +333,13 @@ def run_experiment(
     eval_matches = [matches[i] for i in te_all]
     groups = series_groups(matches)[te_all]
     cuts_all = cut_masks(matches, patch_dates, polymarket_mask)
+    if extra_cuts:
+        cuts_all.update({k: np.asarray(v, dtype=bool) for k, v in extra_cuts.items()})
     cuts = {k: v[te_all] for k, v in cuts_all.items()}
     hero_idx = hero_index_matrix(matches)
 
     t0 = time.time()
-    p_base = _oos(make_fit_predict(baseline, matches, cache, y, hero_idx), folds)
+    p_base = _oos(factory(baseline, matches, cache, y, hero_idx), folds)
     result: Dict[str, Any] = {
         "experiment": name,
         "title": exp.get("title", name),
@@ -352,8 +362,11 @@ def run_experiment(
         if spec.get("needs_pubs") and pub_stats is None:
             result["skipped"][vname] = "sem pubs de rank alto (rode scripts/collect_pubs_high_rank.py)"
             continue
+        if spec.get("skip_reason"):
+            result["skipped"][vname] = spec["skip_reason"]
+            continue
         t0 = time.time()
-        p = _oos(make_fit_predict(spec, matches, cache, y, hero_idx), folds)
+        p = _oos(factory(spec, matches, cache, y, hero_idx), folds)
         preds[vname] = p
         result["variants"][vname] = {
             "spec": spec,

@@ -26,6 +26,7 @@ from .draft_extras import (
     load_static_profiles, shrunk_rate,
 )
 from .hero_pairs import HeroPairStats
+from .horn_features import HornOptions, HornState
 from .ratings import GLICKO_FEATURE_NAMES, GlickoTracker
 
 MAX_HERO_ID = 160
@@ -72,6 +73,7 @@ class ProFeatureBuilder:
         draft_options: Optional[Any] = None,
         pub_stats: Optional[Any] = None,
         hero_profiles: Optional[Dict[int, Dict[str, float]]] = None,
+        horn_options: Optional[Any] = None,
     ):
         self.glicko = glicko or GlickoTracker()
         self.use_draft_order = bool(use_draft_order)
@@ -89,6 +91,8 @@ class ProFeatureBuilder:
         self.patch_games: Dict[int, int] = defaultdict(int)
         self.series: Dict[int, Dict[str, Any]] = {}
         self.latest_patch: Optional[int] = None
+        # Fase Q (docs/PLANO_FASE_Q.md): features do que se sabe antes do horn; desligadas por padrão
+        self.horn = HornState(horn_options, meta_prior=self.meta_prior)
         self._init_extra_state()
 
     def _init_extra_state(self) -> None:
@@ -118,7 +122,8 @@ class ProFeatureBuilder:
         return (BASE_DENSE_FEATURES
                 + (DRAFT_ORDER_FEATURES if self.use_draft_order else ())
                 + (HERO_PAIR_FEATURES if self.use_hero_pairs else ())
-                + self.opts.extra_feature_names())
+                + self.opts.extra_feature_names()
+                + self.horn.names)
 
     def reset(self) -> None:
         self.glicko.reset()
@@ -129,6 +134,7 @@ class ProFeatureBuilder:
         self.series.clear()
         self.latest_patch = None
         self._init_extra_state()
+        self.horn.reset()
         if self.pub_stats is not None and hasattr(self.pub_stats, "reset"):
             self.pub_stats.reset()
 
@@ -318,6 +324,8 @@ class ProFeatureBuilder:
         if self.opts.extra_feature_names():
             eff_patch = patch if patch is not None else self.latest_patch
             dense.extend(self._extra_features(match, rad_heroes, dire_heroes, rad_accs, dire_accs, ts, eff_patch, glicko))
+        if self.horn.names:
+            dense.extend(self.horn.features(match, ts, patch if patch is not None else self.latest_patch))
 
         hero_vec = np.zeros(MAX_HERO_ID, dtype=np.float32)
         for h in rad_heroes:
@@ -337,6 +345,7 @@ class ProFeatureBuilder:
         rad_win = bool(match["radiant_win"])
         ts = match.get("start_time")
         self.glicko.update_match(match)
+        self.horn.update(match)
         if self.needs_pairs:
             self.hero_pairs.update(_ids(match.get("rad_heroes")), _ids(match.get("dire_heroes")), rad_win, ts)
 
@@ -454,6 +463,9 @@ class ProFeatureBuilder:
             out["team_style"] = {str(k): v for k, v in self.team_style.items()}
             out["dur_stats"] = list(self.dur_stats)
             out["patch_side"] = {str(k): v for k, v in self.patch_side.items()}
+        if not self.horn.o.is_default:
+            # O estado da fase Q não é serializado: só para experimentos (ver PLANO_FASE_Q.md §7)
+            out["horn_options"] = self.horn.o.to_dict()
         return out
 
     @classmethod
@@ -467,6 +479,7 @@ class ProFeatureBuilder:
             use_hero_pairs=bool(data.get("use_hero_pairs", False)),
             hero_pairs=HeroPairStats.from_dict(data.get("hero_pairs")),
             draft_options=data.get("draft_options"),
+            horn_options=data.get("horn_options"),
         )
         b.player_hero_dec = {(int(r[0]), int(r[1])): [float(r[2]), float(r[3]), r[4]] for r in data.get("player_hero_dec") or []}
         b.player_hero_patch = {(int(r[0]), int(r[1]), int(r[2])): [int(r[3]), int(r[4])]

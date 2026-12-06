@@ -259,3 +259,34 @@ def upsert_patches(patches: list, conn: sqlite3.Connection = None):
             c.executemany(query, data)
             c.commit()
 
+
+
+# --------------------------------------------------------------------------- fase Q: estatísticas detalhadas
+
+def _save_rows(table: str, columns: tuple, rows: list, conn: sqlite3.Connection = None) -> int:
+    """INSERT OR REPLACE de dicionários (chaves ausentes viram NULL). Devolve o número de linhas gravadas."""
+    if not rows:
+        return 0
+    ph = ",".join("?" for _ in columns)
+    query = f"INSERT OR REPLACE INTO {table} ({', '.join(columns)}) VALUES ({ph})"
+    data = [tuple(r.get(c) for c in columns) for r in rows]
+    if conn is not None:
+        conn.executemany(query, data)
+    else:
+        with get_db_connection() as c:
+            c.executemany(query, data)
+            c.commit()
+    return len(data)
+
+
+def save_match_details(rows: list, conn: sqlite3.Connection = None) -> int:
+    from .schema import MATCH_DETAIL_COLUMNS
+
+    return _save_rows("match_detail", MATCH_DETAIL_COLUMNS, rows, conn)
+
+
+def save_player_stats(rows: list, conn: sqlite3.Connection = None) -> int:
+    """Linhas por jogador com account_id (pseudonimizado). Só em ``data/``; nunca em relatórios."""
+    from .schema import PLAYER_STAT_COLUMNS
+
+    return _save_rows("player_match_stats", PLAYER_STAT_COLUMNS, rows, conn)

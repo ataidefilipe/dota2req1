@@ -38,8 +38,16 @@ def generate_pro_scene(
     team_drift_sd: float = 0.02,
     market_noise_sd: float = 0.30,
     momentum: float = 0.10,
+    with_details: bool = False,
 ) -> List[Dict[str, Any]]:
+    """``with_details`` (fase Q) acrescenta ``detail`` e ``player_stats`` no formato de ``load_pro_matches``.
+
+    Usa um gerador aleatório separado, então as partidas, os drafts e os resultados são os mesmos com ou sem
+    detalhes. Posições: o jogador i do elenco joga na posição i+1; o ouro aos 10 min depende da habilidade do
+    jogador e da meta do herói (sinal para rotas), e as margens dependem da diferença de força.
+    """
     rng = np.random.default_rng(seed)
+    drng = np.random.default_rng(seed + 101) if with_details else None
     next_account = [100_000]
 
     def new_player(tier_mean: float) -> Dict[str, Any]:
@@ -62,6 +70,7 @@ def generate_pro_scene(
                 "players": [new_player(mean) for _ in range(5)],
             })
     by_tier = {t: [x for x in teams if x["tier"] == t] for t, _, _ in TIERS}
+    region_of = {t["id"]: int(drng.integers(1, 4)) for t in teams} if with_details else {}
     leagues = {"premium": 9001, "professional": 9002, "amateur": 9003}
 
     hero_meta: Dict[int, np.ndarray] = {}
@@ -184,8 +193,55 @@ def generate_pro_scene(
                     "true_prob": p_true,
                     "p_market": p_mkt,
                 })
+                if with_details:
+                    det, pst = _synthetic_details(drng, match_id, z, rad_win, lineups, picks, hero_meta[patch],
+                                                  10 * region_of[rad["id"]] + 1)
+                    matches[-1]["detail"] = det
+                    matches[-1]["player_stats"] = pst
                 wins[winner] += 1
                 last_winner = winner
                 ts += int(duration + 900)
     matches.sort(key=lambda m: (m["start_time"], m["match_id"]))
     return matches
+
+
+_POS_GPM = (640.0, 600.0, 520.0, 330.0, 270.0)
+_POS_LANE_ROLE = (1, 2, 3, 3, 1)
+
+
+def _synthetic_details(drng, match_id: int, z: float, rad_win: bool, lineups, picks, meta, cluster: int):
+    """Detalhes sintéticos de uma partida (8% sem parse, como na vida real)."""
+    if drng.random() < 0.08:
+        return {"match_id": match_id, "parsed": 0, "cluster": cluster}, []
+    sign = 1.0 if rad_win else -1.0
+    detail = {
+        "match_id": match_id, "parsed": 1, "parse_version": 21, "cluster": cluster,
+        "gold_adv_10": float(900 * z + drng.normal(0, 1500)),
+        "gold_adv_20": float(2500 * z + drng.normal(0, 3500)),
+        "gold_adv_end": float(sign * 8000 + 2000 * z + drng.normal(0, 3000)),
+        "xp_adv_10": float(800 * z + drng.normal(0, 1500)),
+        "xp_adv_20": float(2200 * z + drng.normal(0, 3500)),
+        "radiant_score": int(drng.poisson(max(1.0, 22 + 4 * z + (6 if rad_win else 0)))),
+        "dire_score": int(drng.poisson(max(1.0, 22 - 4 * z + (0 if rad_win else 6)))),
+        "first_blood_time": int(drng.integers(30, 300)),
+    }
+    stats = []
+    for side in (0, 1):
+        sz = z if side == 0 else -z
+        for i, (p, h) in enumerate(zip(lineups[side], picks[side])):
+            core = i < 3
+            stats.append({
+                "match_id": match_id, "player_slot": i if side == 0 else 128 + i, "account_id": p["id"], "hero_id": int(h),
+                "is_radiant": side == 0,
+                "gold_per_min": float(_POS_GPM[i] + 60 * sz + 150 * p["skill"] + drng.normal(0, 40)),
+                "xp_per_min": float(_POS_GPM[i] * 1.1 + 50 * sz + drng.normal(0, 40)),
+                "gold_10": float(_POS_GPM[i] * 4.5 + 300 * sz + 600 * p["skill"] + 1500 * meta[h] + drng.normal(0, 250)),
+                "lh_10": float(max(0, (60 if core else 10) + 10 * p["skill"] + drng.normal(0, 8))),
+                "kills": int(drng.poisson(max(0.2, (6 if core else 3) + 2 * sz))),
+                "deaths": int(drng.poisson(max(0.2, 5 - 2 * sz))),
+                "assists": int(drng.poisson(max(0.2, (8 if core else 13) + 2 * sz))),
+                "lane_role": _POS_LANE_ROLE[i], "is_roaming": int(i == 3 and drng.random() < 0.15),
+                "last_hits": None, "denies": None, "hero_damage": None, "tower_damage": None, "hero_healing": None,
+                "xp_10": None, "lane": None, "obs_placed": None, "sen_placed": None,
+            })
+    return detail, stats
